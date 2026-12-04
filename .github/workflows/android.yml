@@ -24,11 +24,24 @@ jobs:
         with:
           gradle-version: "8.7"
 
+      - name: Load signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.UMMI_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/ummi.jks"
+            echo "UMMI_KEYSTORE=$RUNNER_TEMP/ummi.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No permanent signing key set; building with a temporary key."
+          fi
+
       - name: Build APK
-        run: gradle -p android assembleDebug --no-daemon
+        env:
+          UMMI_KEYSTORE_PASSWORD: ${{ secrets.UMMI_KEYSTORE_PASSWORD }}
+        run: gradle -p android assembleRelease --no-daemon
 
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk ummi-care.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk ummi-care.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2

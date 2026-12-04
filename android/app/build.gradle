@@ -2,6 +2,10 @@ plugins {
     id 'com.android.application'
 }
 
+def ksPath = System.getenv("UMMI_KEYSTORE")
+def ksPass = System.getenv("UMMI_KEYSTORE_PASSWORD")
+def runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
 android {
     namespace 'com.almuraee.ummicare'
     compileSdk 34
@@ -10,12 +14,26 @@ android {
         applicationId 'com.almuraee.ummicare'
         minSdk 26
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode runNumber
+        versionName "1.${runNumber}"
+    }
+
+    signingConfigs {
+        permanent {
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword ksPass
+                keyAlias 'ummi'
+                keyPassword ksPass
+            }
+        }
     }
 
     buildTypes {
-        debug { minifyEnabled false }
+        release {
+            minifyEnabled false
+            signingConfig ksPath ? signingConfigs.permanent : signingConfigs.debug
+        }
     }
 
     compileOptions {
