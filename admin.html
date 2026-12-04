@@ -72,6 +72,20 @@
   nav button.on{color:var(--dome);font-weight:600}
   .toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;font-size:15px}
   .toast.show{opacity:1}
+  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:8;display:flex;align-items:flex-end}
+  .sheet[hidden]{display:none}
+  .sheet-in{background:var(--paper);width:100%;max-width:640px;margin:0 auto;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .shot{aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:14px;background:var(--field) center/cover no-repeat;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px;position:relative;overflow:hidden}
+  .shot small{font-size:12px}
+  .shot.has span{display:none}
+  .shot .rm{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:16px;line-height:26px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--field);border-radius:12px;padding:4px;gap:4px}
+  .seg button{padding:9px;border-radius:9px;color:var(--muted)}
+  .seg button.on{background:var(--dome);color:#06110D;font-weight:600}
+  input[type=date],input[type=number]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--field);color:var(--ink);font-size:16px;color-scheme:dark}
+  .medcard .pics{display:flex;gap:8px;flex:none}
+  .medcard .pics i{width:58px;height:58px;border-radius:12px;background:var(--field) center/cover no-repeat;display:block}
   .gate{max-width:420px;margin:30vh auto 0;text-align:center;padding:20px}
 </style>
 </head>
@@ -103,23 +117,47 @@
 
 <!-- الأدوية -->
 <section id="s-meds">
+  <button class="btn full" id="medAdd" style="margin-bottom:14px">إضافة دواء</button>
   <div id="medList"></div>
-  <div class="card" id="medForm">
-    <h2 id="medFormTitle" style="margin-top:0">دواء جديد</h2>
+</section>
+
+<div class="sheet" id="medSheet" hidden>
+  <div class="sheet-in">
+    <div class="row" style="margin-bottom:6px"><h2 class="grow" id="medFormTitle" style="margin:0">دواء جديد</h2><button class="x" id="medClose" aria-label="إغلاق">×</button></div>
+
+    <label class="f">صور الدواء (تساعد أمي تعرفه)</label>
+    <div class="shots">
+      <button class="shot" id="shotBox" type="button"><span>صورة العلبة<br><small>من برا، مع الاسم</small></span></button>
+      <button class="shot" id="shotPill" type="button"><span>صورة الحبة<br><small>شكلها من داخل</small></span></button>
+    </div>
+
     <label class="f" for="medName">اسم الدواء</label>
-    <input type="text" id="medName" placeholder="مثل: دواء الضغط">
-    <label class="f" for="medNote">ملاحظة تظهر للوالدة (اختياري)</label>
+    <input type="text" id="medName" placeholder="مثل: أملوديبين">
+    <label class="f" for="medPurpose">لأيش؟</label>
+    <input type="text" id="medPurpose" placeholder="مثل: للضغط، مضاد حيوي، مسكن">
+    <label class="f" for="medNote">طريقة الأخذ</label>
     <input type="text" id="medNote" placeholder="مثل: حبة وحدة بعد الأكل">
+
+    <label class="f">نوعه</label>
+    <div class="seg" id="medKind">
+      <button type="button" data-k="daily" class="on">يومي دائم</button>
+      <button type="button" data-k="course">مؤقت (كورس)</button>
+    </div>
+    <div id="courseBox" hidden>
+      <div class="row" style="gap:10px;margin-top:10px">
+        <div class="grow"><label class="f" for="medStart" style="margin-top:0">يبدأ من</label><input type="date" id="medStart"></div>
+        <div style="width:110px"><label class="f" for="medDays" style="margin-top:0">كم يوم؟</label><input type="number" id="medDays" min="1" max="365" value="7" inputmode="numeric"></div>
+      </div>
+      <div class="muted" id="medEndText" style="margin-top:6px"></div>
+    </div>
+
     <label class="f">الأوقات</label>
     <div class="times" id="medTimes"></div>
-    <div class="row" style="margin-top:12px;gap:8px">
-      <button class="btn light2 sm" id="addTime">إضافة وقت</button>
-      <div class="grow"></div>
-      <button class="btn sm light2" id="medCancel" hidden>إلغاء التعديل</button>
-      <button class="btn" id="medSave">حفظ الدواء</button>
-    </div>
+    <button class="btn light2 sm" id="addTime" style="margin-top:10px">إضافة وقت</button>
+
+    <button class="btn full" id="medSave" style="margin-top:20px">حفظ الدواء</button>
   </div>
-</section>
+</div>
 
 <!-- الإعدادات -->
 <section id="s-settings">
@@ -262,7 +300,7 @@ function renderMembers() {
     const c = document.createElement("div"); c.className = "card member";
     c.innerHTML = `
       <div class="row">
-        <button class="ph" style="${m.photo_url ? `background-image:url('${esc(m.photo_url)}')` : ""}" aria-label="تغيير الصورة">${m.photo_url ? "" : esc((m.tablet_label || m.name).charAt(0))}<small>صورة</small></button>
+        <button class="ph" style="${m.photo_url ? `background-image:url('${esc(m.photo_url)}')` : ""}" aria-label="تغيير الصورة">${m.photo_url ? "" : esc((m.tablet_label || m.name).charAt(0))}<small>${m.photo_url ? "تغيير" : "أضف صورة"}</small></button>
         <div class="grow"><b>${esc(m.tablet_label || m.name)}</b><div class="muted">تيليجرام: ${esc(m.name)}${m.tg_username ? ` (@${esc(m.tg_username)})` : ""}</div></div>
         <div style="display:flex;flex-direction:column;gap:4px"><button class="x" data-mv="-1" aria-label="فوق">↑</button><button class="x" data-mv="1" aria-label="تحت">↓</button></div>
       </div>
@@ -271,7 +309,7 @@ function renderMembers() {
       <div class="tog" style="margin-top:12px">يظهر على التابلت<input type="checkbox" class="sw" data-f="show_on_tablet" ${m.show_on_tablet ? "checked" : ""}></div>
       <div class="tog">يوصله النداء والتنبيهات<input type="checkbox" class="sw" data-f="receives_alerts" ${m.receives_alerts ? "checked" : ""}></div>
       <div class="tog">مدير (يوصله تنبيه لو التابلت فصل)<input type="checkbox" class="sw" data-f="is_admin" ${m.is_admin ? "checked" : ""}></div>
-      <div class="tog" style="justify-content:flex-end"><button class="btn sm red del">حذف</button></div>`;
+      <div class="tog" style="justify-content:space-between"><button class="btn sm light2 tgp">${m.photo_url ? "استبدل بصورة تيليجرام" : "جيب صورته من تيليجرام"}</button><button class="btn sm red del">حذف</button></div>`;
     const file = document.createElement("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true; c.append(file);
     c.querySelector(".ph").onclick = () => file.click();
     file.onchange = async () => {
@@ -282,6 +320,11 @@ function renderMembers() {
     };
     c.querySelector(".save").onclick = async () => { await api("member_update", { id: m.id, fields: { tablet_label: c.querySelector(".lbl").value.trim() || null } }); toast("حفظت الاسم"); load(); };
     c.querySelectorAll(".sw").forEach((s) => s.onchange = async () => { await api("member_update", { id: m.id, fields: { [s.dataset.f]: s.checked } }); toast("تم"); });
+    c.querySelector(".tgp").onclick = async () => {
+      const r = await api("sync_tg_photos", { member_id: m.id, force: true });
+      toast(r.updated ? "تمت إضافة صورته" : "صورته في تيليجرام مخفية، اضغط على الدائرة وارفع صورة");
+      load();
+    };
     c.querySelector(".del").onclick = async () => { if (!confirm(`حذف ${m.tablet_label || m.name}؟`)) return; await api("member_delete", { id: m.id }); load(); };
     c.querySelectorAll("[data-mv]").forEach((b) => b.onclick = () => move(i, +b.dataset.mv));
     box.append(c);
@@ -293,11 +336,11 @@ async function move(i, dir) {
   await Promise.all(arr.map((m, k) => api("member_update", { id: m.id, fields: { sort: k } })));
   load();
 }
-function shrink(f) {
+function shrink(f, max = 520) {
   return new Promise((res, rej) => {
     const img = new Image(); const url = URL.createObjectURL(f);
     img.onload = () => {
-      const s = Math.min(1, 520 / Math.max(img.width, img.height));
+      const s = Math.min(1, max / Math.max(img.width, img.height));
       const cv = document.createElement("canvas"); cv.width = img.width * s; cv.height = img.height * s;
       cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
       res(cv.toDataURL("image/jpeg", 0.85));
@@ -311,43 +354,119 @@ async function share(url, text) {
 }
 
 // ---------- meds ----------
-let editing = null;
+let editing = null, form = { kind: "daily", box: null, pill: null };
+const todayStr = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+const addDays = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const dayDiff = (a, b) => Math.round((new Date(b + "T12:00:00Z") - new Date(a + "T12:00:00Z")) / 864e5);
+const fmtDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("ar-SA-u-nu-latn", { weekday: "long", day: "numeric", month: "long" });
+
 function timeRow(v = "") {
   const w = document.createElement("div"); w.className = "tm";
   w.innerHTML = `<input type="time" value="${v}"><button class="x" aria-label="حذف الوقت">×</button>`;
   w.querySelector("button").onclick = () => w.remove();
   $("medTimes").append(w);
 }
-function resetForm() {
-  editing = null; $("medName").value = ""; $("medNote").value = ""; $("medTimes").innerHTML = ""; timeRow("08:00");
-  $("medFormTitle").textContent = "دواء جديد"; $("medCancel").hidden = true;
+function setKind(k) {
+  form.kind = k;
+  $("medKind").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.k === k));
+  $("courseBox").hidden = k !== "course";
+  courseText();
 }
+function courseText() {
+  const s0 = $("medStart").value, n = +$("medDays").value;
+  $("medEndText").textContent = s0 && n > 0 ? `آخر يوم: ${fmtDate(addDays(s0, n - 1))}` : "";
+}
+function setShot(which, url) {
+  form[which] = url;
+  const el = $(which === "box" ? "shotBox" : "shotPill");
+  el.style.backgroundImage = url ? `url("${url}")` : "none";
+  el.classList.toggle("has", !!url);
+  el.querySelector(".rm")?.remove();
+  if (url) {
+    const rm = document.createElement("i"); rm.className = "rm"; rm.textContent = "×"; rm.setAttribute("role", "button");
+    rm.onclick = (e) => { e.stopPropagation(); setShot(which, null); };
+    el.append(rm);
+  }
+}
+function pickShot(which) {
+  const f = document.createElement("input"); f.type = "file"; f.accept = "image/*"; f.capture = "environment";
+  f.onchange = async () => {
+    if (!f.files[0]) return;
+    toast("جاري رفع الصورة…");
+    const data = await shrink(f.files[0], 1000);
+    const r = await api("upload_image", { data });
+    if (r.ok) { setShot(which, r.url); toast("تمت إضافة الصورة"); } else toast("ما انرفعت الصورة");
+  };
+  f.click();
+}
+$("shotBox").onclick = () => pickShot("box");
+$("shotPill").onclick = () => pickShot("pill");
+$("medKind").querySelectorAll("button").forEach((b) => b.onclick = () => setKind(b.dataset.k));
+$("medStart").oninput = courseText; $("medDays").oninput = courseText;
 $("addTime").onclick = () => timeRow("");
-$("medCancel").onclick = resetForm;
+
+function openMed(m) {
+  editing = m || null;
+  $("medFormTitle").textContent = m ? "تعديل " + m.name : "دواء جديد";
+  $("medName").value = m?.name || ""; $("medPurpose").value = m?.purpose || ""; $("medNote").value = m?.note || "";
+  $("medTimes").innerHTML = ""; (m?.times?.length ? m.times : ["08:00"]).forEach((t) => timeRow(t));
+  $("medStart").value = m?.start_date || todayStr();
+  $("medDays").value = m?.start_date && m?.end_date ? dayDiff(m.start_date, m.end_date) + 1 : 7;
+  setKind(m?.kind || "daily");
+  setShot("box", m?.box_photo_url || null); setShot("pill", m?.pill_photo_url || null);
+  $("medSheet").hidden = false;
+}
+$("medAdd").onclick = () => openMed(null);
+$("medClose").onclick = () => { $("medSheet").hidden = true; };
+$("medSheet").onclick = (e) => { if (e.target.id === "medSheet") $("medSheet").hidden = true; };
+
 $("medSave").onclick = async () => {
   const times = [...$("medTimes").querySelectorAll("input")].map((i) => i.value).filter(Boolean);
   const name = $("medName").value.trim();
   if (!name) return toast("اكتب اسم الدواء");
   if (!times.length) return toast("أضف وقت واحد على الأقل");
+  const med = {
+    id: editing?.id, name, purpose: $("medPurpose").value.trim(), note: $("medNote").value.trim(), times,
+    active: editing ? editing.active : true, kind: form.kind,
+    box_photo_url: form.box, pill_photo_url: form.pill,
+  };
+  if (form.kind === "course") {
+    const s0 = $("medStart").value, n = +$("medDays").value;
+    if (!s0 || !(n > 0)) return toast("حدد تاريخ البداية وعدد الأيام");
+    med.start_date = s0; med.end_date = addDays(s0, n - 1);
+  }
   $("medSave").disabled = true;
-  const r = await api("med_upsert", { med: { id: editing?.id, name, note: $("medNote").value.trim(), times, active: editing ? editing.active : true } });
+  const r = await api("med_upsert", { med });
   $("medSave").disabled = false;
-  if (r.ok) { toast("حفظت الدواء"); resetForm(); load(); } else toast("ما انحفظ");
+  if (r.ok) { toast("حفظت الدواء"); $("medSheet").hidden = true; load(); } else toast("ما انحفظ");
 };
+
+function medStatus(m) {
+  if (!m.active) return ['<span class="chip grey">موقوف</span>', 2];
+  if (m.kind !== "course") return ['<span class="chip">يومي دائم</span>', 0];
+  const t = todayStr();
+  if (m.start_date && m.start_date > t) return [`<span class="chip brass">يبدأ ${fmtDate(m.start_date)}</span>`, 1];
+  if (m.end_date && m.end_date < t) return ['<span class="chip grey">انتهى الكورس</span>', 3];
+  const left = m.end_date ? dayDiff(t, m.end_date) + 1 : null;
+  return [`<span class="chip brass">مؤقت${left ? `، باقي ${left} ${left === 1 ? "يوم" : left <= 10 ? "أيام" : "يوم"}` : ""}</span>`, 0];
+}
 function renderMeds() {
   const box = $("medList"); box.innerHTML = "";
-  if (!(D.meds || []).length) box.innerHTML = '<div class="card muted">ما فيه أدوية للحين. أضف أول دواء من النموذج تحت.</div>';
-  for (const m of D.meds || []) {
-    const c = document.createElement("div"); c.className = "card";
-    c.innerHTML = `<div class="row"><div class="grow"><b>${esc(m.name)}</b>${m.note ? `<div class="muted">${esc(m.note)}</div>` : ""}</div><input type="checkbox" class="sw" ${m.active ? "checked" : ""} aria-label="مفعّل"></div>
-      <div class="times">${(m.times || []).map((t) => `<span class="chip brass">${tm(`2000-01-01T${t}:00`)}</span>`).join("")}</div>
+  const meds = [...(D.meds || [])].sort((a, b) => medStatus(a)[1] - medStatus(b)[1]);
+  if (!meds.length) box.innerHTML = '<div class="card muted">ما فيه أدوية للحين. اضغط "إضافة دواء".</div>';
+  for (const m of meds) {
+    const c = document.createElement("div"); c.className = "card medcard";
+    const pics = [m.box_photo_url, m.pill_photo_url].filter(Boolean).map((u) => `<i style="background-image:url('${esc(u)}')"></i>`).join("");
+    c.innerHTML = `<div class="row" style="align-items:flex-start">
+        ${pics ? `<div class="pics">${pics}</div>` : ""}
+        <div class="grow"><b>${esc(m.name)}</b>${m.purpose ? `<div class="muted">${esc(m.purpose)}</div>` : ""}${m.note ? `<div class="muted">${esc(m.note)}</div>` : ""}</div>
+        <input type="checkbox" class="sw" ${m.active ? "checked" : ""} aria-label="مفعّل">
+      </div>
+      <div class="times" style="margin-top:10px">${medStatus(m)[0]}${(m.times || []).map((t) => `<span class="chip grey">${tm(`2000-01-01T${t}:00`)}</span>`).join("")}</div>
+      ${m.kind === "course" && m.start_date ? `<div class="muted" style="margin-top:6px">من ${fmtDate(m.start_date)} إلى ${fmtDate(m.end_date)}</div>` : ""}
       <div class="row" style="margin-top:10px;justify-content:flex-end;gap:8px"><button class="btn sm light2 ed">تعديل</button><button class="btn sm red dl">حذف</button></div>`;
     c.querySelector(".sw").onchange = async (e) => { await api("med_upsert", { med: { ...m, active: e.target.checked } }); toast(e.target.checked ? "شغّلت الدواء" : "وقفت الدواء"); load(); };
-    c.querySelector(".ed").onclick = () => {
-      editing = m; $("medName").value = m.name; $("medNote").value = m.note || ""; $("medTimes").innerHTML = "";
-      (m.times || []).forEach((t) => timeRow(t)); $("medFormTitle").textContent = "تعديل " + m.name; $("medCancel").hidden = false;
-      $("medForm").scrollIntoView({ behavior: "smooth" });
-    };
+    c.querySelector(".ed").onclick = () => openMed(m);
     c.querySelector(".dl").onclick = async () => { if (!confirm(`حذف ${m.name}؟`)) return; await api("med_delete", { id: m.id }); load(); };
     box.append(c);
   }
@@ -397,7 +516,7 @@ $("testHelp").onclick = async () => {
   const r = await api("help"); toast(r.delivered ? "انرسل النداء" : "ما وصل، تأكد من البوت"); load();
 };
 
-if (TOKEN) { resetForm(); load(); setInterval(load, 20000); document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && load()); }
+if (TOKEN) { load(); setInterval(load, 20000); document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && load()); }
 </script>
 </body>
 </html>

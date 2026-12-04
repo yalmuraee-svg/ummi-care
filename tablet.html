@@ -74,7 +74,12 @@
   #ovHelp .ghost{color:#fff;border-color:rgba(255,255,255,.6)}
   @keyframes breathe{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{transform:scale(1.06);box-shadow:0 0 0 3vh rgba(255,255,255,0)}}
 
-  .pill{width:20vh;height:20vh;border-radius:50%;background:var(--dome-soft);display:grid;place-items:center}
+  .dosepics{display:flex;align-items:center;gap:3vw}
+  .pill{width:22vh;height:22vh;border-radius:50%;background:var(--dome-soft) center/cover no-repeat;display:grid;place-items:center;border:.6vh solid var(--line)}
+  .pill.photo svg{display:none}
+  .boxpic{width:26vh;height:20vh;border-radius:2.4vh;background:var(--surface) center/cover no-repeat;border:.6vh solid var(--line);display:none}
+  .boxpic.photo{display:block}
+  #dosePurpose{font-size:clamp(22px,4vh,44px);color:var(--brass);font-weight:600}
   .pill svg{width:11vh;height:11vh}
   #doseWhen{color:var(--brass);font-size:clamp(20px,3.4vh,36px)}
 
@@ -158,9 +163,13 @@
 </div>
 
 <div class="ov" id="ovDose">
-  <div class="pill"><svg style="color:var(--dome)"><use href="#i-pill"/></svg></div>
+  <div class="dosepics">
+    <div class="pill" id="dosePill"><svg style="color:var(--dome)"><use href="#i-pill"/></svg></div>
+    <div class="boxpic" id="doseBox"></div>
+  </div>
   <div id="doseWhen"></div>
   <h1 id="doseName"></h1>
+  <div id="dosePurpose"></div>
   <p id="doseNote"></p>
   <button class="big" id="doseTaken">أخذته</button>
   <button class="ghost" id="doseLater">بعد شوي</button>
@@ -543,9 +552,15 @@ function showNextDose() {
   currentDose = d;
   $("doseWhen").textContent = "وقت الدواء، الساعة " + new Date(d.scheduled_at).toLocaleTimeString("ar-SA-u-nu-latn", { hour: "numeric", minute: "2-digit" });
   $("doseName").textContent = d.name;
+  $("dosePurpose").textContent = d.purpose || "";
   $("doseNote").textContent = d.note || "";
+  const pill = $("dosePill"), boxp = $("doseBox");
+  pill.style.backgroundImage = d.pill_photo_url ? `url("${d.pill_photo_url}")` : "none";
+  pill.classList.toggle("photo", !!d.pill_photo_url);
+  boxp.style.backgroundImage = d.box_photo_url ? `url("${d.box_photo_url}")` : "none";
+  boxp.classList.toggle("photo", !!d.box_photo_url);
   show("ovDose");
-  if (!announced.has(d.id)) { announced.add(d.id); chime(2); setTimeout(() => say(`وقت دواء ${d.name}`), 2300); }
+  if (!announced.has(d.id)) { announced.add(d.id); chime(2); setTimeout(() => say(`وقت دواء ${d.purpose || d.name}`), 2300); }
 }
 $("doseTaken").onclick = async () => {
   if (!currentDose) return;
