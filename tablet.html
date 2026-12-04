@@ -138,6 +138,7 @@
   </main>
   <footer>
     <div class="net"><i class="dot" id="netDot"></i><span id="netText">جاري الاتصال…</span></div>
+    <div id="camWarn" style="color:var(--help)"></div>
     <div id="battery"></div>
   </footer>
 </div>
@@ -418,10 +419,22 @@ async function joinCall({ url, alert_id, name, mode, outgoing }) {
         $("callTimer").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
       }, 1000);
     };
+    callObj.on("joined-meeting", () => {
+      try {
+        callObj.setLocalAudio(true);
+        if (mode === "video") {
+          callObj.setLocalVideo(true);
+          // retry: some Android builds ignore the first request right after join
+          setTimeout(() => { try { if (callObj && !callObj.localVideo()) callObj.setLocalVideo(true); } catch {} }, 2500);
+          setTimeout(() => { try { if (callObj && !callObj.localVideo()) callObj.setLocalVideo(true); } catch {} }, 6000);
+        }
+      } catch (e) { console.warn(e); }
+    });
+    callObj.on("camera-error", (e) => { console.warn("camera-error", e); toast("الكاميرا ما اشتغلت، افحصوا صلاحية الكاميرا"); });
     callObj.on("participant-joined", markAnswered);
     callObj.on("participant-left", () => { if (callCtx?.answered && others() < 1) endCall(); });
     callObj.on("left-meeting", () => endCall(true));
-    await callObj.join({ url, startVideoOff: mode === "audio" });
+    await callObj.join({ url, startVideoOff: mode === "audio", startAudioOff: false });
     if (others() > 0) markAnswered();
     if (outgoing) noAnswerTimer = setTimeout(() => {
       if (callCtx && !callCtx.answered) { $("callStatus").textContent = `${name} ما رد`; setTimeout(() => endCall(), 2500); }
@@ -546,9 +559,31 @@ async function subscribe(topic) {
     .subscribe();
 }
 
+// ---------- camera & mic permission ----------
+let camState = "unknown";
+async function warmPermissions() {
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+    st.getTracks().forEach((t) => t.stop());
+    camState = "granted";
+  } catch (e) { camState = "denied"; console.warn("media permission", e); }
+  camStatus();
+}
+async function camStatus() {
+  try {
+    const c = await navigator.permissions.query({ name: "camera" });
+    camState = c.state;
+    c.onchange = camStatus;
+  } catch {}
+  $("battery").dataset.cam = camState;
+  const warn = camState === "denied" ? "الكاميرا مقفلة، افتحوا صلاحيتها من Chrome" : "";
+  $("camWarn").textContent = warn;
+}
+
 // ---------- start ----------
 $("startBtn").onclick = () => {
   hide("ovStart");
+  warmPermissions();
   chime(1); keepAwake();
   try { document.documentElement.requestFullscreen?.(); } catch {}
 };
@@ -557,6 +592,7 @@ try {
   if (audio.state === "running") { hide("ovStart"); keepAwake(); }
 } catch {}
 if (TOKEN) {
+  setTimeout(() => { camStatus().then(() => { if (camState !== "granted") warmPermissions(); }); }, 1500);
   refresh();
   setInterval(refresh, 30000);
   setInterval(netStatus, 10000);
