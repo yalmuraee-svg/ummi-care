@@ -47,6 +47,49 @@
   #ovMeds{justify-content:flex-start;padding:3vh 4vw;gap:2vh}
   #ovMeds .top{width:100%;display:flex;align-items:center;justify-content:space-between}
   #ovMeds h1{font-size:clamp(32px,6vh,64px)}
+  #ovMeds .acts{display:flex;gap:1.6vw}
+  .med .edit{flex:none;align-self:center}
+  .med.inactive{opacity:.5}
+  input,textarea{user-select:text;-webkit-user-select:text}
+
+  /* PIN pad */
+  #ovPin{z-index:13}
+  #pinDots{display:flex;gap:2.4vh;min-height:5vh}
+  #pinDots i{width:3.6vh;height:3.6vh;border-radius:50%;border:.4vh solid var(--muted)}
+  #pinDots i.on{background:var(--ink);border-color:var(--ink)}
+  #pinPad{display:grid;grid-template-columns:repeat(3,13vh);gap:1.6vh}
+  #pinPad button{height:10vh;border-radius:2vh;background:var(--surface2);border:2px solid var(--line);font-size:clamp(26px,5vh,52px);font-weight:600}
+  #pinPad button:active{background:var(--dome-soft)}
+  #pinMsg{color:var(--brass);font-size:clamp(18px,3vh,32px);min-height:4vh}
+
+  /* medicine form */
+  #ovMedForm{z-index:13;justify-content:flex-start;padding:2.4vh 4vw;gap:1.6vh}
+  #ovMedForm .top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:2vw}
+  #ovMedForm h1{font-size:clamp(28px,5vh,52px)}
+  .mf{width:100%;flex:1;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:1.6vh 3vw;align-content:start;text-align:right;padding-bottom:2vh}
+  .mf .full{grid-column:1/-1}
+  .mf label{display:block;font-size:clamp(16px,2.6vh,28px);color:var(--muted);margin-bottom:.8vh}
+  .mf input{width:100%;font:inherit;font-size:clamp(20px,3.4vh,36px);padding:1.4vh 1.4vw;border-radius:1.6vh;background:var(--surface);border:2px solid var(--line);color:var(--ink);color-scheme:dark}
+  .mf input:focus{outline:none;border-color:var(--dome)}
+  .seg2{display:flex;gap:1vw}
+  .seg2 button{flex:1;padding:1.4vh 1vw;border-radius:1.6vh;border:2px solid var(--line);font-size:clamp(18px,3vh,32px);color:var(--muted)}
+  .seg2 button.on{background:var(--dome-soft);border-color:var(--dome);color:var(--ink);font-weight:600}
+  #mfTimes{display:flex;flex-wrap:wrap;gap:1.2vh;align-items:center}
+  #mfTimes .t{display:flex;align-items:center;gap:.6vw}
+  #mfTimes input{width:auto}
+  #mfTimes .x,.addt{font-size:clamp(18px,3vh,32px);padding:1vh 1.6vw;border-radius:1.4vh;border:2px solid var(--line);color:var(--muted)}
+  .shots{display:flex;gap:2vw}
+  .shot{flex:1;height:20vh;border-radius:2vh;border:2px dashed var(--line);background:var(--surface) center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8vh;color:var(--muted);font-size:clamp(16px,2.6vh,28px)}
+  .shot svg{width:6vh;height:6vh}
+  .shot.has{border-style:solid;color:transparent}
+  .shot.has svg{display:none}
+  #mfEnd{color:var(--brass);font-size:clamp(16px,2.6vh,28px);margin-top:.8vh}
+  .danger{color:var(--help);border-color:var(--help)}
+
+  /* camera */
+  #ovCam{z-index:14;padding:0;gap:0;background:#000}
+  #camVideo{flex:1;width:100%;object-fit:contain;min-height:0}
+  #ovCam .controls{width:100%;display:flex;justify-content:center;gap:3vw;padding:2vh 3vw;background:var(--bg)}
   #medList{width:100%;flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,58vh),1fr));gap:2vh;align-content:start;padding-bottom:2vh}
   .med{display:flex;gap:2.4vw;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:3vh;padding:2vh 2vw;text-align:right}
   .med .mp{width:15vh;height:15vh;flex:none;border-radius:50%;background:var(--dome-soft) center/cover no-repeat;display:grid;place-items:center}
@@ -147,6 +190,7 @@
   <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
   <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
   <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
 </svg>
 
@@ -177,8 +221,40 @@
 </div>
 
 <div class="ov" id="ovMeds">
-  <div class="top"><h1>أدوية اليوم</h1><button class="ghost" id="medsBack">رجوع</button></div>
+  <div class="top"><h1 id="medsTitle">أدوية اليوم</h1><div class="acts"><button class="ghost" id="medsEdit">تعديل الأدوية</button><button class="big" id="medsNew" hidden style="padding:1.6vh 3vw;font-size:clamp(20px,3.4vh,36px)">+ إضافة دواء</button><button class="ghost" id="medsBack">رجوع</button></div></div>
   <div id="medList"></div>
+</div>
+
+<div class="ov" id="ovPin">
+  <h1 id="pinTitle" style="font-size:clamp(28px,5vh,52px)">الرمز</h1>
+  <div id="pinDots"></div>
+  <div id="pinMsg"></div>
+  <div id="pinPad"></div>
+  <button class="ghost" id="pinBack">رجوع</button>
+</div>
+
+<div class="ov" id="ovMedForm">
+  <div class="top"><h1 id="mfTitle">دواء جديد</h1><div class="acts" style="display:flex;gap:1.6vw"><button class="ghost danger" id="mfDelete" hidden>حذف</button><button class="ghost" id="mfBack">رجوع</button><button class="big" id="mfSave" style="padding:1.6vh 4vw;font-size:clamp(22px,3.8vh,40px)">حفظ</button></div></div>
+  <div class="mf">
+    <div><label for="mfName">اسم الدواء</label><input id="mfName" type="text" autocomplete="off"></div>
+    <div><label for="mfPurpose">لأيش؟</label><input id="mfPurpose" type="text" autocomplete="off" placeholder="مثلًا: للضغط"></div>
+    <div class="full"><label for="mfNote">ملاحظة</label><input id="mfNote" type="text" autocomplete="off" placeholder="مثلًا: حبة بعد الأكل"></div>
+    <div class="full"><label>الصور</label><div class="shots">
+      <button class="shot" id="mfBox"><svg><use href="#i-camera"/></svg>صورة الكرتون</button>
+      <button class="shot" id="mfPill"><svg><use href="#i-camera"/></svg>صورة الحبة</button>
+    </div></div>
+    <div class="full"><label>النوع</label><div class="seg2" id="mfKind"><button data-k="daily">يومي</button><button data-k="course">مؤقت (مثل المضاد)</button></div></div>
+    <div id="mfCourse" class="full" hidden><div style="display:grid;grid-template-columns:1fr 1fr;gap:3vw">
+      <div><label for="mfStart">يبدأ من</label><input id="mfStart" type="date"></div>
+      <div><label for="mfDays">كم يوم؟</label><input id="mfDays" type="number" min="1" max="365" inputmode="numeric"></div>
+    </div><div id="mfEnd"></div></div>
+    <div class="full"><label>الأوقات</label><div id="mfTimes"></div></div>
+  </div>
+</div>
+
+<div class="ov" id="ovCam">
+  <video id="camVideo" playsinline autoplay muted></video>
+  <div class="controls"><button class="ghost" id="camBack">رجوع</button><button class="big" id="camShot">صوّر</button></div>
 </div>
 
 <div class="ov show" id="ovStart">
@@ -254,7 +330,11 @@
 <script type="module">
 const C = window.UMMI;
 const $ = (id) => document.getElementById(id);
-const show = (id) => $(id).classList.add("show");
+const show = (id) => {
+  // calls and the help screen always win over the medicines screens
+  if (["ovRing", "ovHelp", "ovInCall", "ovPick"].includes(id) && typeof closeMeds === "function") { try { closeCam(); hide("ovMedForm"); closeMeds(); } catch {} }
+  $(id).classList.add("show");
+};
 const hide = (id) => $(id).classList.remove("show");
 
 // ---------- token ----------
@@ -384,6 +464,7 @@ function render() {
 // ---------- medicines list ----------
 const hm = (at) => new Date(at).toLocaleTimeString("ar-SA-u-nu-latn", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Riyadh" });
 function renderMeds() {
+  if (editPin) return renderEditList();
   const meds = S.meds || [];
   const now = Date.now();
   const upcoming = meds.flatMap((m) => m.times.filter((t) => t.status === "pending" && new Date(t.at) > now - 15 * 60e3).map((t) => t.at)).sort();
@@ -416,8 +497,185 @@ function renderMeds() {
   }
 }
 let medsTimer = null;
-$("medsBtn").onclick = () => { renderMeds(); show("ovMeds"); clearTimeout(medsTimer); medsTimer = setTimeout(() => hide("ovMeds"), 3 * 60e3); };
-$("medsBack").onclick = () => { hide("ovMeds"); clearTimeout(medsTimer); };
+function armMedsTimer() { clearTimeout(medsTimer); medsTimer = setTimeout(() => { if (!$("ovMedForm").classList.contains("show") && !$("ovCam").classList.contains("show")) closeMeds(); else armMedsTimer(); }, 3 * 60e3); }
+function closeMeds() { editPin = null; allMeds = []; hide("ovMeds"); hide("ovPin"); clearTimeout(medsTimer); setEditUi(); }
+$("medsBtn").onclick = () => { editPin = null; setEditUi(); renderMeds(); show("ovMeds"); armMedsTimer(); };
+$("medsBack").onclick = () => { if (editPin) { editPin = null; setEditUi(); renderMeds(); refresh(); } else closeMeds(); };
+
+// ---------- editing medicines on the tablet (behind a PIN) ----------
+let editPin = null, allMeds = [];
+function setEditUi() {
+  $("medsTitle").textContent = editPin ? "تعديل الأدوية" : "أدوية اليوم";
+  $("medsEdit").hidden = !!editPin; $("medsNew").hidden = !editPin;
+}
+async function loadAllMeds() {
+  const r = await api("meds_all", { pin: editPin });
+  if (r.error) { editPin = null; setEditUi(); toast("انتهت صلاحية الرمز"); return renderMeds(); }
+  allMeds = r.meds || []; renderEditList();
+}
+function renderEditList() {
+  const list = $("medList"); list.innerHTML = "";
+  if (!allMeds.length) { list.innerHTML = '<div class="empty">ما فيه أدوية. اضغط "إضافة دواء".</div>'; return; }
+  for (const m of allMeds) {
+    const c = document.createElement("div"); c.className = "med" + (m.active ? "" : " inactive");
+    const mp = document.createElement("div"); mp.className = "mp";
+    if (m.pill_photo_url) mp.style.backgroundImage = `url("${m.pill_photo_url}")`; else mp.innerHTML = '<svg><use href="#i-pill"/></svg>';
+    const info = document.createElement("div"); info.className = "mi";
+    const n = document.createElement("div"); n.className = "mn"; n.textContent = m.name; info.append(n);
+    const w = document.createElement("div"); w.className = "mw";
+    w.textContent = [m.purpose, m.kind === "course" ? `مؤقت${m.end_date ? " لين " + fmtDay(m.end_date) : ""}` : "يومي", m.active ? "" : "موقّف"].filter(Boolean).join("، ");
+    info.append(w);
+    const ts = document.createElement("div"); ts.className = "times";
+    for (const t of m.times || []) { const chip = document.createElement("span"); chip.className = "tm"; chip.textContent = hm(`2000-01-01T${t}:00+03:00`); ts.append(chip); }
+    info.append(ts);
+    const b = document.createElement("button"); b.className = "ghost edit"; b.textContent = "تعديل"; b.onclick = () => openMedForm(m);
+    c.append(mp, info, b); list.append(c);
+  }
+}
+const fmtDay = (d) => new Date(d + "T12:00:00+03:00").toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long" });
+
+// PIN pad
+let pinMode = "unlock", pinVal = "", pinFirst = "";
+function pinDraw() {
+  $("pinDots").innerHTML = "";
+  const n = Math.max(4, pinVal.length);
+  for (let i = 0; i < n; i++) { const d = document.createElement("i"); if (i < pinVal.length) d.className = "on"; $("pinDots").append(d); }
+}
+(function buildPad() {
+  const keys = ["1","2","3","4","5","6","7","8","9","⌫","0","تم"];
+  for (const k of keys) {
+    const b = document.createElement("button"); b.textContent = k;
+    b.onclick = () => {
+      if (k === "⌫") pinVal = pinVal.slice(0, -1);
+      else if (k === "تم") return pinSubmit();
+      else if (pinVal.length < 8) pinVal += k;
+      $("pinMsg").textContent = ""; pinDraw();
+    };
+    $("pinPad").append(b);
+  }
+})();
+function openPin(mode) {
+  pinMode = mode; pinVal = ""; pinFirst = "";
+  $("pinTitle").textContent = mode === "create" ? "اختر رمز لتعديل الأدوية" : "اكتب رمز تعديل الأدوية";
+  $("pinMsg").textContent = mode === "create" ? "٤ أرقام أو أكثر، احفظه عندك" : "";
+  pinDraw(); show("ovPin");
+}
+async function pinSubmit() {
+  if (pinVal.length < 4) { $("pinMsg").textContent = "الرمز ٤ أرقام على الأقل"; return; }
+  if (pinMode === "create") {
+    if (!pinFirst) { pinFirst = pinVal; pinVal = ""; $("pinTitle").textContent = "اكتب الرمز مرة ثانية"; $("pinMsg").textContent = ""; return pinDraw(); }
+    if (pinFirst !== pinVal) { pinFirst = ""; pinVal = ""; $("pinTitle").textContent = "اختر رمز لتعديل الأدوية"; $("pinMsg").textContent = "الرمزين مو نفس بعض، جرّب من جديد"; return pinDraw(); }
+    const r = await api("meds_pin_set", { pin: pinVal }).catch(() => ({}));
+    if (!r.ok) { $("pinMsg").textContent = "ما انحفظ الرمز"; return; }
+  } else {
+    const r = await api("meds_unlock", { pin: pinVal }).catch(() => ({}));
+    if (!r.ok) { pinVal = ""; pinDraw(); $("pinMsg").textContent = "رمز غلط"; return; }
+  }
+  editPin = pinVal; hide("ovPin"); setEditUi(); armMedsTimer();
+  $("medList").innerHTML = '<div class="empty">جاري التحميل…</div>';
+  loadAllMeds();
+}
+$("pinBack").onclick = () => hide("ovPin");
+$("medsEdit").onclick = async () => {
+  armMedsTimer();
+  const r = await api("meds_pin_status").catch(() => null);
+  if (!r) return toast("ما فيه اتصال بالإنترنت");
+  openPin(r.set ? "unlock" : "create");
+};
+
+// medicine form
+const mf = { id: null, active: true, kind: "daily", box: null, pill: null };
+const todayRiyadh = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+const addDays = (d, n) => new Date(Date.parse(d + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const dayDiff = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 864e5);
+function mfTime(v) {
+  const w = document.createElement("div"); w.className = "t";
+  w.innerHTML = `<input type="time" value="${v}"><button class="x" aria-label="حذف الوقت">×</button>`;
+  w.querySelector("button").onclick = () => w.remove();
+  $("mfTimes").insertBefore(w, $("mfTimes").querySelector(".addt"));
+}
+function mfKind(k) {
+  mf.kind = k;
+  $("mfKind").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.k === k));
+  $("mfCourse").hidden = k !== "course"; mfEndText();
+}
+function mfEndText() {
+  const s0 = $("mfStart").value, n = +$("mfDays").value;
+  $("mfEnd").textContent = s0 && n > 0 ? `آخر يوم: ${fmtDay(addDays(s0, n - 1))}` : "";
+}
+function mfShot(which, url) {
+  mf[which] = url;
+  const el = $(which === "box" ? "mfBox" : "mfPill");
+  el.style.backgroundImage = url ? `url("${url}")` : "none";
+  el.classList.toggle("has", !!url);
+}
+function openMedForm(m) {
+  mf.id = m?.id || null; mf.active = m ? m.active : true;
+  $("mfTitle").textContent = m ? "تعديل " + m.name : "دواء جديد";
+  $("mfName").value = m?.name || ""; $("mfPurpose").value = m?.purpose || ""; $("mfNote").value = m?.note || "";
+  $("mfTimes").innerHTML = '<button class="addt">+ وقت</button>';
+  $("mfTimes").querySelector(".addt").onclick = () => mfTime("");
+  (m?.times?.length ? m.times : ["08:00"]).forEach((t) => mfTime(t));
+  $("mfStart").value = m?.start_date || todayRiyadh();
+  $("mfDays").value = m?.start_date && m?.end_date ? dayDiff(m.start_date, m.end_date) + 1 : 7;
+  mfKind(m?.kind || "daily");
+  mfShot("box", m?.box_photo_url || null); mfShot("pill", m?.pill_photo_url || null);
+  $("mfDelete").hidden = !m; $("mfDelete").textContent = "حذف"; $("mfDelete").dataset.sure = "";
+  show("ovMedForm"); armMedsTimer();
+}
+$("medsNew").onclick = () => openMedForm(null);
+$("mfBack").onclick = () => hide("ovMedForm");
+$("mfKind").querySelectorAll("button").forEach((b) => b.onclick = () => mfKind(b.dataset.k));
+$("mfStart").oninput = mfEndText; $("mfDays").oninput = mfEndText;
+$("mfSave").onclick = async () => {
+  const name = $("mfName").value.trim();
+  const times = [...$("mfTimes").querySelectorAll("input")].map((i) => i.value).filter(Boolean);
+  if (!name) return toast("اكتب اسم الدواء");
+  if (!times.length) return toast("أضف وقت واحد على الأقل");
+  const med = { id: mf.id, name, purpose: $("mfPurpose").value.trim(), note: $("mfNote").value.trim(), times, active: mf.active, kind: mf.kind, box_photo_url: mf.box, pill_photo_url: mf.pill };
+  if (mf.kind === "course") {
+    const s0 = $("mfStart").value, n = +$("mfDays").value;
+    if (!s0 || !(n > 0)) return toast("حدد تاريخ البداية وعدد الأيام");
+    med.start_date = s0; med.end_date = addDays(s0, n - 1);
+  }
+  $("mfSave").disabled = true;
+  const r = await api("med_upsert", { med, pin: editPin }).catch(() => ({}));
+  $("mfSave").disabled = false;
+  if (!r.ok) return toast("ما انحفظ، تأكد من الإنترنت");
+  toast("حفظت الدواء"); hide("ovMedForm"); loadAllMeds(); refresh();
+};
+$("mfDelete").onclick = async () => {
+  const b = $("mfDelete");
+  if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "متأكد؟ اضغط مرة ثانية"; return; }
+  const r = await api("med_delete", { id: mf.id, pin: editPin }).catch(() => ({}));
+  if (!r.ok) return toast("ما انحذف");
+  toast("حذفت الدواء"); hide("ovMedForm"); loadAllMeds(); refresh();
+};
+
+// camera for medicine photos (uses the same camera permission as calls)
+let camStream = null, camFor = null;
+async function openCam(which) {
+  if (callCtx) return;
+  camFor = which;
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 } }, audio: false });
+  } catch { return toast("الكاميرا ما اشتغلت"); }
+  $("camVideo").srcObject = camStream; show("ovCam");
+}
+function closeCam() { camStream?.getTracks().forEach((t) => t.stop()); camStream = null; $("camVideo").srcObject = null; hide("ovCam"); }
+$("mfBox").onclick = () => openCam("box");
+$("mfPill").onclick = () => openCam("pill");
+$("camBack").onclick = closeCam;
+$("camShot").onclick = async () => {
+  const v = $("camVideo"); if (!v.videoWidth) return;
+  const k = Math.min(1, 1000 / Math.max(v.videoWidth, v.videoHeight));
+  const cv = document.createElement("canvas"); cv.width = Math.round(v.videoWidth * k); cv.height = Math.round(v.videoHeight * k);
+  cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
+  const data = cv.toDataURL("image/jpeg", 0.82);
+  const which = camFor; closeCam(); toast("جاري حفظ الصورة…");
+  const r = await api("upload_image", { data, pin: editPin }).catch(() => ({}));
+  if (r.ok) { mfShot(which, r.url); toast("تمت إضافة الصورة"); } else toast("ما انحفظت الصورة");
+};
 
 // ---------- help ----------
 const helpState = { id: null };
@@ -617,7 +875,7 @@ $("ringNo").onclick = () => decline();
 let currentDose = null;
 const announced = new Set();
 function showNextDose() {
-  if (callCtx || ring) return;
+  if (callCtx || ring || editPin) return;
   const now = Date.now();
   // a reminder lives 15 minutes from its time, then quietly disappears
   S.doses = (S.doses || []).filter((x) => now - new Date(x.scheduled_at).getTime() < 15 * 60e3);

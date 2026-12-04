@@ -176,6 +176,11 @@
     <label class="f" for="motherInput" style="margin-top:0">تظهر في التابلت والرسائل</label>
     <div class="row"><input type="text" id="motherInput" class="grow"><button class="btn" id="motherSave">حفظ</button></div>
   </div>
+  <h2>تعديل الأدوية من التابلت</h2>
+  <div class="card">
+    <label class="f" for="medsPinInput" style="margin-top:0" id="medsPinState">رمز يفتح "تعديل الأدوية" على التابلت (٤ أرقام أو أكثر)</label>
+    <div class="row"><input type="password" id="medsPinInput" class="grow" inputmode="numeric" autocomplete="new-password" placeholder="رمز جديد"><button class="btn" id="medsPinSave">حفظ</button></div>
+  </div>
   <h2>تجربة</h2>
   <div class="card">
     <div class="row"><div class="grow">رسالة تجربة للقروب</div><button class="btn sm light2" id="testMsg">أرسل</button></div>
@@ -235,6 +240,7 @@ async function load() {
 function render() {
   $("mName").textContent = D.mother;
   if (document.activeElement !== $("motherInput")) $("motherInput").value = D.mother;
+  $("medsPinState").textContent = D.meds_pin_set ? "الرمز محدد. تقدر تغيّره هنا:" : "ما فيه رمز للحين. حدده هنا أو من التابلت أول مرة:";
   // tablet
   const t = D.tablet;
   const online = t?.last_seen && Date.now() - new Date(t.last_seen) < 120e3;
@@ -504,6 +510,12 @@ $("newTablet").onclick = async () => {
   $("tabletLink").innerHTML = `<div class="linkbox">${esc(url)}</div><button class="btn sm light2" id="copyTab">نسخ الرابط</button>`;
   $("copyTab").onclick = () => share(url, "رابط التابلت");
   load();
+};
+$("medsPinSave").onclick = async () => {
+  const v = $("medsPinInput").value.trim();
+  if (!/^\d{4,8}$/.test(v)) return toast("الرمز أرقام فقط، من ٤ إلى ٨");
+  const r = await api("set_meds_pin", { value: v });
+  $("medsPinInput").value = ""; toast(r.ok ? "حفظت الرمز" : "ما انحفظ"); load();
 };
 $("motherSave").onclick = async () => { await api("set_mother_name", { value: $("motherInput").value.trim() }); toast("حفظت"); load(); };
 $("testMsg").onclick = async () => { const r = await api("test_alert"); toast(r.ok ? "وصلت الرسالة ✅" : "ما وصلت، تأكد من البوت والقروب"); };
