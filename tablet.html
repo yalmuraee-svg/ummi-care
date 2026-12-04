@@ -219,6 +219,11 @@ const hide = (id) => $(id).classList.remove("show");
 const hp = new URLSearchParams(location.hash.slice(1));
 if (hp.get("t")) { try { localStorage.setItem("ummi_tablet", hp.get("t")); } catch {} history.replaceState(null, "", location.pathname); }
 let TOKEN = null; try { TOKEN = localStorage.getItem("ummi_tablet"); } catch {}
+// the app may hand over the link after the page has loaded (same URL, new #t=) — save it and restart
+addEventListener("hashchange", () => {
+  const t = new URLSearchParams(location.hash.slice(1)).get("t");
+  if (t) { try { localStorage.setItem("ummi_tablet", t); } catch {} location.replace(location.pathname); }
+});
 if (!TOKEN) { hide("ovStart"); show("ovLink"); }
 
 async function api(action, body = {}) {
