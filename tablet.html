@@ -307,7 +307,7 @@ async function refresh() {
   if (!TOKEN) return;
   try {
     const b = await readBattery();
-    const res = await api("state", { ...b, info: { ua: navigator.userAgent.slice(0, 160), w: innerWidth, h: innerHeight, app: window.UmmiApp?.version?.() || null } });
+    const res = await api("state", { ...b, info: { ua: navigator.userAgent.slice(0, 160), w: innerWidth, h: innerHeight, app: window.UmmiApp?.version?.() || null, v: new Date(document.lastModified).toISOString() } });
     if (res.error) throw new Error(res.error);
     S = res; lastOk = Date.now();
     render(); subscribe(res.channel);

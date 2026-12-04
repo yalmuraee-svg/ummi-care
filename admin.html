@@ -242,7 +242,8 @@ function render() {
   $("tabState").textContent = !t ? "التابلت غير مربوط" : online ? "التابلت شغال" : "التابلت فاصل";
   $("tabSub").textContent = !t ? "أنشئ رابط التابلت من الإعدادات" :
     (t.last_seen ? `آخر اتصال ${ago(t.last_seen)}` : "ما اتصل للحين") +
-    (t.battery != null ? `، البطارية ${t.battery}%${t.charging ? " على الشاحن" : ""}` : "");
+    (t.battery != null ? `، البطارية ${t.battery}%${t.charging ? " على الشاحن" : ""}` : "") +
+    (t.info?.v && Date.parse(t.info.v) >= Date.parse(document.lastModified) - 60e3 ? "، على آخر نسخة ✅" : "، نسخته قديمة (يتحدث لحاله خلال دقايق)");
   $("topSub").textContent = D.bot.group_linked ? `القروب: ${D.bot.group_title || "مربوط"}` : "القروب غير مربوط";
 
   // open alert
