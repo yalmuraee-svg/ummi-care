@@ -37,6 +37,31 @@
   .help span{font-size:clamp(48px,11vh,118px);font-weight:700;line-height:1}
   .help small{font-size:clamp(17px,2.8vh,30px);opacity:.9;font-weight:400}
 
+  .col{display:grid;grid-template-rows:1fr auto;gap:2vh;min-height:0}
+  .medsBtn{display:flex;align-items:center;gap:2vw;padding:1.8vh 2.4vw;border-radius:3vh;background:var(--surface);border:2px solid var(--line);text-align:right}
+  .medsBtn:active{background:var(--dome-soft);border-color:var(--dome)}
+  .medsBtn svg{width:7vh;height:7vh;color:var(--dome);flex:none}
+  .medsBtn b{display:block;font-size:clamp(24px,4.4vh,46px);font-weight:700;line-height:1.1}
+  .medsBtn small{display:block;font-size:clamp(16px,2.6vh,28px);color:var(--brass);margin-top:.4vh}
+
+  #ovMeds{justify-content:flex-start;padding:3vh 4vw;gap:2vh}
+  #ovMeds .top{width:100%;display:flex;align-items:center;justify-content:space-between}
+  #ovMeds h1{font-size:clamp(32px,6vh,64px)}
+  #medList{width:100%;flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,58vh),1fr));gap:2vh;align-content:start;padding-bottom:2vh}
+  .med{display:flex;gap:2.4vw;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:3vh;padding:2vh 2vw;text-align:right}
+  .med .mp{width:15vh;height:15vh;flex:none;border-radius:50%;background:var(--dome-soft) center/cover no-repeat;display:grid;place-items:center}
+  .med .mp svg{width:7vh;height:7vh;color:var(--dome)}
+  .med .mb{width:13vh;height:11vh;flex:none;border-radius:1.6vh;background:var(--surface2) center/cover no-repeat}
+  .med .mi{flex:1;min-width:0}
+  .med .mn{font-size:clamp(24px,4.2vh,44px);font-weight:700;line-height:1.15}
+  .med .mw{font-size:clamp(18px,3vh,32px);color:var(--brass);font-weight:600}
+  .med .mx{font-size:clamp(15px,2.4vh,26px);color:var(--muted);margin-top:.4vh}
+  .times{display:flex;flex-wrap:wrap;gap:1vh;margin-top:1.2vh}
+  .tm{font-size:clamp(16px,2.6vh,28px);padding:.6vh 1.4vw;border-radius:1.4vh;border:2px solid var(--line);color:var(--ink)}
+  .tm.taken{background:var(--dome-soft);border-color:var(--dome);color:var(--dome)}
+  .tm.past{color:var(--muted);opacity:.6}
+  .tm.next{border-color:var(--brass);color:var(--brass)}
+
   .family{display:flex;flex-direction:column;min-height:0}
   .family h2{font-size:clamp(20px,3.2vh,34px);font-weight:400;margin-bottom:1.6vh;color:var(--muted)}
   .grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,22vh),1fr));gap:2vh;align-content:start;overflow:auto;padding:.4vh}
@@ -131,11 +156,14 @@
     <div class="clock"><div class="t" id="clock">--:--</div><div class="d" id="date"></div><div class="h" id="hijri"></div></div>
   </header>
   <main>
-    <button class="help" id="helpBtn" aria-label="نداء">
-      <svg><use href="#i-bell"/></svg>
-      <span>نداء</span>
-      <small>اضغطي، ويوصل النداء لعيالك</small>
-    </button>
+    <div class="col">
+      <button class="help" id="helpBtn" aria-label="نداء">
+        <svg><use href="#i-bell"/></svg>
+        <span>نداء</span>
+        <small>اضغطي، ويوصل النداء لعيالك</small>
+      </button>
+      <button class="medsBtn" id="medsBtn"><svg><use href="#i-pill"/></svg><span><b>أدويتي</b><small id="medsNext"></small></span></button>
+    </div>
     <section class="family">
       <h2>اضغطي على الصورة عشان تتصلين</h2>
       <div class="grid" id="family"></div>
@@ -146,6 +174,11 @@
     <div id="camWarn" style="color:var(--help)"></div>
     <div id="battery"></div>
   </footer>
+</div>
+
+<div class="ov" id="ovMeds">
+  <div class="top"><h1>أدوية اليوم</h1><button class="ghost" id="medsBack">رجوع</button></div>
+  <div id="medList"></div>
 </div>
 
 <div class="ov show" id="ovStart">
@@ -344,8 +377,47 @@ function render() {
   if (a && (a.status === "open" || a.status === "acked") && Date.now() - new Date(a.created_at) < 15 * 60e3) {
     if (helpState.id !== a.id && !dismissed.has(a.id) && !callCtx) showHelp(a.id, a.status === "acked" ? { who: a.acked_by, mode: a.ack_mode } : null);
   }
+  renderMeds();
   showNextDose();
 }
+
+// ---------- medicines list ----------
+const hm = (at) => new Date(at).toLocaleTimeString("ar-SA-u-nu-latn", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Riyadh" });
+function renderMeds() {
+  const meds = S.meds || [];
+  const now = Date.now();
+  const upcoming = meds.flatMap((m) => m.times.filter((t) => t.status === "pending" && new Date(t.at) > now - 15 * 60e3).map((t) => t.at)).sort();
+  $("medsNext").textContent = !meds.length ? "ما فيه أدوية مضافة" : upcoming.length ? `الجاي الساعة ${hm(upcoming[0])}` : "خلصت أدوية اليوم";
+  const nextAt = upcoming[0];
+  const list = $("medList"); list.innerHTML = "";
+  if (!meds.length) { list.innerHTML = '<div class="empty">ما فيه أدوية مضافة للحين.</div>'; return; }
+  for (const m of meds) {
+    const c = document.createElement("div"); c.className = "med";
+    const mp = document.createElement("div"); mp.className = "mp";
+    if (m.pill_photo_url) mp.style.backgroundImage = `url("${m.pill_photo_url}")`;
+    else mp.innerHTML = '<svg><use href="#i-pill"/></svg>';
+    const info = document.createElement("div"); info.className = "mi";
+    const n = document.createElement("div"); n.className = "mn"; n.textContent = m.name; info.append(n);
+    if (m.purpose) { const w = document.createElement("div"); w.className = "mw"; w.textContent = m.purpose; info.append(w); }
+    const extra = [m.note, m.kind === "course" && m.end_date ? `ينتهي ${new Date(m.end_date + "T12:00:00+03:00").toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long" })}` : ""].filter(Boolean).join("، ");
+    if (extra) { const x = document.createElement("div"); x.className = "mx"; x.textContent = extra; info.append(x); }
+    const ts = document.createElement("div"); ts.className = "times";
+    for (const t of m.times) {
+      const chip = document.createElement("span");
+      const past = t.status !== "taken" && new Date(t.at) < now - 15 * 60e3;
+      chip.className = "tm" + (t.status === "taken" ? " taken" : past ? " past" : t.at === nextAt ? " next" : "");
+      chip.textContent = (t.status === "taken" ? "✓ " : "") + hm(t.at);
+      ts.append(chip);
+    }
+    info.append(ts);
+    c.append(mp, info);
+    if (m.box_photo_url) { const mb = document.createElement("div"); mb.className = "mb"; mb.style.backgroundImage = `url("${m.box_photo_url}")`; c.append(mb); }
+    list.append(c);
+  }
+}
+let medsTimer = null;
+$("medsBtn").onclick = () => { renderMeds(); show("ovMeds"); clearTimeout(medsTimer); medsTimer = setTimeout(() => hide("ovMeds"), 3 * 60e3); };
+$("medsBack").onclick = () => { hide("ovMeds"); clearTimeout(medsTimer); };
 
 // ---------- help ----------
 const helpState = { id: null };
