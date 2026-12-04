@@ -251,6 +251,7 @@ function chime(times = 2, notes = [659, 880]) {
   } catch {}
 }
 function say(text) {
+  if (window.UmmiApp?.speak) { try { window.UmmiApp.speak(text); return; } catch {} }
   try {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "ar-SA"; u.rate = 0.85; u.volume = 1;
@@ -271,6 +272,16 @@ let lastOk = 0, battery = null, channel = null, sb = null;
 const snoozed = new Map();
 
 async function readBattery() {
+  if (window.UmmiApp?.battery) {
+    try {
+      const [p, c] = String(window.UmmiApp.battery()).split(",");
+      if (p) {
+        const pct = Number(p), charging = c === "true";
+        $("battery").textContent = `البطارية ${pct}%${charging ? "، على الشاحن" : ""}`;
+        return { battery: pct, charging };
+      }
+    } catch {}
+  }
   try { battery = battery || await navigator.getBattery?.(); } catch {}
   if (!battery) return {};
   const pct = Math.round(battery.level * 100);
@@ -282,7 +293,7 @@ async function refresh() {
   if (!TOKEN) return;
   try {
     const b = await readBattery();
-    const res = await api("state", { ...b, info: { ua: navigator.userAgent.slice(0, 160), w: innerWidth, h: innerHeight } });
+    const res = await api("state", { ...b, info: { ua: navigator.userAgent.slice(0, 160), w: innerWidth, h: innerHeight, app: window.UmmiApp?.version?.() || null } });
     if (res.error) throw new Error(res.error);
     S = res; lastOk = Date.now();
     render(); subscribe(res.channel);
