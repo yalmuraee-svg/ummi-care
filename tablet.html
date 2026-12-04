@@ -448,7 +448,26 @@ async function joinCall({ url, alert_id, name, mode, outgoing }) {
     });
     callObj.on("camera-error", (e) => { console.warn("camera-error", e); toast("الكاميرا ما اشتغلت، افحصوا صلاحية الكاميرا"); });
     callObj.on("participant-joined", markAnswered);
-    callObj.on("participant-left", () => { if (callCtx?.answered && others() < 1) endCall(); });
+    callObj.on("participant-left", (ev) => {
+      if (!callCtx?.answered) return;
+      const gone = ev?.participant?.session_id;
+      const left = Object.values(callObj.participants()).filter((p) => !p.local && p.session_id !== gone).length;
+      if (left < 1) endCall();
+    });
+    // watchdog: whoever hangs up (or just closes the page), the tablet never stays stuck on the call screen
+    let aloneSince = 0;
+    callCtx.watch = setInterval(() => {
+      if (!callObj || !callCtx) return;
+      let n = 0;
+      try { n = others(); } catch {}
+      if (n > 0) { aloneSince = 0; if (!callCtx.answered) markAnswered(); return; }
+      if (!aloneSince) aloneSince = Date.now();
+      const limit = callCtx.answered ? 6000 : (outgoing ? 60000 : 20000);
+      if (Date.now() - aloneSince > limit) {
+        $("callStatus").textContent = callCtx.answered ? "انتهت المكالمة" : (outgoing ? `${name} ما رد` : "المتصل قفل الخط");
+        endCall();
+      }
+    }, 2000);
     callObj.on("left-meeting", () => endCall(true));
     await callObj.join({ url, startVideoOff: mode === "audio", startAudioOff: false });
     if (others() > 0) markAnswered();
@@ -463,7 +482,7 @@ async function joinCall({ url, alert_id, name, mode, outgoing }) {
 async function endCall(fromEvent = false) {
   if (!callCtx) { hide("ovInCall"); return; }
   const ctx = callCtx; callCtx = null;
-  clearTimeout(noAnswerTimer); clearInterval(durTimer);
+  clearTimeout(noAnswerTimer); clearInterval(durTimer); clearInterval(ctx.watch);
   try { if (!fromEvent) await callObj?.leave(); } catch {}
   try { callObj?.destroy(); } catch {}
   callObj = null; $("frame").innerHTML = "";
