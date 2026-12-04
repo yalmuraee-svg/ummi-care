@@ -547,7 +547,9 @@ const announced = new Set();
 function showNextDose() {
   if (callCtx || ring) return;
   const now = Date.now();
-  const d = (S.doses || []).find((x) => !(snoozed.get(x.id) > now));
+  // a reminder lives 15 minutes from its time, then quietly disappears
+  S.doses = (S.doses || []).filter((x) => now - new Date(x.scheduled_at).getTime() < 15 * 60e3);
+  const d = S.doses.find((x) => !(snoozed.get(x.id) > now));
   if (!d) { if (currentDose) { hide("ovDose"); currentDose = null; } return; }
   currentDose = d;
   $("doseWhen").textContent = "وقت الدواء، الساعة " + new Date(d.scheduled_at).toLocaleTimeString("ar-SA-u-nu-latn", { hour: "numeric", minute: "2-digit" });

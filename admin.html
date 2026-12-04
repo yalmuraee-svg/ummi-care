@@ -253,7 +253,7 @@ function render() {
   const dl = $("todayDoses");
   dl.innerHTML = (D.doses || []).length ? "" : '<div class="muted">ما فيه أدوية اليوم. أضفها من تبويب الأدوية.</div>';
   for (const d of D.doses || []) {
-    const st = { taken: ["أخذته", ""], pending: [new Date(d.scheduled_at) > Date.now() ? "بعدين" : "حان وقته", "brass"], late: ["متأخر", "red"], skipped: ["تخطّي", "grey"] }[d.status];
+    const st = { taken: ["أخذته", ""], pending: [new Date(d.scheduled_at) > Date.now() ? "بعدين" : "حان وقته", "brass"], late: ["انتهى التذكير", "grey"], skipped: ["انتهى التذكير", "grey"] }[d.status];
     const row = document.createElement("div");
     row.innerHTML = `<span class="t">${tm(d.scheduled_at)}</span><div class="grow">${esc(d.medication?.name)}${d.confirmed_by ? `<div class="muted">أكّد: ${esc(d.confirmed_by)}</div>` : ""}</div><span class="chip ${st[1]}">${st[0]}</span>`;
     if ((d.status === "late" || d.status === "pending") && new Date(d.scheduled_at) <= Date.now()) {
@@ -309,7 +309,7 @@ function renderMembers() {
       <div class="tog" style="margin-top:12px">يظهر على التابلت<input type="checkbox" class="sw" data-f="show_on_tablet" ${m.show_on_tablet ? "checked" : ""}></div>
       <div class="tog">يوصله النداء والتنبيهات<input type="checkbox" class="sw" data-f="receives_alerts" ${m.receives_alerts ? "checked" : ""}></div>
       <div class="tog">مدير (يوصله تنبيه لو التابلت فصل)<input type="checkbox" class="sw" data-f="is_admin" ${m.is_admin ? "checked" : ""}></div>
-      <div class="tog" style="justify-content:space-between"><button class="btn sm light2 tgp">${m.photo_url ? "استبدل بصورة تيليجرام" : "جيب صورته من تيليجرام"}</button><button class="btn sm red del">حذف</button></div>`;
+      <div class="tog" style="justify-content:flex-end"><button class="btn sm red del">حذف</button></div>`;
     const file = document.createElement("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true; c.append(file);
     c.querySelector(".ph").onclick = () => file.click();
     file.onchange = async () => {
@@ -320,11 +320,6 @@ function renderMembers() {
     };
     c.querySelector(".save").onclick = async () => { await api("member_update", { id: m.id, fields: { tablet_label: c.querySelector(".lbl").value.trim() || null } }); toast("حفظت الاسم"); load(); };
     c.querySelectorAll(".sw").forEach((s) => s.onchange = async () => { await api("member_update", { id: m.id, fields: { [s.dataset.f]: s.checked } }); toast("تم"); });
-    c.querySelector(".tgp").onclick = async () => {
-      const r = await api("sync_tg_photos", { member_id: m.id, force: true });
-      toast(r.updated ? "تمت إضافة صورته" : "صورته في تيليجرام مخفية، اضغط على الدائرة وارفع صورة");
-      load();
-    };
     c.querySelector(".del").onclick = async () => { if (!confirm(`حذف ${m.tablet_label || m.name}؟`)) return; await api("member_delete", { id: m.id }); load(); };
     c.querySelectorAll("[data-mv]").forEach((b) => b.onclick = () => move(i, +b.dataset.mv));
     box.append(c);
