@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1A17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رعاية أمي">
+<title>رعاية أمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+  :root{--paper:#0E1A17;--card:#16261F;--field:#1D3129;--ink:#EEF4F0;--dome:#3DA673;--dome-soft:#1E3B2E;--help:#E8604F;--help-soft:#3A1E1A;--brass:#D9B45E;--brass-soft:#33291A;--muted:#93A89F;--line:#28403A;color-scheme:dark}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:var(--paper);color:var(--ink);font-family:"Readex Pro",system-ui,sans-serif;font-size:16px;line-height:1.5;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  button,input{font:inherit;color:inherit}
+  button{border:0;background:none;cursor:pointer}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+
+  .top{background:#0A1411;color:var(--ink);border-bottom:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top)) 20px 22px}
+  .top h1{font-size:24px;font-weight:600}
+  .top p{color:var(--muted);font-size:14px}
+  .wrap{max-width:640px;margin:0 auto;padding:16px}
+  section{display:none} section.on{display:block}
+  h2{font-size:18px;font-weight:600;margin:22px 4px 10px}
+  h2:first-child{margin-top:4px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  .row{display:flex;align-items:center;gap:12px}
+  .grow{flex:1;min-width:0}
+  .muted{color:var(--muted);font-size:14px}
+  .chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--dome-soft);color:var(--dome);white-space:nowrap}
+  .chip.red{background:var(--help-soft);color:var(--help)} .chip.brass{background:var(--brass-soft);color:var(--brass)} .chip.grey{background:var(--field);color:var(--muted)}
+
+  .status{display:flex;gap:14px;align-items:center}
+  .status .big{font-size:22px;font-weight:600}
+  .light{width:14px;height:14px;border-radius:50%;background:#5C6E67;flex:none}
+  .light.on{background:var(--dome);box-shadow:0 0 0 5px var(--dome-soft)} .light.off{background:var(--help);box-shadow:0 0 0 5px var(--help-soft)}
+
+  .list>div{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .list>div:first-child{border-top:0}
+  .t{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;min-width:66px}
+
+  .btn{background:var(--dome);color:#06110D;border-radius:12px;padding:11px 16px;font-weight:500}
+  .btn.light2{background:var(--dome-soft);color:var(--dome)}
+  .btn.red{background:var(--help-soft);color:var(--help)}
+  .btn.sm{padding:6px 12px;font-size:14px;border-radius:10px}
+  .btn.full{width:100%}
+  .btn:disabled{opacity:.5}
+
+  .member .ph{width:64px;height:64px;border-radius:50%;background:var(--dome-soft) center/cover no-repeat;display:grid;place-items:center;font-weight:700;font-size:24px;color:var(--dome);flex:none;position:relative}
+  .member .ph small{position:absolute;bottom:-2px;left:-2px;background:var(--ink);color:var(--paper);font-size:11px;border-radius:99px;padding:1px 7px}
+  label.f{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+  input[type=text],input[type=time]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--field);color:var(--ink);font-size:16px;color-scheme:dark}
+  .tog{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+  .sw{appearance:none;width:46px;height:28px;border-radius:99px;background:#3A4F48;position:relative;transition:background .15s;flex:none}
+  .sw::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:right .15s}
+  .sw:checked{background:var(--dome)} .sw:checked::after{right:21px}
+  .times{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .times .tm{display:flex;align-items:center;gap:4px}
+  .times input{width:120px}
+  .x{width:30px;height:30px;border-radius:50%;background:var(--field);color:var(--muted);font-size:18px;line-height:1}
+  .note{background:var(--brass-soft);border-radius:14px;padding:14px 16px;font-size:15px;margin-bottom:12px}
+  .note code{background:var(--field);border-radius:6px;padding:1px 6px;font-size:14px;direction:ltr;display:inline-block}
+  .linkbox{direction:ltr;text-align:left;font-size:13px;word-break:break-all;background:var(--field);border:1px dashed var(--line);border-radius:10px;padding:10px;margin:10px 0}
+
+  nav{position:fixed;bottom:0;inset-inline:0;background:#0A1411;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+  nav button{padding:10px 0 8px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+  nav button svg{width:24px;height:24px}
+  nav button.on{color:var(--dome);font-weight:600}
+  .toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;font-size:15px}
+  .toast.show{opacity:1}
+  .gate{max-width:420px;margin:30vh auto 0;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<div id="gate" class="gate" hidden>
+  <h2>الرابط ناقص</h2>
+  <p class="muted">افتح لوحة التحكم من الرابط الكامل اللي أرسلته لك.</p>
+</div>
+
+<div id="appRoot" hidden>
+<div class="top"><h1>رعاية <span id="mName">أمي</span></h1><p id="topSub">لوحة التحكم</p></div>
+<div class="wrap">
+
+<!-- الحالة -->
+<section id="s-home" class="on">
+  <div class="card"><div class="status"><i class="light" id="tabLight"></i><div class="grow"><div class="big" id="tabState">—</div><div class="muted" id="tabSub"></div></div></div></div>
+  <div id="openAlert"></div>
+  <h2>أدوية اليوم</h2>
+  <div class="card list" id="todayDoses"></div>
+  <h2>آخر النداءات والمكالمات</h2>
+  <div class="card list" id="alertsList"></div>
+</section>
+
+<!-- العائلة -->
+<section id="s-family">
+  <div class="note" id="joinNote"></div>
+  <div id="members"></div>
+</section>
+
+<!-- الأدوية -->
+<section id="s-meds">
+  <div id="medList"></div>
+  <div class="card" id="medForm">
+    <h2 id="medFormTitle" style="margin-top:0">دواء جديد</h2>
+    <label class="f" for="medName">اسم الدواء</label>
+    <input type="text" id="medName" placeholder="مثل: دواء الضغط">
+    <label class="f" for="medNote">ملاحظة تظهر للوالدة (اختياري)</label>
+    <input type="text" id="medNote" placeholder="مثل: حبة وحدة بعد الأكل">
+    <label class="f">الأوقات</label>
+    <div class="times" id="medTimes"></div>
+    <div class="row" style="margin-top:12px;gap:8px">
+      <button class="btn light2 sm" id="addTime">إضافة وقت</button>
+      <div class="grow"></div>
+      <button class="btn sm light2" id="medCancel" hidden>إلغاء التعديل</button>
+      <button class="btn" id="medSave">حفظ الدواء</button>
+    </div>
+  </div>
+</section>
+
+<!-- الإعدادات -->
+<section id="s-settings">
+  <h2>بوت تيليجرام</h2>
+  <div class="card" id="botCard"></div>
+  <h2>المكالمات</h2>
+  <div class="card" id="callCard"></div>
+  <h2>رابط التابلت</h2>
+  <div class="card">
+    <p class="muted">افتح هذا الرابط على التابلت مرة وحدة، وبعدها يشتغل لحاله. إنشاء رابط جديد يفصل الرابط القديم.</p>
+    <div id="tabletLink"></div>
+    <button class="btn full" id="newTablet" style="margin-top:10px">إنشاء رابط للتابلت</button>
+  </div>
+  <h2>الاسم اللي يظهر</h2>
+  <div class="card">
+    <label class="f" for="motherInput" style="margin-top:0">تظهر في التابلت والرسائل</label>
+    <div class="row"><input type="text" id="motherInput" class="grow"><button class="btn" id="motherSave">حفظ</button></div>
+  </div>
+  <h2>تجربة</h2>
+  <div class="card">
+    <div class="row"><div class="grow">رسالة تجربة للقروب</div><button class="btn sm light2" id="testMsg">أرسل</button></div>
+    <div class="row" style="margin-top:12px"><div class="grow">نداء تجريبي كامل<br><span class="muted">يوصل كأنه منها</span></div><button class="btn sm red" id="testHelp">ابدأ</button></div>
+  </div>
+</section>
+</div>
+
+<nav>
+  <button data-s="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>الحالة</button>
+  <button data-s="family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14.5A6.5 6.5 0 0 1 21.5 20"/></svg>العائلة</button>
+  <button data-s="meds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>الأدوية</button>
+  <button data-s="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>الإعدادات</button>
+</nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const C = window.UMMI;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const hp = new URLSearchParams(location.hash.slice(1));
+if (hp.get("a")) { try { localStorage.setItem("ummi_admin", hp.get("a")); } catch {} history.replaceState(null, "", location.pathname); }
+let TOKEN = null; try { TOKEN = localStorage.getItem("ummi_admin"); } catch {}
+if (!TOKEN) $("gate").hidden = false; else $("appRoot").hidden = false;
+
+async function api(action, body = {}) {
+  const r = await fetch(C.API, { method: "POST", headers: { "content-type": "application/json", "x-ummi-token": TOKEN }, body: JSON.stringify({ action, ...body }) });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { $("appRoot").hidden = true; $("gate").hidden = false; }
+  return j;
+}
+function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); }
+const tm = (d) => new Date(d).toLocaleTimeString("ar-SA-u-nu-latn", { hour: "numeric", minute: "2-digit" });
+const ago = (d) => {
+  const m = Math.round((Date.now() - new Date(d)) / 60000);
+  if (m < 1) return "الحين"; if (m < 60) return `قبل ${m} دقيقة`;
+  const h = Math.round(m / 60); if (h < 24) return `قبل ${h} ساعة`;
+  return new Date(d).toLocaleDateString("ar-SA-u-nu-latn", { day: "numeric", month: "long" });
+};
+
+// nav
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach((s) => s.classList.toggle("on", s.id === "s-" + b.dataset.s));
+  scrollTo(0, 0);
+});
+
+let D = null;
+async function load() {
+  const r = await api("admin_state");
+  if (r.error) return;
+  D = r; render();
+}
+
+function render() {
+  $("mName").textContent = D.mother;
+  if (document.activeElement !== $("motherInput")) $("motherInput").value = D.mother;
+  // tablet
+  const t = D.tablet;
+  const online = t?.last_seen && Date.now() - new Date(t.last_seen) < 120e3;
+  $("tabLight").className = "light " + (t ? (online ? "on" : "off") : "");
+  $("tabState").textContent = !t ? "التابلت غير مربوط" : online ? "التابلت شغال" : "التابلت فاصل";
+  $("tabSub").textContent = !t ? "أنشئ رابط التابلت من الإعدادات" :
+    (t.last_seen ? `آخر اتصال ${ago(t.last_seen)}` : "ما اتصل للحين") +
+    (t.battery != null ? `، البطارية ${t.battery}%${t.charging ? " على الشاحن" : ""}` : "");
+  $("topSub").textContent = D.bot.group_linked ? `القروب: ${D.bot.group_title || "مربوط"}` : "القروب غير مربوط";
+
+  // open alert
+  const open = (D.alerts || []).find((a) => a.kind === "help" && a.status === "open");
+  $("openAlert").innerHTML = open ? `<div class="card" style="border-color:var(--help);background:var(--help-soft)"><b style="color:var(--help)">🔔 ${esc(D.mother)} تنادي الحين</b><div class="muted">من الساعة ${tm(open.created_at)}، ما أحد استلم للحين</div></div>` : "";
+
+  // doses
+  const dl = $("todayDoses");
+  dl.innerHTML = (D.doses || []).length ? "" : '<div class="muted">ما فيه أدوية اليوم. أضفها من تبويب الأدوية.</div>';
+  for (const d of D.doses || []) {
+    const st = { taken: ["أخذته", ""], pending: [new Date(d.scheduled_at) > Date.now() ? "بعدين" : "حان وقته", "brass"], late: ["متأخر", "red"], skipped: ["تخطّي", "grey"] }[d.status];
+    const row = document.createElement("div");
+    row.innerHTML = `<span class="t">${tm(d.scheduled_at)}</span><div class="grow">${esc(d.medication?.name)}${d.confirmed_by ? `<div class="muted">أكّد: ${esc(d.confirmed_by)}</div>` : ""}</div><span class="chip ${st[1]}">${st[0]}</span>`;
+    if ((d.status === "late" || d.status === "pending") && new Date(d.scheduled_at) <= Date.now()) {
+      const b = document.createElement("button"); b.className = "btn sm light2"; b.textContent = "انأخذ";
+      b.onclick = async () => { b.disabled = true; await api("dose_set", { id: d.id, status: "taken" }); toast("سجّلته"); load(); };
+      row.append(b);
+    }
+    dl.append(row);
+  }
+
+  // alerts
+  const al = $("alertsList");
+  const names = Object.fromEntries((D.members || []).map((m) => [m.id, m.tablet_label || m.name]));
+  const list = (D.alerts || []).slice(0, 15);
+  al.innerHTML = list.length ? "" : '<div class="muted">ما فيه نداءات للحين.</div>';
+  for (const a of list) {
+    const who = esc(names[a.target_member] || "");
+    const cm = a.call_mode === "video" ? "فيديو" : "صوتي";
+    const what = a.kind === "help" ? "نداء" : a.kind === "call" ? (a.initiator === "tablet" ? `اتصال ${cm} منها لـ${who}` : `اتصال ${cm} من ${who}`) : a.kind === "call_request" ? `طلب اتصال من ${who}` : "تجربة";
+    const st = a.kind === "call" ? (a.status === "acked" ? '<span class="chip">تمت</span>' : a.status === "open" ? '<span class="chip brass">جارية</span>' : '<span class="chip grey">فائتة</span>') :
+      a.status === "acked" ? `<span class="chip">${esc(a.acked_by)} ${a.ack_mode === "call" ? "اتصل" : "راح"}</span>` :
+      a.status === "open" ? '<span class="chip red">ينتظر</span>' : a.status === "cancelled" ? '<span class="chip grey">لغته</span>' : '<span class="chip grey">انتهى بدون رد</span>';
+    const row = document.createElement("div");
+    row.innerHTML = `<span class="t">${tm(a.created_at)}</span><div class="grow">${what}<div class="muted">${ago(a.created_at)}${a.acked_at ? `، الرد بعد ${Math.max(1, Math.round((new Date(a.acked_at) - new Date(a.created_at)) / 60000))} د` : ""}</div></div>${st}`;
+    al.append(row);
+  }
+
+  const busy = document.activeElement && document.activeElement.matches('input');
+  if (!busy || !$('members').contains(document.activeElement)) renderMembers();
+  if (!busy || !$('medList').contains(document.activeElement)) renderMeds();
+  renderBot(); renderCalls();
+}
+
+// ---------- family ----------
+function renderMembers() {
+  const bot = D.bot.username;
+  $("joinNote").innerHTML = bot
+    ? `<b>تضيف أحد من العائلة؟</b><br>يفتح الرابط هذا ويضغط <b>Start</b>، وبيطلع هنا على طول:<div class="linkbox">https://t.me/${esc(bot)}</div><button class="btn sm" id="shareBot">مشاركة الرابط</button>`
+    : "اربط البوت أول من تبويب الإعدادات، وبعدها تقدر تضيف العائلة.";
+  if (bot) $("shareBot").onclick = () => share(`https://t.me/${bot}`, `سجّل في نظام نداء ${D.mother}: افتح الرابط واضغط Start`);
+  const box = $("members"); box.innerHTML = "";
+  if (!(D.members || []).length) box.innerHTML = '<div class="card muted">ما سجّل أحد للحين.</div>';
+  (D.members || []).forEach((m, i) => {
+    const c = document.createElement("div"); c.className = "card member";
+    c.innerHTML = `
+      <div class="row">
+        <button class="ph" style="${m.photo_url ? `background-image:url('${esc(m.photo_url)}')` : ""}" aria-label="تغيير الصورة">${m.photo_url ? "" : esc((m.tablet_label || m.name).charAt(0))}<small>صورة</small></button>
+        <div class="grow"><b>${esc(m.tablet_label || m.name)}</b><div class="muted">تيليجرام: ${esc(m.name)}${m.tg_username ? ` (@${esc(m.tg_username)})` : ""}</div></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><button class="x" data-mv="-1" aria-label="فوق">↑</button><button class="x" data-mv="1" aria-label="تحت">↓</button></div>
+      </div>
+      <label class="f">الاسم على التابلت</label>
+      <div class="row"><input type="text" value="${esc(m.tablet_label || "")}" placeholder="${esc(m.name)}" class="grow lbl"><button class="btn sm save">حفظ</button></div>
+      <div class="tog" style="margin-top:12px">يظهر على التابلت<input type="checkbox" class="sw" data-f="show_on_tablet" ${m.show_on_tablet ? "checked" : ""}></div>
+      <div class="tog">يوصله النداء والتنبيهات<input type="checkbox" class="sw" data-f="receives_alerts" ${m.receives_alerts ? "checked" : ""}></div>
+      <div class="tog">مدير (يوصله تنبيه لو التابلت فصل)<input type="checkbox" class="sw" data-f="is_admin" ${m.is_admin ? "checked" : ""}></div>
+      <div class="tog" style="justify-content:flex-end"><button class="btn sm red del">حذف</button></div>`;
+    const file = document.createElement("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true; c.append(file);
+    c.querySelector(".ph").onclick = () => file.click();
+    file.onchange = async () => {
+      if (!file.files[0]) return; toast("جاري رفع الصورة…");
+      const data = await shrink(file.files[0]);
+      const r = await api("upload_photo", { member_id: m.id, data });
+      toast(r.ok ? "تم تحديث الصورة" : "ما انرفعت الصورة"); load();
+    };
+    c.querySelector(".save").onclick = async () => { await api("member_update", { id: m.id, fields: { tablet_label: c.querySelector(".lbl").value.trim() || null } }); toast("حفظت الاسم"); load(); };
+    c.querySelectorAll(".sw").forEach((s) => s.onchange = async () => { await api("member_update", { id: m.id, fields: { [s.dataset.f]: s.checked } }); toast("تم"); });
+    c.querySelector(".del").onclick = async () => { if (!confirm(`حذف ${m.tablet_label || m.name}؟`)) return; await api("member_delete", { id: m.id }); load(); };
+    c.querySelectorAll("[data-mv]").forEach((b) => b.onclick = () => move(i, +b.dataset.mv));
+    box.append(c);
+  });
+}
+async function move(i, dir) {
+  const arr = [...D.members]; const j = i + dir; if (j < 0 || j >= arr.length) return;
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  await Promise.all(arr.map((m, k) => api("member_update", { id: m.id, fields: { sort: k } })));
+  load();
+}
+function shrink(f) {
+  return new Promise((res, rej) => {
+    const img = new Image(); const url = URL.createObjectURL(f);
+    img.onload = () => {
+      const s = Math.min(1, 520 / Math.max(img.width, img.height));
+      const cv = document.createElement("canvas"); cv.width = img.width * s; cv.height = img.height * s;
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+      res(cv.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = rej; img.src = url;
+  });
+}
+async function share(url, text) {
+  try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch {}
+  try { await navigator.clipboard.writeText(url); toast("نسخت الرابط"); } catch { prompt("انسخ الرابط:", url); }
+}
+
+// ---------- meds ----------
+let editing = null;
+function timeRow(v = "") {
+  const w = document.createElement("div"); w.className = "tm";
+  w.innerHTML = `<input type="time" value="${v}"><button class="x" aria-label="حذف الوقت">×</button>`;
+  w.querySelector("button").onclick = () => w.remove();
+  $("medTimes").append(w);
+}
+function resetForm() {
+  editing = null; $("medName").value = ""; $("medNote").value = ""; $("medTimes").innerHTML = ""; timeRow("08:00");
+  $("medFormTitle").textContent = "دواء جديد"; $("medCancel").hidden = true;
+}
+$("addTime").onclick = () => timeRow("");
+$("medCancel").onclick = resetForm;
+$("medSave").onclick = async () => {
+  const times = [...$("medTimes").querySelectorAll("input")].map((i) => i.value).filter(Boolean);
+  const name = $("medName").value.trim();
+  if (!name) return toast("اكتب اسم الدواء");
+  if (!times.length) return toast("أضف وقت واحد على الأقل");
+  $("medSave").disabled = true;
+  const r = await api("med_upsert", { med: { id: editing?.id, name, note: $("medNote").value.trim(), times, active: editing ? editing.active : true } });
+  $("medSave").disabled = false;
+  if (r.ok) { toast("حفظت الدواء"); resetForm(); load(); } else toast("ما انحفظ");
+};
+function renderMeds() {
+  const box = $("medList"); box.innerHTML = "";
+  if (!(D.meds || []).length) box.innerHTML = '<div class="card muted">ما فيه أدوية للحين. أضف أول دواء من النموذج تحت.</div>';
+  for (const m of D.meds || []) {
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = `<div class="row"><div class="grow"><b>${esc(m.name)}</b>${m.note ? `<div class="muted">${esc(m.note)}</div>` : ""}</div><input type="checkbox" class="sw" ${m.active ? "checked" : ""} aria-label="مفعّل"></div>
+      <div class="times">${(m.times || []).map((t) => `<span class="chip brass">${tm(`2000-01-01T${t}:00`)}</span>`).join("")}</div>
+      <div class="row" style="margin-top:10px;justify-content:flex-end;gap:8px"><button class="btn sm light2 ed">تعديل</button><button class="btn sm red dl">حذف</button></div>`;
+    c.querySelector(".sw").onchange = async (e) => { await api("med_upsert", { med: { ...m, active: e.target.checked } }); toast(e.target.checked ? "شغّلت الدواء" : "وقفت الدواء"); load(); };
+    c.querySelector(".ed").onclick = () => {
+      editing = m; $("medName").value = m.name; $("medNote").value = m.note || ""; $("medTimes").innerHTML = "";
+      (m.times || []).forEach((t) => timeRow(t)); $("medFormTitle").textContent = "تعديل " + m.name; $("medCancel").hidden = false;
+      $("medForm").scrollIntoView({ behavior: "smooth" });
+    };
+    c.querySelector(".dl").onclick = async () => { if (!confirm(`حذف ${m.name}؟`)) return; await api("med_delete", { id: m.id }); load(); };
+    box.append(c);
+  }
+}
+
+// ---------- settings ----------
+function renderCalls() {
+  $("callCard").innerHTML = `
+    <div class="list"><div><span class="grow">خدمة المكالمات (Daily)</span>${D.has_daily ? '<span class="chip">شغالة</span>' : '<span class="chip red">ناقص المفتاح</span>'}</div></div>
+    ${!D.has_daily ? '<p class="muted" style="margin-top:8px">حط مفتاح Daily في إعدادات Supabase باسم DAILY_API_KEY.</p>' : ""}
+    <div class="tog">ترد على المكالمات لحالها<input type="checkbox" class="sw" id="autoAns" ${D.auto_answer > 0 ? "checked" : ""}></div>
+    <p class="muted">إذا شغّلته، التابلت يفتح المكالمة بعد 10 ثواني لو ما ردت. يفيد لو ما تقدر تتحرك، بس الكاميرا تفتح بدون ما تضغط شي.</p>`;
+  $("autoAns").onchange = async (e) => { await api("set_auto_answer", { value: e.target.checked ? 10 : 0 }); toast(e.target.checked ? "شغّلت الرد التلقائي" : "وقفت الرد التلقائي"); };
+}
+function renderBot() {
+  const b = D.bot;
+  $("botCard").innerHTML = `
+    <div class="list">
+      <div><span class="grow">رمز البوت</span>${b.has_token ? '<span class="chip">موجود</span>' : '<span class="chip red">ناقص</span>'}</div>
+      <div><span class="grow">البوت</span>${b.username ? `<span class="chip">@${esc(b.username)}</span>` : '<span class="chip grey">غير مربوط</span>'}</div>
+      <div><span class="grow">قروب العائلة</span>${b.group_linked ? `<span class="chip">${esc(b.group_title || "مربوط")}</span>` : '<span class="chip grey">غير مربوط</span>'}</div>
+    </div>
+    ${!b.has_token ? '<p class="muted" style="margin-top:10px">حط رمز البوت في إعدادات Supabase باسم TELEGRAM_BOT_TOKEN، وبعدها ارجع هنا.</p>' : ""}
+    ${b.username && !b.group_linked ? `<p class="muted" style="margin-top:10px">ضيف @${esc(b.username)} في قروب العائلة، وبيرتبط القروب لحاله. لو ما ارتبط، اكتب في القروب <code>/link</code></p>` : ""}
+    <button class="btn full" id="botSetup" style="margin-top:12px">${b.username ? "إعادة ربط البوت" : "ربط البوت"}</button>`;
+  $("botSetup").onclick = async () => {
+    $("botSetup").disabled = true;
+    const r = await api("bot_setup");
+    $("botSetup").disabled = false;
+    toast(r.ok ? `ارتبط @${r.username}` : r.error === "no_token" ? "رمز البوت ناقص" : "الرمز غلط، تأكد منه");
+    load();
+  };
+}
+$("newTablet").onclick = async () => {
+  if (D.tablet && !confirm("الرابط الجديد بيفصل التابلت الحالي لين تفتحه عليه. أكمل؟")) return;
+  const r = await api("tablet_token_new");
+  if (!r.token) return toast("صار خطأ");
+  const url = location.href.split("#")[0].replace(/admin\.html.*$/, "") + "tablet.html#t=" + r.token;
+  $("tabletLink").innerHTML = `<div class="linkbox">${esc(url)}</div><button class="btn sm light2" id="copyTab">نسخ الرابط</button>`;
+  $("copyTab").onclick = () => share(url, "رابط التابلت");
+  load();
+};
+$("motherSave").onclick = async () => { await api("set_mother_name", { value: $("motherInput").value.trim() }); toast("حفظت"); load(); };
+$("testMsg").onclick = async () => { const r = await api("test_alert"); toast(r.ok ? "وصلت الرسالة ✅" : "ما وصلت، تأكد من البوت والقروب"); };
+$("testHelp").onclick = async () => {
+  if (!confirm("بيوصل نداء حقيقي لكل العائلة. أكمل؟")) return;
+  const r = await api("help"); toast(r.delivered ? "انرسل النداء" : "ما وصل، تأكد من البوت"); load();
+};
+
+if (TOKEN) { resetForm(); load(); setInterval(load, 20000); document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && load()); }
+</script>
+</body>
+</html>

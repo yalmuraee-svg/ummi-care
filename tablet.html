@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0E1A17">
+<meta name="color-scheme" content="dark">
+<title>أمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+  :root{
+    --bg:#0E1A17; --surface:#16261F; --surface2:#1D3129; --ink:#EEF4F0; --muted:#93A89F; --line:#28403A;
+    --dome:#3DA673; --dome-deep:#2A7F55; --dome-soft:#1E3B2E;
+    --help:#E14A3B; --help-deep:#A8301F; --brass:#D9B45E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,sans-serif;overflow:hidden;user-select:none}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  button:focus-visible{outline:4px solid var(--brass);outline-offset:4px}
+
+  .app{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:2.2vh 3vw 1.6vh;gap:2.4vh}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:2vw}
+  .greet{font-size:clamp(22px,3.6vh,40px);font-weight:400;color:var(--muted)}
+  .greet b{display:block;font-size:clamp(30px,5.4vh,58px);font-weight:700;line-height:1.15;color:var(--ink)}
+  .clock{text-align:left;direction:ltr}
+  .clock .t{font-size:clamp(52px,11vh,120px);font-weight:600;line-height:.9;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+  .clock .d{font-size:clamp(16px,2.6vh,28px);color:var(--muted);direction:rtl;margin-top:.6vh}
+  .clock .h{font-size:clamp(15px,2.3vh,25px);color:var(--brass);direction:rtl}
+
+  main{display:grid;grid-template-columns:1.05fr 1fr;gap:3vw;min-height:0}
+  .help{position:relative;border-radius:5vh;background:var(--help);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;box-shadow:inset 0 -1.2vh 0 var(--help-deep);transition:transform .12s}
+  .help:active{transform:scale(.98)}
+  .help svg{width:16vh;height:16vh}
+  .help span{font-size:clamp(48px,11vh,118px);font-weight:700;line-height:1}
+  .help small{font-size:clamp(17px,2.8vh,30px);opacity:.9;font-weight:400}
+
+  .family{display:flex;flex-direction:column;min-height:0}
+  .family h2{font-size:clamp(20px,3.2vh,34px);font-weight:400;margin-bottom:1.6vh;color:var(--muted)}
+  .grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,22vh),1fr));gap:2vh;align-content:start;overflow:auto;padding:.4vh}
+  .person{background:var(--surface);border:2px solid var(--line);border-radius:3vh;padding:1.6vh 1vh 1.4vh;display:flex;flex-direction:column;align-items:center;gap:1vh}
+  .person:active{background:var(--dome-soft);border-color:var(--dome)}
+  .ph{aspect-ratio:1;border-radius:50%;background:var(--dome-soft) center/cover no-repeat;display:grid;place-items:center;font-weight:700;color:var(--dome)}
+  .person .ph{width:min(15vh,100%);font-size:7vh}
+  .person .n{font-size:clamp(20px,3.4vh,36px);font-weight:600}
+  .person.off{opacity:.4}
+  .empty{color:var(--muted);font-size:clamp(17px,2.6vh,28px);line-height:1.6;padding:2vh 0}
+
+  footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:clamp(13px,1.9vh,20px)}
+  .net{display:flex;align-items:center;gap:.8vw}
+  .dot{width:1.6vh;height:1.6vh;border-radius:50%;background:#5C6E67}
+  .dot.on{background:var(--dome)} .dot.off{background:var(--help)}
+
+  /* overlays */
+  .ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:4vh 6vw;text-align:center;z-index:10;background:var(--bg)}
+  .ov.show{display:flex}
+  .ov h1{font-size:clamp(40px,8.5vh,92px);font-weight:700;line-height:1.15}
+  .ov p{font-size:clamp(22px,4vh,44px);line-height:1.45;max-width:30ch;color:var(--muted)}
+  .big{font-size:clamp(28px,5.6vh,60px);font-weight:700;padding:2.6vh 7vw;border-radius:3vh;background:var(--dome);color:#fff}
+  .ghost{font-size:clamp(18px,3vh,32px);padding:1.6vh 4vw;border-radius:2vh;border:2px solid var(--line);color:var(--muted)}
+  .row2{display:flex;gap:3vw;justify-content:center;flex-wrap:wrap}
+
+  #ovStart{z-index:15}
+  #ovLink{z-index:16}
+  #ovHelp{background:var(--help);color:#fff}
+  #ovHelp p{color:#fff;opacity:.92}
+  #ovHelp .ring{width:22vh;height:22vh;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+  #ovHelp .ring svg{width:12vh;height:12vh}
+  #ovHelp.waiting .ring{animation:breathe 1.8s ease-in-out infinite}
+  #ovHelp.done{background:var(--dome-deep)}
+  #ovHelp .big{background:#fff;color:var(--dome-deep)}
+  #ovHelp .ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+  @keyframes breathe{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{transform:scale(1.06);box-shadow:0 0 0 3vh rgba(255,255,255,0)}}
+
+  .pill{width:20vh;height:20vh;border-radius:50%;background:var(--dome-soft);display:grid;place-items:center}
+  .pill svg{width:11vh;height:11vh}
+  #doseWhen{color:var(--brass);font-size:clamp(20px,3.4vh,36px)}
+
+  .bigph{width:26vh;height:26vh;font-size:12vh;border:.8vh solid var(--line)}
+  .choice{display:flex;flex-direction:column;align-items:center;gap:1.4vh;font-size:clamp(26px,5vh,54px);font-weight:700;padding:3vh 5vw;border-radius:3vh;background:var(--dome);color:#fff;min-width:30vw}
+  .choice svg{width:9vh;height:9vh}
+  .choice.alt{background:var(--surface2);color:var(--ink);border:2px solid var(--line)}
+
+  #ovRing .bigph{animation:breathe 1.6s ease-in-out infinite}
+  #ovRing .no{background:var(--surface2);color:var(--ink)}
+  #ringAuto{font-size:clamp(18px,2.8vh,30px);color:var(--brass)}
+
+  #ovInCall{padding:0;gap:0;justify-content:stretch;background:#000}
+  #ovInCall .bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:2vw;padding:1.6vh 3vw;background:var(--bg)}
+  #callStatus{font-size:clamp(22px,4vh,44px);font-weight:600}
+  #frame{flex:1;width:100%;position:relative}
+  #frame iframe{position:absolute;inset:0}
+  #ovInCall .controls{width:100%;display:flex;justify-content:center;gap:3vw;padding:2vh 3vw;background:var(--bg)}
+  .end{background:var(--help);color:#fff;font-size:clamp(26px,5vh,52px);font-weight:700;padding:2vh 7vw;border-radius:3vh}
+  .add{background:var(--surface2);border:2px solid var(--line);font-size:clamp(20px,3.4vh,36px);padding:2vh 4vw;border-radius:3vh}
+
+  #ovAdd{z-index:12}
+  #addGrid{display:flex;flex-wrap:wrap;gap:2vh;justify-content:center;max-width:90vw}
+  #addGrid .person{width:22vh}
+
+  .toast{position:fixed;bottom:5vh;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:clamp(20px,3.4vh,36px);padding:2vh 4vw;border-radius:2.4vh;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30}
+  .toast.show{opacity:1}
+
+  @media (orientation:portrait){
+    main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .help{padding:5vh 0}
+    .help svg{width:11vh;height:11vh}
+    .clock .t{font-size:8vh}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+</svg>
+
+<div class="app">
+  <header>
+    <div class="greet">السلام عليكم<b id="motherName">يا أمي</b></div>
+    <div class="clock"><div class="t" id="clock">--:--</div><div class="d" id="date"></div><div class="h" id="hijri"></div></div>
+  </header>
+  <main>
+    <button class="help" id="helpBtn" aria-label="نداء">
+      <svg><use href="#i-bell"/></svg>
+      <span>نداء</span>
+      <small>اضغطي، ويوصل النداء لعيالك</small>
+    </button>
+    <section class="family">
+      <h2>اضغطي على الصورة عشان تتصلين</h2>
+      <div class="grid" id="family"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="net"><i class="dot" id="netDot"></i><span id="netText">جاري الاتصال…</span></div>
+    <div id="battery"></div>
+  </footer>
+</div>
+
+<div class="ov show" id="ovStart">
+  <h1>أهلًا يا أمي</h1>
+  <p>اضغطي الزر عشان تشتغل الأصوات والمكالمات.</p>
+  <button class="big" id="startBtn">ابدئي</button>
+</div>
+
+<div class="ov" id="ovHelp">
+  <div class="ring"><svg><use href="#i-bell"/></svg></div>
+  <h1 id="helpTitle">أرسلنا لعيالك</h1>
+  <p id="helpText">انتظري شوي، بيردون عليك الحين.</p>
+  <button class="big" id="helpOk" hidden>تمام</button>
+  <button class="ghost" id="helpCancel">ألغي النداء</button>
+</div>
+
+<div class="ov" id="ovDose">
+  <div class="pill"><svg style="color:var(--dome)"><use href="#i-pill"/></svg></div>
+  <div id="doseWhen"></div>
+  <h1 id="doseName"></h1>
+  <p id="doseNote"></p>
+  <button class="big" id="doseTaken">أخذته</button>
+  <button class="ghost" id="doseLater">بعد شوي</button>
+</div>
+
+<div class="ov" id="ovPick">
+  <div class="ph bigph" id="pickPh"></div>
+  <h1 id="pickName"></h1>
+  <div class="row2">
+    <button class="choice" id="pickAudio"><svg><use href="#i-phone"/></svg>اتصال صوتي</button>
+    <button class="choice" id="pickVideo"><svg><use href="#i-video"/></svg>اتصال فيديو</button>
+  </div>
+  <button class="ghost" id="pickBack">رجوع</button>
+</div>
+
+<div class="ov" id="ovRing">
+  <div class="ph bigph" id="ringPh"></div>
+  <h1 id="ringTitle"></h1>
+  <p id="ringMode"></p>
+  <div id="ringAuto"></div>
+  <div class="row2">
+    <button class="big" id="ringYes">رد</button>
+    <button class="big no" id="ringNo">لا</button>
+  </div>
+</div>
+
+<div class="ov" id="ovInCall">
+  <div class="bar"><div id="callStatus"></div><div class="muted" id="callTimer" style="color:var(--muted);font-size:clamp(18px,3vh,32px)"></div></div>
+  <div id="frame"></div>
+  <div class="controls">
+    <button class="add" id="callAdd">أضيفي أحد</button>
+    <button class="end" id="callEnd">إنهاء المكالمة</button>
+  </div>
+</div>
+
+<div class="ov" id="ovAdd">
+  <h1>مين تضيفين للمكالمة؟</h1>
+  <div id="addGrid"></div>
+  <button class="ghost" id="addBack">رجوع</button>
+</div>
+
+<div class="ov" id="ovLink">
+  <h1>الجهاز غير مربوط</h1>
+  <p>افتحوا رابط التابلت من لوحة التحكم على هذا الجهاز.</p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+const C = window.UMMI;
+const $ = (id) => document.getElementById(id);
+const show = (id) => $(id).classList.add("show");
+const hide = (id) => $(id).classList.remove("show");
+
+// ---------- token ----------
+const hp = new URLSearchParams(location.hash.slice(1));
+if (hp.get("t")) { try { localStorage.setItem("ummi_tablet", hp.get("t")); } catch {} history.replaceState(null, "", location.pathname); }
+let TOKEN = null; try { TOKEN = localStorage.getItem("ummi_tablet"); } catch {}
+if (!TOKEN) { hide("ovStart"); show("ovLink"); }
+
+async function api(action, body = {}) {
+  const r = await fetch(C.API, { method: "POST", headers: { "content-type": "application/json", "x-ummi-token": TOKEN }, body: JSON.stringify({ action, ...body }) });
+  if (r.status === 401) { show("ovLink"); throw new Error("unauthorized"); }
+  return r.json();
+}
+
+// ---------- clock ----------
+function tickClock() {
+  const d = new Date();
+  $("clock").textContent = d.toLocaleTimeString("ar-SA-u-nu-latn", { hour: "numeric", minute: "2-digit", hour12: true }).replace(/\s?[صم]$/, "");
+  $("date").textContent = d.toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { weekday: "long", day: "numeric", month: "long" });
+  $("hijri").textContent = d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "long", year: "numeric" });
+}
+tickClock(); setInterval(tickClock, 15000);
+
+// ---------- sound & speech ----------
+let audio = null;
+function chime(times = 2, notes = [659, 880]) {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    for (let i = 0; i < times; i++) notes.forEach((f, j) => {
+      const t0 = audio.currentTime + i * 1.1 + j * 0.35;
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = "sine"; o.frequency.value = f; o.connect(g); g.connect(audio.destination);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.5, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.9);
+      o.start(t0); o.stop(t0 + 0.95);
+    });
+  } catch {}
+}
+function say(text) {
+  try {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ar-SA"; u.rate = 0.85; u.volume = 1;
+    const v = speechSynthesis.getVoices().find((v) => v.lang?.startsWith("ar"));
+    if (v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch {}
+}
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3500); }
+
+// ---------- wake lock ----------
+async function keepAwake() { try { await navigator.wakeLock?.request("screen"); } catch {} }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { keepAwake(); refresh(); } });
+
+// ---------- state ----------
+let S = { members: [], doses: [], alert: null, mother: "أمي", auto_answer: 0 };
+let lastOk = 0, battery = null, channel = null, sb = null;
+const snoozed = new Map();
+
+async function readBattery() {
+  try { battery = battery || await navigator.getBattery?.(); } catch {}
+  if (!battery) return {};
+  const pct = Math.round(battery.level * 100);
+  $("battery").textContent = `البطارية ${pct}%${battery.charging ? "، على الشاحن" : ""}`;
+  return { battery: pct, charging: battery.charging };
+}
+
+async function refresh() {
+  if (!TOKEN) return;
+  try {
+    const b = await readBattery();
+    const res = await api("state", { ...b, info: { ua: navigator.userAgent.slice(0, 160), w: innerWidth, h: innerHeight } });
+    if (res.error) throw new Error(res.error);
+    S = res; lastOk = Date.now();
+    render(); subscribe(res.channel);
+  } catch (e) { console.warn(e); }
+  netStatus();
+}
+
+function netStatus() {
+  const ok = Date.now() - lastOk < 90e3;
+  $("netDot").className = "dot " + (ok ? "on" : "off");
+  $("netText").textContent = ok ? "متصل" : "ما فيه اتصال بالإنترنت";
+}
+
+function setPhoto(el, m) {
+  el.style.backgroundImage = m?.photo_url ? `url("${m.photo_url}")` : "none";
+  el.textContent = m?.photo_url ? "" : (m?.label || m?.who || "؟").trim().charAt(0);
+}
+
+function personButton(m, onClick) {
+  const b = document.createElement("button");
+  b.className = "person" + (m.reachable ? "" : " off");
+  const ph = document.createElement("div"); ph.className = "ph"; setPhoto(ph, m);
+  const n = document.createElement("div"); n.className = "n"; n.textContent = m.label;
+  b.append(ph, n); b.onclick = () => onClick(m);
+  return b;
+}
+
+function render() {
+  $("motherName").textContent = "يا " + (S.mother || "أمي");
+  const g = $("family"); g.innerHTML = "";
+  if (!S.members.length) g.innerHTML = '<div class="empty">ما فيه أحد مضاف للحين. أضيفوا العائلة من لوحة التحكم.</div>';
+  for (const m of S.members) g.append(personButton(m, openPick));
+  const a = S.alert;
+  if (a && (a.status === "open" || a.status === "acked") && Date.now() - new Date(a.created_at) < 15 * 60e3) {
+    if (helpState.id !== a.id && !dismissed.has(a.id) && !callCtx) showHelp(a.id, a.status === "acked" ? { who: a.acked_by, mode: a.ack_mode } : null);
+  }
+  showNextDose();
+}
+
+// ---------- help ----------
+const helpState = { id: null };
+const dismissed = new Set();
+function showHelp(id, ack) {
+  helpState.id = id;
+  const ov = $("ovHelp");
+  if (ack) {
+    ov.className = "ov show done";
+    $("helpTitle").textContent = ack.mode === "call" ? `${ack.who} بيتصل عليك` : `${ack.who} جاي لك`;
+    $("helpText").textContent = ack.mode === "call" ? "انتظري المكالمة." : "الحين في الطريق، إن شاء الله.";
+    $("helpOk").hidden = false; $("helpCancel").hidden = true;
+  } else {
+    ov.className = "ov show waiting";
+    $("helpTitle").textContent = "أرسلنا لعيالك";
+    $("helpText").textContent = "انتظري شوي، بيردون عليك الحين.";
+    $("helpOk").hidden = true; $("helpCancel").hidden = false;
+  }
+}
+function hideHelp() { if (helpState.id) dismissed.add(helpState.id); $("ovHelp").className = "ov"; helpState.id = null; }
+function helpFail(title, text) {
+  $("helpTitle").textContent = title; $("helpText").textContent = text;
+  $("helpOk").hidden = false; $("helpCancel").hidden = true; $("ovHelp").className = "ov show";
+}
+
+$("helpBtn").onclick = async () => {
+  chime(1);
+  showHelp("pending", null);
+  try {
+    const r = await api("help");
+    if (!r.delivered) return helpFail("النداء ما وصل", "جربي مرة ثانية، أو اتصلي من الجوال.");
+    helpState.id = r.alert.id;
+  } catch { helpFail("ما فيه إنترنت", "النداء ما وصل. اتصلي من الجوال."); }
+};
+$("helpCancel").onclick = async () => {
+  const id = helpState.id; hideHelp();
+  if (id && id !== "pending") { try { await api("cancel_help", { alert_id: id }); } catch {} }
+  toast("لغينا النداء");
+};
+$("helpOk").onclick = hideHelp;
+
+// ---------- calls ----------
+let picked = null, callObj = null, callCtx = null, noAnswerTimer = null, durTimer = null;
+function openPick(m) {
+  if (!m.reachable) { toast(`${m.label} لسا ما سجّل في البوت`); return; }
+  picked = m; setPhoto($("pickPh"), m); $("pickName").textContent = m.label; show("ovPick");
+}
+$("pickBack").onclick = () => hide("ovPick");
+$("pickAudio").onclick = () => startCall("audio");
+$("pickVideo").onclick = () => startCall("video");
+
+async function startCall(mode) {
+  hide("ovPick");
+  if (!picked || callCtx) return;
+  const m = picked;
+  show("ovInCall"); $("callStatus").textContent = `نتصل على ${m.label}…`; $("callTimer").textContent = "";
+  try {
+    const r = await api("call_start", { member_id: m.id, mode });
+    if (!r.ok || !r.url) {
+      hide("ovInCall");
+      toast(r.error === "no_daily" ? "المكالمات لسا ما تفعّلت" : "ما قدرنا نتصل، جربي مرة ثانية");
+      return;
+    }
+    await joinCall({ url: r.url, alert_id: r.alert_id, name: m.label, mode, outgoing: true });
+  } catch { hide("ovInCall"); toast("ما فيه إنترنت"); }
+}
+
+function loadDaily() {
+  if (window.DailyIframe) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://unpkg.com/@daily-co/daily-js"; s.onload = res; s.onerror = rej;
+    document.head.append(s);
+  });
+}
+
+async function joinCall({ url, alert_id, name, mode, outgoing }) {
+  callCtx = { alert_id, name, answered: false, started: 0 };
+  show("ovInCall");
+  $("callStatus").textContent = outgoing ? `نتصل على ${name}…` : `مع ${name}`;
+  try {
+    await loadDaily();
+    $("frame").innerHTML = "";
+    callObj = window.DailyIframe.createFrame($("frame"), {
+      iframeStyle: { width: "100%", height: "100%", border: "0" },
+      showLeaveButton: false, showFullscreenButton: false, showParticipantsBar: false,
+    });
+    const others = () => Object.keys(callObj.participants()).length - 1;
+    const markAnswered = () => {
+      if (!callCtx || callCtx.answered) return;
+      callCtx.answered = true; callCtx.started = Date.now();
+      clearTimeout(noAnswerTimer);
+      $("callStatus").textContent = `مع ${callCtx.name}`;
+      durTimer = setInterval(() => {
+        const s = Math.floor((Date.now() - callCtx.started) / 1000);
+        $("callTimer").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      }, 1000);
+    };
+    callObj.on("participant-joined", markAnswered);
+    callObj.on("participant-left", () => { if (callCtx?.answered && others() < 1) endCall(); });
+    callObj.on("left-meeting", () => endCall(true));
+    await callObj.join({ url, startVideoOff: mode === "audio" });
+    if (others() > 0) markAnswered();
+    if (outgoing) noAnswerTimer = setTimeout(() => {
+      if (callCtx && !callCtx.answered) { $("callStatus").textContent = `${name} ما رد`; setTimeout(() => endCall(), 2500); }
+    }, 60000);
+  } catch (e) {
+    console.warn(e); toast("صار خطأ في المكالمة"); endCall();
+  }
+}
+
+async function endCall(fromEvent = false) {
+  if (!callCtx) { hide("ovInCall"); return; }
+  const ctx = callCtx; callCtx = null;
+  clearTimeout(noAnswerTimer); clearInterval(durTimer);
+  try { if (!fromEvent) await callObj?.leave(); } catch {}
+  try { callObj?.destroy(); } catch {}
+  callObj = null; $("frame").innerHTML = "";
+  hide("ovInCall"); hide("ovAdd");
+  toast(ctx.answered ? "انتهت المكالمة" : "ما رد");
+  try { await api("call_end", { alert_id: ctx.alert_id, answered: ctx.answered }); } catch {}
+}
+$("callEnd").onclick = () => endCall();
+
+$("callAdd").onclick = () => {
+  const g = $("addGrid"); g.innerHTML = "";
+  for (const m of S.members.filter((x) => x.reachable)) g.append(personButton(m, async (mm) => {
+    hide("ovAdd");
+    try { const r = await api("call_invite", { alert_id: callCtx?.alert_id, member_id: mm.id }); toast(r.ok ? `أرسلنا ل${mm.label}` : "ما وصلت الدعوة"); } catch {}
+  }));
+  show("ovAdd");
+};
+$("addBack").onclick = () => hide("ovAdd");
+
+// incoming
+let ring = null;
+function incoming(p) {
+  if (callCtx) return; // busy
+  hide("ovPick"); hide("ovDose");
+  ring = { ...p, at: Date.now() };
+  setPhoto($("ringPh"), { photo_url: p.photo_url, label: p.who });
+  $("ringTitle").textContent = `${p.who} يتصل عليك`;
+  $("ringMode").textContent = p.mode === "video" ? "مكالمة فيديو" : "مكالمة صوتية";
+  show("ovRing");
+  say(`${p.who} يتصل عليك`);
+  const auto = Number(S.auto_answer) || 0;
+  ring.timer = setInterval(() => {
+    if (!ring) return;
+    const el = Math.floor((Date.now() - ring.at) / 1000);
+    if (el % 3 === 0) chime(1, [784, 988]);
+    if (auto > 0) {
+      const left = auto - el;
+      $("ringAuto").textContent = left > 0 ? `بترد لحالها بعد ${left} ثانية` : "";
+      if (left <= 0) answer();
+    }
+    if (el >= 60) decline(true);
+  }, 1000);
+}
+function stopRing() { if (ring) clearInterval(ring.timer); const r = ring; ring = null; hide("ovRing"); $("ringAuto").textContent = ""; return r; }
+function answer() { const r = stopRing(); if (r) joinCall({ url: r.url, alert_id: r.alert_id, name: r.who, mode: r.mode, outgoing: false }); }
+async function decline() { const r = stopRing(); if (r) { try { await api("call_end", { alert_id: r.alert_id, answered: false }); } catch {} } }
+$("ringYes").onclick = answer;
+$("ringNo").onclick = () => decline();
+
+// ---------- doses (one reminder, no repeats) ----------
+let currentDose = null;
+const announced = new Set();
+function showNextDose() {
+  if (callCtx || ring) return;
+  const now = Date.now();
+  const d = (S.doses || []).find((x) => !(snoozed.get(x.id) > now));
+  if (!d) { if (currentDose) { hide("ovDose"); currentDose = null; } return; }
+  currentDose = d;
+  $("doseWhen").textContent = "وقت الدواء، الساعة " + new Date(d.scheduled_at).toLocaleTimeString("ar-SA-u-nu-latn", { hour: "numeric", minute: "2-digit" });
+  $("doseName").textContent = d.name;
+  $("doseNote").textContent = d.note || "";
+  show("ovDose");
+  if (!announced.has(d.id)) { announced.add(d.id); chime(2); setTimeout(() => say(`وقت دواء ${d.name}`), 2300); }
+}
+$("doseTaken").onclick = async () => {
+  if (!currentDose) return;
+  const id = currentDose.id;
+  S.doses = S.doses.filter((d) => d.id !== id); currentDose = null;
+  hide("ovDose"); speechSynthesis.cancel();
+  toast("الله يعطيك العافية 🤍");
+  try { await api("dose_taken", { dose_id: id }); } catch {}
+  showNextDose();
+};
+$("doseLater").onclick = () => {
+  if (!currentDose) return;
+  snoozed.set(currentDose.id, Date.now() + 10 * 60e3);
+  hide("ovDose"); currentDose = null; speechSynthesis.cancel();
+};
+
+// ---------- realtime ----------
+let subscribing = false;
+async function subscribe(topic) {
+  if (!topic || subscribing || (channel && channel.topic === "realtime:" + topic)) return;
+  subscribing = true;
+  try {
+    if (!sb) {
+      const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+      sb = createClient(C.SB_URL, C.SB_KEY, { auth: { persistSession: false } });
+    }
+  } catch (e) { console.warn("realtime unavailable", e); subscribing = false; return; }
+  subscribing = false;
+  if (channel) sb.removeChannel(channel);
+  channel = sb.channel(topic)
+    .on("broadcast", { event: "ack" }, ({ payload }) => {
+      if (payload.kind !== "help") return;
+      chime(2); showHelp(payload.id, { who: payload.who, mode: payload.mode });
+      say(payload.mode === "call" ? `${payload.who} بيتصل عليك` : `${payload.who} جاي لك`);
+    })
+    .on("broadcast", { event: "alert" }, ({ payload }) => {
+      if ((payload.status === "cancelled" || payload.status === "expired") && helpState.id === payload.id) hideHelp();
+    })
+    .on("broadcast", { event: "incoming_call" }, ({ payload }) => incoming(payload))
+    .on("broadcast", { event: "dose_done" }, ({ payload }) => {
+      S.doses = (S.doses || []).filter((d) => d.id !== payload.id);
+      if (currentDose?.id === payload.id) { hide("ovDose"); currentDose = null; speechSynthesis.cancel(); }
+      showNextDose();
+    })
+    .on("broadcast", { event: "refresh" }, () => refresh())
+    .subscribe();
+}
+
+// ---------- start ----------
+$("startBtn").onclick = () => {
+  hide("ovStart");
+  chime(1); keepAwake();
+  try { document.documentElement.requestFullscreen?.(); } catch {}
+};
+try {
+  audio = new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state === "running") { hide("ovStart"); keepAwake(); }
+} catch {}
+if (TOKEN) {
+  refresh();
+  setInterval(refresh, 30000);
+  setInterval(netStatus, 10000);
+  setInterval(showNextDose, 60000);
+  const started = Date.now();
+  setInterval(() => {
+    const idle = !document.querySelector(".ov.show:not(#ovStart)");
+    if (idle && Date.now() - started > 12 * 3600e3) location.reload();
+  }, 600000);
+}
+</script>
+</body>
+</html>
