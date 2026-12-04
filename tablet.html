@@ -650,10 +650,19 @@ if (TOKEN) {
   setInterval(netStatus, 10000);
   setInterval(showNextDose, 60000);
   const started = Date.now();
-  setInterval(() => {
-    const idle = !document.querySelector(".ov.show:not(#ovStart)");
-    if (idle && Date.now() - started > 12 * 3600e3) location.reload();
-  }, 600000);
+  const loadedAt = Date.parse(document.lastModified) || 0;
+  // pick up new versions by itself: ask the server (skipping the cache) every 5 minutes,
+  // and reload when the page there is newer than the one on screen and nothing is open
+  setInterval(async () => {
+    const idle = !callCtx && !ring && !document.querySelector(".ov.show:not(#ovStart)");
+    if (!idle) return;
+    if (Date.now() - started > 12 * 3600e3) return location.reload();
+    try {
+      const r = await fetch(location.pathname, { cache: "reload" });
+      const lm = Date.parse(r.headers.get("last-modified") || "");
+      if (r.ok && lm && loadedAt && lm > loadedAt + 1000) location.reload();
+    } catch {}
+  }, 5 * 60e3);
 }
 </script>
 </body>
