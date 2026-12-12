@@ -164,7 +164,7 @@ function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUttera
 
 /* ---------- server ---------- */
 const SB='https://amehpnphlrbcxqxltvul.supabase.co',KEYP='sb_publishable__ogKd1QSOfGyXIqjjYkrsw_kvnm6HR-';
-const TOK=(location.hash.match(/s=([a-f0-9]+)/)||[])[1]||ls.get('rayan-tok');
+const TOK=(location.hash.match(/s=([a-f0-9]+)/)||location.search.match(/s=([a-f0-9]+)/)||[])[1]||ls.get('rayan-tok');
 if(TOK)ls.set('rayan-tok',TOK);
 if(/reset/.test(location.hash)){ls.del(KEY);ls.del('rayan-diag-last');history.replaceState(null,'',location.pathname+'#s='+TOK)}
 async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEYP,Authorization:'Bearer '+KEYP},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());return r.json()}
