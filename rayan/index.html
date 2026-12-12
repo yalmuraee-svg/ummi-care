@@ -11,6 +11,7 @@
 :root{--bg:#f3f7fb;--card:#fff;--ink:#23324a;--mute:#6b7a90;--line:#e2e9f2;--blue:#3b82c4;--blueL:#e6f0fa;--teal:#2fa596;--tealL:#e2f5f2;--sun:#ffc857;--sunL:#fff4d6;--lav:#8e8ce6;--lavL:#eeedfc;--try:#e8954a;--tryL:#fdeedd}
 @media (prefers-color-scheme:dark){:root{--bg:#141b26;--card:#1d2633;--ink:#e8eef6;--mute:#9aa8bb;--line:#2b3646;--blueL:#1f3247;--tealL:#173a37;--sunL:#3a3220;--lavL:#2a2a45;--tryL:#3d2c1c}}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:18px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
@@ -107,6 +108,10 @@ h4{margin:0 0 10px;font-size:19px}
 .prize .pbar{position:relative;height:16px;background:var(--line);border-radius:10px;margin:24px 18px 10px}.prize .pbar i{position:absolute;inset:0 0 0 auto;display:block;background:linear-gradient(270deg,#ffc857,#f2a65a);border-radius:10px}.prize .pbar b{position:absolute;top:-24px;transform:translateX(50%);font-size:22px;filter:grayscale(1);opacity:.6}.prize .pbar b.ok{filter:none;opacity:1}.pnext{font-size:18px;margin:6px 0 2px}.pnext b{color:#d08a1e;font-size:22px}
 .m.round{border-color:#f3d48a;background:var(--sunL);margin-bottom:16px}.gain{background:var(--sunL);color:#a26a00;border-radius:10px;padding:0 8px}.earn{font-size:36px;font-weight:800;color:#d08a1e;margin:4px 0}.lines{color:var(--mute);font-size:17px}
 .nav{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}.nav button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px;font-weight:700;font-size:16px;min-height:44px;color:var(--mute)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.cmp>div{background:var(--blueL);border-radius:18px;padding:10px}
+.dots{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}.dots i{width:18px;height:18px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}
+.recb{background:var(--teal);color:#fff;font-weight:800;font-size:22px;border-radius:40px;padding:12px 30px;min-height:58px}.recb:disabled{opacity:.6}
+.inp{width:100%;font:inherit;font-size:26px;font-weight:700;text-align:center;border:2px solid var(--line);border-radius:18px;padding:12px;background:var(--card);color:var(--ink)}.inp:focus{outline:none;border-color:var(--blue)}
 .tip{background:var(--sunL);border-radius:14px;padding:10px 12px;font-size:16px;margin-bottom:12px}
 /* celebrate */
 .cel{text-align:center;position:relative;overflow:hidden}
@@ -220,7 +225,7 @@ const TOK=(location.hash.match(/s=([a-f0-9]+)/)||location.search.match(/s=([a-f0
 if(TOK)ls.set('rayan-tok',TOK);
 async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KP,Authorization:'Bearer '+KP},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
 const OUT='rayan-outbox';
-async function flush(){const q=ls.get(OUT)||[];if(!q.length||!TOK)return;const rest=[];for(const x of q){try{x.fn==='state'?await rpc('eng_state_set',{tok:TOK,k:'rayan_app',v:x.v}):await rpc('eng_submit',{tok:TOK,kind:x.kind,payload:x.p})}catch(e){rest.push(x)}}
+async function flush(){const q=ls.get(OUT)||[];if(!q.length||!TOK)return;const rest=[];for(const x of q){try{if(x.fn==='state')await rpc('eng_state_set',{tok:TOK,k:'rayan_app',v:x.v});else if(x.fn==='audio')await rpc('eng_audio_add',{tok:TOK,d:x.d,w:x.w,m:x.m,b:x.b});else await rpc('eng_submit',{tok:TOK,kind:x.kind,payload:x.p})}catch(e){if(!(x.fn==='audio'&&/too big/.test(e.message)))rest.push(x)}}
  // keep only the newest state write
  const st=rest.filter(x=>x.fn==='state').slice(-1);ls.set(OUT,rest.filter(x=>x.fn!=='state').concat(st))}
 function queue(x){const q=(ls.get(OUT)||[]).filter(y=>!(x.fn==='state'&&y.fn==='state'));q.push(x);ls.set(OUT,q);flush()}
@@ -230,9 +235,9 @@ const KEY='rayan-app-v1';
 let S=ls.get(KEY)||{day:1,stars:0,days:{},words:{},best:0,start:today(),upd:0};
 function save(sync){S.upd=Date.now();ls.set(KEY,S);if(sync)queue({fn:'state',v:S})}
 const dayDone=n=>!!(S.days[n]&&S.days[n].done);
-const missionsOf=n=>n===1?['words1','words2','skill','exam','challenge']:['quiz','words1','words2','skill','exam','challenge'];
-const MINFO={quiz:['اختبار الأمس','🎯','نشوف وش ثبت من كلمات أمس','sunL'],words1:['كلمات اليوم (١)','📚','٤ كلمات جديدة بالصور والصوت','blueL'],words2:['كلمات اليوم (٢)','📗','٤ كلمات جديدة كمان','sunL'],skill:['الأصوات والتعليمات','🔤','كلمات الأسئلة + نطق الحروف','lavL'],exam:['تحدي الاختبار','🏆','أسئلة بنفس شكل الاختبار المركزي','tealL'],challenge:['التحدي السريع','⚡','٨ أسئلة مخلوطة من كل اليوم','tryL'],round:['جولة النجوم','⭐','','sunL']};
-const PTS={pic:1,word:1,ph:1,mean:2,sent:2,ins:2,spell:3,gap:3,tf:3,order:4};
+const missionsOf=n=>n===1?['words1','words2','skill','exam','challenge']:n===2?['quiz','words1','words2','skill','exam','challenge']:['quiz','review','words1','words2','skill','exam','challenge'];
+const MINFO={quiz:['اختبار الأمس','🎯','نشوف وش ثبت من كلمات أمس','sunL'],review:['مراجعة اليوم','🔁','كلمات من الأيام اللي فاتت قبل ما تنساها','tealL'],words1:['كلمات اليوم (١)','📚','٤ كلمات جديدة بالصور والصوت','blueL'],words2:['كلمات اليوم (٢)','📗','٤ كلمات جديدة كمان','sunL'],skill:['الأصوات والتعليمات','🔤','كلمات الأسئلة + نطق الحروف','lavL'],exam:['تحدي الاختبار','🏆','أسئلة بنفس شكل الاختبار المركزي','tealL'],challenge:['التحدي السريع','⚡','٨ أسئلة مخلوطة من كل اليوم','tryL'],round:['جولة النجوم','⭐','','sunL']};
+const PTS={pic:1,word:1,ph:1,mean:2,sent:2,ins:2,spell:3,gap:3,tf:3,order:4,typeAr:3,typeEn:4,rec:1};
 const PRIZES=[[1000,'🎈','مفاجأة صغيرة'],[2200,'🎉','مفاجأة أكبر'],[3600,'🎊','مفاجأة كبيرة'],[5000,'🎁','الجائزة الكبرى: شي نفسك فيه']];
 function counts(){
  const learned=Object.keys(S.words).length;
@@ -290,41 +295,76 @@ function home(){
 function buddy(sz){return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12.6 26.2 28.8 3.6-21.2 19.8 5.4 28.6L50 70.4 24.4 84.2l5.4-28.6L8.6 35.8l28.8-3.6z" fill="#ffc857" stroke="#e8a92e" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="46" r="4" fill="#23324a"/><circle cx="60" cy="46" r="4" fill="#23324a"/><path d="M40 57q10 9 20 0" fill="none" stroke="#23324a" stroke-width="3.5" stroke-linecap="round"/><circle cx="33" cy="55" r="3.5" fill="#f5a3a3" opacity=".7"/><circle cx="67" cy="55" r="3.5" fill="#f5a3a3" opacity=".7"/></svg>`}
 
 /* ================= building questions ================= */
-const others=(w,k,n,pool)=>shuffle((pool||ALLW).filter(x=>x.w!==w.w&&x[k]!==w[k])).slice(0,n).map(x=>x[k]);
+/* ===== categories + accepted Arabic meanings ===== */
+const CAT={};DAYS.forEach((d,i)=>d.w.forEach(x=>CAT[x[0]]=i<3?'animal':i===3?'body':i===5?'food':'misc'));
+['soap','knife','sore','broken','burn','fall over'].forEach(w=>CAT[w]='body');['cookie','jam','pepper','salt','pizza'].forEach(w=>CAT[w]='food');
+const ACC={butterfly:['فراشة'],beetle:['خنفساء','خنفسا','خنفسه'],insect:['حشرة'],wing:['جناح','اجنحه'],dinosaur:['ديناصور'],tortoise:['سلحفاة','سلحفات'],camel:['جمل','بعير','ناقة'],eagle:['نسر','عقاب'],
+ octopus:['اخطبوط'],swan:['بجعة','بجع','وزه'],nest:['عش'],desert:['صحراء','صحرا','بر'],pond:['بركة','بحيره','مستنقع'],fur:['فرو','فروه','شعر'],furry:['فروي','له فرو','كثيف الفرو','فروه كثيف','منفوش','فرو كثيف'],wild:['بري','متوحش','وحشي','بري متوحش'],
+ extinct:['منقرض','انقرض','منقرضه'],heavy:['ثقيل'],quiet:['هادئ','هادي','ساكت','هدوء'],touch:['يلمس','لمس','المس'],creature:['مخلوق','كائن','كائن حي'],'look like':['يشبه','شبه','يشابه'],journey:['رحلة','سفر','سفره'],'look after':['يعتني','يهتم','يرعى','يعتني ب'],
+ hand:['يد','ايد','كف'],finger:['اصبع','صبع','اصابع'],toe:['اصبع القدم','اصبع الرجل','صبع الرجل','اصبع رجل'],knee:['ركبة'],elbow:['كوع','مرفق'],bandage:['ضماد','ضماده','شاش','لزقه','لصقه'],medicine:['دواء','دوا','علاج'],pharmacy:['صيدلية'],
+ soap:['صابون'],knife:['سكين','سكينه'],sore:['يوجع','يالم','ملتهب','الم','وجع','مؤلم','يعور'],broken:['مكسور','مكسوره','كسر'],burn:['يحرق','حرق','يحترق','حريق'],'fall over':['يطيح','يسقط','طاح','سقط','يقع','يطيح على الارض'],cookie:['بسكويت','بسكويته','كوكيز','كعكه'],helmet:['خوذة','كاسك'],
+ bread:['خبز','عيش'],cereal:['كورن فليكس','حبوب','سريال','حبوب الافطار','كورنفلكس'],egg:['بيضة','بيض'],fork:['شوكة'],spoon:['ملعقة','خاشوقه','خاشوقة'],milk:['حليب','لبن'],olive:['زيتون','زيتونه'],strawberry:['فراولة'],
+ jam:['مربى','مربي'],pepper:['فلفل'],salt:['ملح'],pizza:['بيتزا'],taxi:['تاكسي','سياره اجره','تكسي'],tie:['ربطة عنق','كرفته','كرافته','ربطه'],journalist:['صحفي','صحافي','مراسل'],gate:['بوابة','باب']};
+const normAr=s=>String(s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').split(/[\s\/،,.]+/).filter(Boolean).map(t=>t.length>3&&t.startsWith('ال')?t.slice(2):t).join('');
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>1)return 9;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function arOk(input,w){const n=normAr(input);if(!n)return false;const cands=[WMAP[w]?WMAP[w].ar:'',...(ACC[w]||[])].map(normAr).filter(Boolean).flatMap(c=>c.endsWith('ه')?[c,c.slice(0,-1)+'ات']:[c]);
+ return cands.some(c=>n===c||(c.length>=4&&lev(n,c)<=1)||(c.length>=3&&n.includes(c))||(n.length>=3&&c.startsWith(n)&&c.length-n.length<=2))}
+const enOk=(input,w)=>String(input||'').toLowerCase().replace(/[^a-z]/g,'')===w.toLowerCase().replace(/[^a-z]/g,'');
+const others=(w,k,n,pool)=>{const base=(pool||ALLW).filter(x=>x.w!==w.w&&x[k]!==w[k]);const same=shuffle(base.filter(x=>CAT[x.w]===CAT[w.w]));const rest=shuffle(base.filter(x=>CAT[x.w]!==CAT[w.w]));return [...same,...rest].slice(0,n).map(x=>x[k])};
 function qPic(w){return{k:'pic',t:'mc',lbl:w.w,say:w.w,prompt:'اسمع الكلمة، واختر صورتها',opts:shuffle([w.e,...others(w,'e',3)]),a:w.e,pic:1,word:w.w}}
 function qWord(w){return{k:'word',t:'mc',prompt:'وش اسم هذي الصورة بالإنجليزي؟',show:w.e,showPic:1,opts:shuffle([w.w,...others(w,'w',3)]),a:w.w,en:1,word:w.w}}
-function qMean(w){return{k:'mean',t:'mc',prompt:'وش معنى الكلمة؟',showEn:w.w,opts:shuffle([w.ar,...others(w,'ar',3)]),a:w.ar,ar:1,word:w.w}}
-function qSpell(w){const s=w.w;const idx=[...s].map((c,i)=>i).filter(i=>i>0&&'aeiou'.includes(s[i]));const i=idx.length?rnd(idx):1;const c=s[i];const pool='aeiou'.includes(c)?'aeiou':'bcdfgklmnprst';return{k:'spell',t:'mc',ins:['Fill in the missing letters','أكمل الحرف الناقص'],show:w.e,showPic:1,showEn:s.slice(0,i)+'_'+s.slice(i+1),opts:shuffle([c,...shuffle([...pool].filter(x=>x!==c)).slice(0,3)]),a:c,en:1,word:w.w}}
-function qSent(w){const blank=w.s.replace(new RegExp('\\b'+w.w+'\\w*','i'),'____');const pool=ALLW.filter(x=>!x.w.includes(' '));return{k:'sent',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],showEn:blank,small:1,opts:shuffle([w.w,...others(w,'w',2,pool)]),a:w.w,en:1,word:w.w}}
+function qMean(w){return{k:'mean',np:1,t:'mc',prompt:'وش معنى الكلمة؟',showEn:w.w,opts:shuffle([w.ar,...others(w,'ar',3)]),a:w.ar,ar:1,word:w.w}}
+function qSpell(w,np){const s=w.w;const idx=[...s].map((c,i)=>i).filter(i=>i>0&&'aeiou'.includes(s[i]));const i=idx.length?rnd(idx):1;const c=s[i];const pool='aeiou'.includes(c)?'aeiou':'bcdfgklmnprst';return{k:'spell',t:'mc',ins:['Fill in the missing letters','أكمل الحرف الناقص'],show:w.e,showPic:1,showEn:s.slice(0,i)+'_'+s.slice(i+1),opts:shuffle([c,...shuffle([...pool].filter(x=>x!==c)).slice(0,3)]),a:c,en:1,word:w.w,np:np?1:0,...(np?{showPic:0}:{})}}
+function qSent(w){const _r=qSent0(w);_r.np=1;return _r}
+function qSent0(w){const blank=w.s.replace(new RegExp('\\b'+w.w+'\\w*','i'),'____');const pool=ALLW.filter(x=>!x.w.includes(' '));return{k:'sent',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],showEn:blank,small:1,opts:shuffle([w.w,...others(w,'w',2,pool)]),a:w.w,en:1,word:w.w}}
 function qInsAr(x){const pool=DAYS.flatMap(d=>d.ins);return{k:'ins',t:'mc',prompt:'هذا أمر في ورقة الاختبار. وش معناه؟',showEn:x[0],small:1,opts:shuffle([x[1],...shuffle(pool.filter(y=>y[1]!==x[1]).map(y=>y[1])).slice(0,3)]),a:x[1],ar:1,word:x[0]}}
 function qInsEn(x){const pool=DAYS.flatMap(d=>d.ins);return{k:'ins',t:'mc',prompt:`اختر الأمر اللي معناه: «${x[1]}»`,opts:shuffle([x[0],...shuffle(pool.filter(y=>y[0]!==x[0]).map(y=>y[0])).slice(0,2)]),a:x[0],en:1,small:1,word:x[0]}}
 function qPh(p,label){const [say,o]=p;const opts=Array.isArray(o)?o:[...o];const a=Array.isArray(o)?o[0]:say;const isSound=opts.every(x=>x==='ch'||x==='sh');return{k:'ph',t:'mc',prompt:isSound?'اسمع الكلمة: فيها صوت ch ولا sh؟':(opts[0].length===1?'اسمع اسم الحرف، واختره':'اسمع، وأي كلمة سمعت؟'),say,opts:shuffle(opts),a,en:1,word:label+': '+say}}
 function qGap(g,tip){return{k:'gap',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],tip,showEn:g[0],small:1,opts:shuffle([g[1],...g[2]]),a:g[1],en:1,word:'قاعدة: '+g[0]}}
 function qOrder(o){return{k:'order',t:'order',ins:['Rearrange the words to make a sentence','رتّب الكلمات لتكوين جملة'],parts:o,a:o.map(x=>x[0]).join(' '),word:'ترتيب: '+o.map(x=>x[0]).join(' ')}}
 function qTF(t){return{k:'tf',t:'mc',ins:['Read then answer True or False','اقرأ ثم أجب بصح أو خطأ'],showEn:t[0],small:1,opts:['True','False'],keep:1,a:t[1]?'True':'False',en:1,word:'صح/خطأ: '+t[0]}}
+function qTypeAr(w){return{k:'typeAr',t:'type',np:1,prompt:'اكتب معنى الكلمة بالعربي ✍️',showEn:w.w,a:w.ar,ar:1,word:w.w}}
+function qTypeEn(w){return{k:'typeEn',t:'type',ins:['Write the word under the picture','اكتب الكلمة تحت الصورة'],show:w.e,showPic:1,hint:w.ar,a:w.w,en:1,word:w.w}}
+function qRec(w){return{k:'rec',t:'rec',w,word:w.w}}
 
 const LETTERS=[['G','GJQC'],['J','JGYQ'],['E','EIYA'],['I','IEYA'],['Y','YIEW'],['A','AEIR']];
 const canSent=w=>!w.w.includes(' ')&&new RegExp('\\b'+w.w,'i').test(w.s);
+const npQ=(w,n)=>{const fs=[qMean,x=>qSpell(x,1),qTypeAr];if(canSent(w))fs.push(qSent);return rnd(fs)(w)};
+function insPair(a,b){return [a,b].map(x=>({k:'ins',t:'mc',prompt:'هذا الأمر وش المطلوب فيه؟',showEn:x[0],small:1,opts:shuffle([a[1],b[1]]),a:x[1],ar:1,word:x[0]}))}
 function build(id){
  const n=S.day,D=DAYS[Math.min(n,DAYS.length)-1],ws=D.w.map(x=>WMAP[x[0]]);
- if(id==='quiz'){const P=DAYS[n-2],pw=shuffle(P.w.map(x=>WMAP[x[0]]));const f=[qPic,qWord,qMean,qSpell];return shuffle([...pw.map((w,i)=>f[i%4](w)),qInsAr(P.ins[0]),qInsEn(P.ins[1])])}
- if(id==='words1'||id==='words2'){const g=id==='words1'?ws.slice(0,4):ws.slice(4);const L=g.map(w=>({t:'learn',w}));const sh=shuffle(g);
-  return [...L.slice(0,2),...shuffle(g.slice(0,2)).map(qPic),...L.slice(2),...shuffle(g.slice(2)).map(qPic),...shuffle([...g.map(qWord),qMean(sh[0]),qMean(sh[1])]),
-   {t:'intro',ic:'🧠',h:'أسئلة تذكّر',p:'بدون صور هالمرة… خلنا نشوف وش حفظت!'},qMean(sh[2]),qSpell(sh[3]),qSpell(sh[0])]}
+ if(id==='quiz'){const P=DAYS[n-2],pw=shuffle(P.w.map(x=>WMAP[x[0]]));const f=[qPic,qWord,qMean,x=>qSpell(x,1)];return shuffle([...pw.map((w,i)=>f[i%4](w)),qInsAr(P.ins[0]),qInsEn(P.ins[1])])}
+ if(id==='words1'||id==='words2'){
+  const g=id==='words1'?ws.slice(0,4):ws.slice(4);const tw=w=>n>=4?qTypeEn(w):qTypeAr(w);
+  const seq=w=>[{t:'learn',w},qRec(w),tw(w)];
+  return [...seq(g[0]),...seq(g[1]),...shuffle([qPic(g[0]),qPic(g[1])]),...seq(g[2]),...seq(g[3]),...shuffle([qPic(g[2]),qPic(g[3])]),...shuffle(g).slice(0,2).map(qWord),
+   {t:'intro',ic:'🧠',h:'أسئلة تذكّر',p:'بدون صور… كل كلمة لازم تجيبها صح مرتين بدون صورة عشان تخلص المهمة 💪'},...shuffle(g).map(w=>npQ(w))];
+ }
+ if(id==='review'){
+  const ent=Object.entries(S.words).filter(([w])=>WMAP[w]&&WMAP[w].d<n-1);
+  let due=ent.filter(([w,v])=>v.due<=n).sort((a,b)=>(a[1].box-b[1].box)||((b[1].miss||0)-(a[1].miss||0)));
+  if(due.length<8)due=due.concat(ent.filter(x=>!due.includes(x)).sort((a,b)=>a[1].box-b[1].box).slice(0,8-due.length));
+  const list=due.slice(0,14).map(([w])=>WMAP[w]);if(!list.length)return [{t:'intro',ic:'✅',h:'ما فيه مراجعة اليوم',p:'كل كلماتك ثابتة. كفو!'}];
+  const fmt=n>=4?[qTypeEn,qMean,x=>qSpell(x,1),qTypeAr]:[qTypeAr,qMean,x=>qSpell(x,1),qSent];
+  const items=list.map((w,i)=>{let f=fmt[i%fmt.length];if(f===qSent&&!canSent(w))f=qMean;return f(w)});
+  return [...items,...list.slice(0,2).map(qRec)];
+ }
  if(id==='skill'){const lt=n>1?[{t:'intro',ic:'🔠',h:'تحمية الحروف',p:'G و J … E و I و Y … ركّز في الاسم'},...shuffle(LETTERS).slice(0,3).map(p=>qPh(p,'أسماء الحروف'))]:[];
-  return [...lt,{t:'learnIns',x:D.ins[0]},{t:'learnIns',x:D.ins[1]},qInsAr(D.ins[0]),qInsAr(D.ins[1]),qInsEn(D.ins[0]),{t:'intro',ic:'👂',h:'تحدي السمع',p:'اليوم نتدرب على: '+D.ph.n+' — اضغط 🔊 واسمع زين قبل ما تختار'},...shuffle(D.ph.it.map(p=>qPh(p,D.ph.n)))]}
+  const C=['Choose the correct answer','اختر الإجابة الصحيحة'],R=['Circle the correct word','ضع دائرة حول الكلمة الصحيحة'];
+  const ct=(n===2||n===7)?[{t:'contrast'},...insPair(C,R)]:[];
+  return [...lt,...ct,{t:'learnIns',x:D.ins[0]},{t:'learnIns',x:D.ins[1]},qInsAr(D.ins[0]),qInsAr(D.ins[1]),qInsEn(D.ins[0]),{t:'intro',ic:'👂',h:'تحدي السمع',p:'اليوم نتدرب على: '+D.ph.n+' — اضغط 🔊 واسمع زين قبل ما تختار'},...shuffle(D.ph.it.map(p=>qPh(p,D.ph.n)))]}
  if(id==='exam'){
   const due=Object.entries(S.words).filter(([w,v])=>v.due<=n&&WMAP[w]&&WMAP[w].d<n).map(([w])=>WMAP[w]);
-  const rev=shuffle(due).slice(0,3).map(w=>rnd([qPic,qWord,qSpell])(w));
-  return [...D.g.it.map(g=>qGap(g,D.g.tip)),qOrder(D.o),...D.tf.map(qTF),...shuffle(ws).slice(0,2).map(qSpell),...shuffle(ws.filter(canSent)).slice(0,2).map(qSent),...rev];
+  const rev=shuffle(due).slice(0,3).map(w=>rnd([qPic,qWord,x=>qSpell(x,1)])(w));
+  return [...D.g.it.map(g=>qGap(g,D.g.tip)),qOrder(D.o),...D.tf.map(qTF),...shuffle(ws).slice(0,2).map(qSpell),...shuffle(ws.filter(canSent)).slice(0,2).map(qSent),...(n>=4?shuffle(ws).slice(0,1).map(qTypeEn):[]),...rev];
  }
  if(id==='challenge'){const sh=shuffle(ws);const s=shuffle(ws.filter(canSent));
-  return shuffle([qMean(sh[0]),qMean(sh[1]),qSpell(sh[2]),qSpell(sh[3]),s[0]?qSent(s[0]):qMean(sh[4]),qInsAr(rnd(D.ins)),qGap(rnd(D.g.it)),qTF(rnd(D.tf))])}
+  return shuffle([qMean(sh[0]),qTypeAr(sh[1]),qSpell(sh[2],1),n>=4?qTypeEn(sh[3]):qSpell(sh[3],1),s[0]?qSent(s[0]):qMean(sh[4]),qInsAr(rnd(D.ins)),qGap(rnd(D.g.it)),qTF(rnd(D.tf))])}
  if(id==='round'){
   const L=Object.entries(S.words).filter(([w])=>WMAP[w]);const bag=[];
   L.forEach(([w,v])=>{const k=v.box>=4?1:v.box===3?2:v.box===2?3:5;for(let i=0;i<k;i++)bag.push(w)});
   const pick=[];for(const w of shuffle(bag)){if(!pick.includes(w))pick.push(w);if(pick.length>=7)break}
-  const items=pick.map(w=>{const x=WMAP[w];const fs=[qPic,qWord,qMean,qSpell];if(canSent(x))fs.push(qSent);return rnd(fs)(x)});
+  const items=pick.map(w=>{const x=WMAP[w];const fs=[qPic,qWord,qMean,x=>qSpell(x,1),qTypeAr];if(n>=4)fs.push(qTypeEn);if(canSent(x))fs.push(qSent);return rnd(fs)(x)});
   const seen=DAYS.slice(0,Math.min(n,DAYS.length));const gs=seen.flatMap(d=>d.g.it);if(gs.length)items.push(qGap(rnd(gs)));
   return shuffle(items);
  }
@@ -336,17 +376,17 @@ function startMission(id){
  const n=S.day,done=id!=='round'&&S.days[n]&&S.days[n].m&&S.days[n].m[id];
  const cur=S.cur&&S.cur.id===id&&S.cur.day===n&&(id==='round'||S.cur.mode===(done?'redo':'new'))?S.cur:null;
  if(cur){M=Object.assign({},cur,{retry:new Set(cur.retry||[]),lock:false})}
- else M={id,day:n,mode:id==='round'?'round':done?'redo':'new',rm:roundMode(),rp:0,items:build(id),i:0,c:0,t:0,run:0,wrong:[],dk:0,start:Date.now(),retry:new Set()};
+ else M={id,day:n,mode:id==='round'?'round':done?'redo':'new',rm:roundMode(),rp:0,gate:id==='words1'||id==='words2',np:{},extra:{},items:build(id),i:0,c:0,t:0,run:0,wrong:[],dk:0,start:Date.now(),retry:new Set()};
  S.cur=null;
  try{history.pushState({m:1},'')}catch(e){}
  next();
 }
 function snap(){if(!M)return;const c=Object.assign({},M,{retry:[...M.retry]});delete c.lock;S.cur=c}
-function exitMission(){try{speechSynthesis.cancel()}catch(e){}
+function exitMission(){try{speechSynthesis.cancel()}catch(e){}stopMic();
  if(M){if(M.lock){M.i++}snap()}M=null;save(true);home();toast('انحفظ مكانك 👍 كمّل متى ما تبي')}
 window.addEventListener('popstate',()=>{if(M)exitMission()});
 function addNav(){
- if(!M)return;const prev=M.items[M.i-1];const canPrev=prev&&['learn','learnIns','intro'].includes(prev.t)&&!M.lock;
+ if(!M)return;const prev=M.items[M.i-1];const canPrev=prev&&['learn','learnIns','intro','contrast'].includes(prev.t)&&!M.lock&&!['rec','type'].includes((M.items[M.i]||{}).t);
  const d=document.createElement('div');d.className='nav';
  d.innerHTML=`<button id="ex">✕ للرئيسية</button>${canPrev?'<button id="pv">→ السابق</button>':''}`;
  app.prepend(d);
@@ -354,15 +394,66 @@ function addNav(){
  const pv=$('#pv');if(pv)pv.onclick=()=>{M.i--;next()};
 }
 function prog(){return `<div class="bar">${M.items.map((it,k)=>`<i class="${k<M.i?(it._ok===false?'no':'ok'):k===M.i?'now':''}"></i>`).join('')}</div>`}
+function gateFill(){
+ if(!M.gate)return;const g=[...new Set(M.items.filter(x=>x.t==='learn').map(x=>x.w.w))];
+ const add=[];g.forEach(w=>{const have=M.np[w]||0;M.extra[w]=M.extra[w]||0;if(have<2&&M.extra[w]<3){M.extra[w]++;add.push(npQ(WMAP[w]))}});
+ if(add.length){M.items.push(...shuffle(add));toast('باقي كم كلمة تحتاج تجيبها صح بدون صورة 💪')}
+}
 function next(){
+ if(M.i>=M.items.length)gateFill();
  if(M.i>=M.items.length){try{history.replaceState(null,'')}catch(e){}return finishMission()}
  const it=M.items[M.i];
  $('#tt').innerHTML=`${MINFO[M.id][1]} ${MINFO[M.id][0]}<small>${M.mode==='redo'?'تدريب بدون نقاط':M.mode==='round'?RMODE[M.rm]:'يوم '+S.day}</small>`;
+ if(M.brake){M.brake=false;return showBrake()}
  if(it.t==='learn')showLearn(it);
  else if(it.t==='learnIns')showLearnIns(it);
+ else if(it.t==='rec')showRec(it);
+ else if(it.t==='contrast')showContrast();
  else if(it.t==='intro'){app.innerHTML=`<div class="card cel">${prog()}<div class="pic">${it.ic}</div><h2>${esc(it.h)}</h2><p>${esc(it.p)}</p><button class="next" id="nx">يلا!</button></div>`;$('#nx').onclick=()=>{M.i++;next()}}
  else showQ(it);
  addNav();window.scrollTo(0,0);
+}
+function showBrake(){
+ app.innerHTML=`<div class="card cel">${prog()}<div class="pic">🧠</div><h2>لحظة يا بطل</h2><p>اقرأ السؤال على مهلك…<br>الأبطال يقرون قبل ما يضغطون 💪</p><button class="next" id="nx" disabled>جاهز (٣)</button></div>`;
+ let k=3;const b=$('#nx');const iv=setInterval(()=>{k--;if(!b.isConnected)return clearInterval(iv);if(k<=0){clearInterval(iv);b.disabled=false;b.textContent='جاهز ✓'}else b.textContent='جاهز ('+['٠','١','٢'][k]+')'},1000);
+ b.onclick=()=>next();
+}
+function showContrast(){
+ app.innerHTML=`<div class="card learn">${prog()}<p class="q">انتبه! أمرين يتشابهون 👀</p>
+  <div class="cmp"><div><div class="pic" style="font-size:64px">✔️</div><div class="word en" style="font-size:30px">Choose</div><div class="ar">اختر الإجابة</div></div>
+  <div><div class="pic" style="font-size:64px">⭕</div><div class="word en" style="font-size:30px">Circle</div><div class="ar">ضع دائرة</div></div></div>
+  <p style="color:var(--mute)">الثنتين تبدأ بحرف C، بس <b class="en">Choose</b> = تختار، و<b class="en">Circle</b> = ترسم دائرة ⭕</p>
+  <div class="row2"><button class="mini" id="s1">🔊 Choose</button><button class="mini" id="s2">🔊 Circle</button></div>
+  <button class="next" id="nx">فهمت الفرق ✓</button></div>`;
+ $('#s1').onclick=()=>speak('Choose');$('#s2').onclick=()=>speak('Circle');$('#nx').onclick=()=>{M.i++;next()};
+}
+/* ---- recording ---- */
+let MIC=null;
+async function getMic(){if(MIC)return MIC;MIC=await navigator.mediaDevices.getUserMedia({audio:true});return MIC}
+function stopMic(){try{MIC&&MIC.getTracks().forEach(t=>t.stop())}catch(e){}MIC=null}
+async function recordOnce(ms){const s=await getMic();const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'];const mime=(window.MediaRecorder&&MediaRecorder.isTypeSupported)?types.find(t=>MediaRecorder.isTypeSupported(t))||'':'';
+ const mr=new MediaRecorder(s,Object.assign({audioBitsPerSecond:24000},mime?{mimeType:mime}:{}));const ch=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+ return new Promise((res,rej)=>{mr.onstop=()=>res(new Blob(ch,{type:mr.mimeType||mime||'audio/webm'}));mr.onerror=rej;mr.start();setTimeout(()=>{if(mr.state!=='inactive')mr.stop()},ms)})}
+const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]||'');f.readAsDataURL(blob)});
+function showRec(it){
+ const w=it.w;let done=0,last=null;const noMic=!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)||S.noMic;
+ app.innerHTML=`<div class="card learn">${prog()}<p class="q">${noMic?'قلها بصوت عالي ٣ مرات 🗣️':'سجّل نطقك ٣ مرات 🎙️'}</p><div class="pic" style="font-size:80px">${w.e}</div><div class="word en">${esc(w.w)}</div>
+  <button class="say" id="sp" style="margin-top:10px">🔊 اسمع الصح أول</button>
+  <div class="dots" id="dots"><i></i><i></i><i></i></div>
+  <button class="recb" id="rb">${noMic?'🗣️ قلتها':'🎙️ اضغط وقلها'}</button>
+  <div class="row2" id="pb" hidden><button class="mini" id="me">▶️ صوتك</button><button class="mini" id="ok2">🔊 الصح</button></div>
+  <p id="rs" style="color:var(--mute);font-size:15px;margin:8px 0 0">${noMic?'':'اسمع صوتك وقارنه بالصح. تشبهه؟ 😄'}</p>
+  <button class="next" id="nx" disabled>كمّل (٠/٣)</button></div>`;
+ speak(w.w);$('#sp').onclick=()=>speak(w.w);$('#ok2').onclick=()=>speak(w.w);
+ const mark=()=>{done++;[...document.querySelectorAll('#dots i')].forEach((d,k)=>d.classList.toggle('on',k<done));const nx=$('#nx');nx.textContent=done>=3?'ممتاز! كمّل ✓':'كمّل ('+['٠','١','٢','٣'][done]+'/٣)';if(done>=3){nx.disabled=false;$('#rb').disabled=true;toast(rnd(GOOD))}};
+ $('#rb').onclick=async()=>{const rb=$('#rb');if(done>=3)return;
+  if(noMic){mark();speak(w.w);return}
+  try{rb.disabled=true;rb.textContent='🔴 قلها الحين…';last=await recordOnce(2200);rb.textContent='🎙️ مرة ثانية';rb.disabled=false;$('#pb').hidden=false;
+   const u=URL.createObjectURL(last);const a=new Audio(u);a.play().catch(()=>{});$('#me').onclick=()=>new Audio(u).play().catch(()=>{});mark();
+   if(done>=3&&M.mode==='new'&&last.size<140000){b64(last).then(b=>{if(b)queue({fn:'audio',d:S.day,w:w.w,m:(last.type||'audio/webm').split(';')[0],b})})}}
+  catch(e){S.noMic=true;rb.disabled=false;rb.textContent='🗣️ قلتها';$('#rs').textContent='ما قدرنا نستخدم المايك، قلها بصوت عالي واضغط الزر';$('.q').textContent='قلها بصوت عالي ٣ مرات 🗣️';
+   $('#rb').onclick=()=>{if(done<3){mark();speak(w.w)}}}};
+ $('#nx').onclick=()=>{if(M.mode==='new'&&!it._done){it._done=1;addStars(1)}M.i++;next()};
 }
 function showLearn(it){
  const w=it.w;
@@ -395,6 +486,8 @@ function showQ(it){
  if(it.say)h+=`<button class="say" id="sp">🔊 اسمع</button>`;
  if(it.t==='order'){
   h+=`<div class="leg"><span class="r-s">مين؟</span><span class="r-v">يسوي إيش؟</span><span class="r-p">الباقي</span></div><div class="slot"><div class="tiles" id="dst"></div></div><div class="tiles" id="src"></div><button class="next" id="ok">تأكيد</button>`;
+ }else if(it.t==='type'){
+  h+=`${it.hint?`<p style="text-align:center;color:var(--mute);margin:-6px 0 10px">(${esc(it.hint)})</p>`:''}<input class="inp" id="ti" ${it.k==='typeEn'?'dir="ltr" lang="en" autocapitalize="off" placeholder="type here"':'dir="rtl" lang="ar" placeholder="اكتب هنا"'} autocomplete="off" autocorrect="off" spellcheck="false"><button class="next" id="ok">تحقق ✓</button>`;
  }else{
   h+=`<div class="opts" id="opts">${o.map((x,j)=>`<button class="opt ${it.pic?'p':''} ${it.ar?'ar':'en'}" data-j="${j}">${esc(x)}</button>`).join('')}</div>`;
  }
@@ -412,13 +505,20 @@ function showQ(it){
   $('#src').onclick=e=>{const b=e.target.closest('[data-s]');if(b){picked.push(+b.dataset.s);speak(it.parts[+b.dataset.s][0]);draw()}};
   $('#dst').onclick=e=>{const b=e.target.closest('[data-d]');if(b){picked.splice(+b.dataset.d,1);draw()}};
   $('#ok').onclick=()=>{if(picked.length===it.parts.length){clearInterval(iv);judge(picked.map(k=>it.parts[k][0]).join(' '),it,null,(performance.now()-t0)/1000)}else toast('رتّب كل الكلمات أول 😉')};
+ }else if(it.t==='type'){
+  const ti=$('#ti');setTimeout(()=>{try{ti.focus()}catch(e){}},150);
+  const go=()=>{if(M.lock)return;const v=ti.value.trim();if(!v){toast('اكتب جوابك أول ✍️');return}clearInterval(iv);ti.disabled=true;judge(v,it,null,(performance.now()-t0)/1000)};
+  $('#ok').onclick=go;ti.onkeydown=e=>{if(e.key==='Enter')go()};
  }else{
   $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||M.lock)return;clearInterval(iv);judge(o[+b.dataset.j],it,b,(performance.now()-t0)/1000)};
  }
 }
 function judge(v,it,btn,sec){
  M.lock=true;
- const ok=v!==null&&v===it.a;
+ const ok=v!==null&&(it.k==='typeAr'?arOk(v,it.word):it.k==='typeEn'?enOk(v,it.word):v===it.a);
+ if(ok&&it.np&&it.word)M.np[it.word]=(M.np[it.word]||0)+1;
+ if(!ok&&v!==null&&(sec||9)<2.5){M.fw=(M.fw||0)+1;if(M.fw>=2){M.brake=true;M.fw=0}}else if(ok)M.fw=0;
+ if(it.t==='type'&&$('#ok'))$('#ok').remove();
  const first=it._ok===undefined&&!it._again;
  if(first){M.t++;if(ok)M.c++}
  it._ok=ok;
@@ -431,20 +531,21 @@ function judge(v,it,btn,sec){
  if(ok){M.run++;S.best=Math.max(S.best||0,M.run)}
  else{M.run=0;if(first)M.wrong.push(it.word||it.a);if(!it._again&&!M.retry.has(M.i)){M.retry.add(M.i);const copy=Object.assign({},it);delete copy._ok;delete copy._sh;copy._again=1;M.items.push(copy)}}
  // word strength: grows once per day, only in recall-type missions
- if(wv&&first){if(ok){if(['quiz','exam','challenge','round'].includes(M.id)&&wv.last!==S.day){wv.box=Math.min(5,(wv.box||1)+1);wv.last=S.day}}else{wv.box=1}wv.due=S.day+[1,1,2,4,7,10][wv.box]}
+ if(wv&&first){if(ok){if(['quiz','exam','challenge','round','review'].includes(M.id)&&wv.last!==S.day){wv.box=Math.min(5,(wv.box||1)+1);wv.last=S.day}}else{wv.box=1;wv.miss=(wv.miss||0)+1}wv.due=S.day+[1,1,2,4,7,7][wv.box]}
  if(btn)btn.classList.add(ok?'ok':'no');
  if(!ok&&it.t!=='order'){const right=[...document.querySelectorAll('.opt')].find(b=>it.opts[+b.dataset.j]===it.a);if(right)right.classList.add('ok')}
  tone(ok);
  const msg=ok?(STREAK[M.run]||rnd(GOOD)):rnd(SOFT);
- const ans=`<span class="en">${esc(it.a)}</span>`;
- $('#fbx').innerHTML=`<div class="fb ${ok?'ok':'no'} pop">${ok?'':'الصح: '+ans+' · '}${esc(msg)}${gain?` <span class="gain">+${gain} ⭐</span>`:''}</div><button class="next" id="nx">${M.i+1>=M.items.length?'خلّص 🎉':'التالي'}</button>`;
+ const ans=it.k==='typeAr'?`<b>${esc(it.a)}</b>`:`<span class="en">${esc(it.a)}</span>`;
+ const typed=it.t==='type'&&v?`<div style="font-size:16px;margin-top:4px">كتبت: <span ${it.k==='typeEn'?'class="en"':''}>${esc(v)}</span>${ok&&it.k==='typeAr'?' — المعنى: '+esc(it.a):''}</div>`:'';
+ $('#fbx').innerHTML=`<div class="fb ${ok?'ok':'no'} pop">${ok?'':'الصح: '+ans+' · '}${esc(msg)}${gain?` <span class="gain">+${gain} ⭐</span>`:''}${typed}</div><button class="next" id="nx">${M.i+1>=M.items.length?'خلّص 🎉':'التالي'}</button>`;
  $('#dkw').remove();
  if(!ok&&/^[A-Za-z]/.test(it.a))speak(it.a);
  $('#nx').onclick=()=>{M.lock=false;M.i++;next()};
  save(false);
 }
 function finishMission(){
- S.cur=null;const n=S.day,id=M.id;
+ stopMic();S.cur=null;const n=S.day,id=M.id;
  const pct=M.t?Math.round(100*M.c/M.t):100;
  const lines=[];let dayNow=false,earned=0;
  S.days[n]=S.days[n]||{m:{}};
@@ -456,7 +557,7 @@ function finishMission(){
   else{lines.push(`+${M.rp} من الأسئلة`);if(mult>1)lines.push('دقتك 80% أو أكثر: النقاط ×1.5 🔥');if(M.rm<1)lines.push('الجولة الثالثة والرابعة بنص النقاط')}
  }else if(M.mode==='new'){
   S.days[n].m[id]={c:M.c,t:M.t,dk:M.dk,at:Date.now()};
-  addStars(5);earned+=5;lines.push('+5 مكافأة المهمة');
+  if(pct>=70){addStars(5);earned+=5;lines.push('+5 مكافأة المهمة')}else lines.push('مكافأة المهمة (+5) تنعطى من 70% وفوق… المرة الجاية بتجيبها 💪');
   if(id==='quiz'&&pct>=80){addStars(15);earned+=15;lines.push('+15 الكلمات ثبتت من أمس! 🧠')}
   if(missionsOf(n).every(x=>S.days[n].m[x])&&!S.days[n].done){
    S.days[n].done=true;S.days[n].date=today();dayNow=true;addStars(20);earned+=20;lines.push('+20 يوم كامل 🏆');

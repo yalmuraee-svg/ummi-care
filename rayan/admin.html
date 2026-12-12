@@ -89,7 +89,7 @@ function bindLink(){
  $('#cpl').onclick=()=>cp(lk.textContent,'تم نسخ رابط التطبيق ✓');
  $('#cpr').onclick=()=>cp(base+'diag.html?s='+STOK+'&reset','تم نسخ رابط إعادة الاختبار ✓');
 }
-const MN={quiz:'اختبار الأمس',words1:'كلمات (١)',words2:'كلمات (٢)',skill:'الأصوات والتعليمات',exam:'تحدي الاختبار',challenge:'التحدي السريع',round:'جولة النجوم'};
+const MN={review:'مراجعة اليوم',quiz:'اختبار الأمس',words1:'كلمات (١)',words2:'كلمات (٢)',skill:'الأصوات والتعليمات',exam:'تحدي الاختبار',challenge:'التحدي السريع',round:'جولة النجوم'};
 const PRZ=[[1000,'🎈 مفاجأة صغيرة'],[2200,'🎉 مفاجأة أكبر'],[3600,'🎊 مفاجأة كبيرة'],[5000,'🎁 الجائزة الكبرى: شي نفسه فيه']];
 let rows=[],cur=0,ST=null;
 function daily(){
@@ -105,6 +105,11 @@ function daily(){
   <h3>الجوائز · ${+stars} من 5000 نجمة</h3>
   ${PRZ.map(p=>{const got=ST&&ST.prizes&&ST.prizes[p[0]];return `<div class="lv"><span class="t">${p[1]}</span><span class="tr"><i style="width:${Math.min(100,Math.round(100*stars/p[0]))}%;background:${got?'#1f9d55':'#f0a020'}"></i></span><span class="p">${p[0]}</span>${got?`<small>✅ وصلها ${esc(got)} — جهّز له المفاجأة</small>`:''}</div>`}).join('')}
   <p class="note">جولات النجوم: ${L.filter(p=>p.mission==='round').length} جولة · ${L.filter(p=>p.mission==='round').reduce((a,p)=>a+(+p.earned||0),0)} نجمة منها${ST&&ST.streak?` · 🔥 ${+ST.streak} أيام ورا بعض`:''}</p>
+  ${ST&&ST.words?(()=>{const W=Object.entries(ST.words);const m=W.filter(([w,v])=>v.box>=4).map(x=>x[0]),l=W.filter(([w,v])=>v.box>=2&&v.box<4).map(x=>x[0]),s=W.filter(([w,v])=>v.box<=1&&(v.miss||0)>=1).map(x=>x[0]);
+   const chips=a=>a.length?`<div class="miss en">${a.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:'<p class="note">—</p>';
+   return `<h3>الكلمات</h3><div class="kpis"><div class="kpi"><b>${m.length}</b><span>محفوظة ✅</span></div><div class="kpi"><b>${l.length}</b><span>تثبت 🟡</span></div><div class="kpi"><b>${s.length}</b><span>يتعثر فيها 🔴</span></div></div>
+   <p style="margin:6px 0 4px;font-weight:700">🔴 يتعثر فيها (راجعها معه شفهيًا)</p>${chips(s)}<p style="margin:10px 0 4px;font-weight:700">✅ محفوظة (صح في ٣ أيام مختلفة)</p>${chips(m)}`})():''}
+  <h3>🎙️ تسجيلات نطقه</h3><div id="aud"><p class="note">جاري التحميل…</p></div>
   <h3>اختبار الأمس (أصدق مؤشر للحفظ)</h3>
   ${quiz.length?quiz.map(q=>`<div class="lv"><span class="t">يوم ${+q.day}</span><span class="tr"><i style="width:${+q.pct}%;background:${color(q.pct)}"></i></span><span class="p">${+q.pct}%</span></div>`).join(''):'<p class="note">يبدأ من يوم ٢: أول شي يسويه كل يوم اختبار على كلمات أمس.</p>'}
   ${weak.length?`<h3>كلمات يحتاج يراجعها معك</h3><div class="miss en">${weak.map(w=>`<span>${esc(w)}</span>`).join('')}</div><p class="note">اسأله عنها شفهيًا: «وش معنى …؟» دقيقتين تكفي.</p>`:''}
@@ -132,8 +137,16 @@ function render(){
  const cpb=$('#cp');if(cpb){const r=(diags[cur]||diags[0]).payload;cpb.onclick=()=>{try{navigator.clipboard.writeText(plain(r)).then(()=>$('#cpn').textContent='تم النسخ ✓')}catch(e){}}}
  $('#rf').onclick=load;
  const h=document.querySelector('.hist');if(h)h.onclick=e=>{const b=e.target.closest('[data-k]');if(b){cur=+b.dataset.k;render()}};
- bindLink();
+ bindLink();loadAudio();
 }
+let AD=null;
+async function loadAudio(d){const box=$('#aud');if(!box)return;
+ try{const days=await rpc('eng_admin_audio_days',{tok:ATOK});if(!days||!days.length){box.innerHTML='<p class="note">لسا ما فيه تسجيلات. تظهر هنا بعد ما يسجّل نطق الكلمات الجديدة.</p>';return}
+  const day=d||AD||days[0].day;AD=day;const rows=await rpc('eng_admin_audio',{tok:ATOK,d:day});
+  box.innerHTML=`<div class="row" style="margin-bottom:8px">${days.map(x=>`<button class="ghost" data-ad="${+x.day}" style="${+x.day===+day?'outline:2px solid var(--main)':''}">يوم ${+x.day} (${+x.n})</button>`).join('')}</div>`+
+   rows.map(r=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><b class="en" style="min-width:7em">${esc(r.word)}</b><audio controls preload="none" src="data:${esc(r.mime)};base64,${r.b64.replace(/[^A-Za-z0-9+/=]/g,'')}"></audio></div>`).join('');
+  box.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>loadAudio(+b.dataset.ad));
+ }catch(e){box.innerHTML='<p class="note">ما قدرت أحمّل التسجيلات.</p>'}}
 async function load(){
  if(!ATOK){app.innerHTML=`<div class="card rep"><h2>الرابط ناقص</h2><p>افتح لوحة المتابعة من الرابط الكامل.</p></div>`;return}
  try{const [r,s]=await Promise.all([rpc('eng_admin_results',{tok:ATOK,lim:300}),rpc('eng_state_get',{tok:ATOK,k:'rayan_app'}).catch(()=>null)]);rows=r||[];ST=s;cur=0;render()}
