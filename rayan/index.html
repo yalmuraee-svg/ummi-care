@@ -106,6 +106,7 @@ h4{margin:0 0 10px;font-size:19px}
 .gl{position:absolute;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 12px;font-size:17px;font-weight:700;white-space:nowrap;z-index:8;opacity:0;pointer-events:none;transition:opacity .2s}.gl.on{opacity:1}
 .prize .pbar{position:relative;height:16px;background:var(--line);border-radius:10px;margin:24px 18px 10px}.prize .pbar i{position:absolute;inset:0 0 0 auto;display:block;background:linear-gradient(270deg,#ffc857,#f2a65a);border-radius:10px}.prize .pbar b{position:absolute;top:-24px;transform:translateX(50%);font-size:22px;filter:grayscale(1);opacity:.6}.prize .pbar b.ok{filter:none;opacity:1}.pnext{font-size:18px;margin:6px 0 2px}.pnext b{color:#d08a1e;font-size:22px}
 .m.round{border-color:#f3d48a;background:var(--sunL);margin-bottom:16px}.gain{background:var(--sunL);color:#a26a00;border-radius:10px;padding:0 8px}.earn{font-size:36px;font-weight:800;color:#d08a1e;margin:4px 0}.lines{color:var(--mute);font-size:17px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}.nav button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px;font-weight:700;font-size:16px;min-height:44px;color:var(--mute)}
 .tip{background:var(--sunL);border-radius:14px;padding:10px 12px;font-size:16px;margin-bottom:12px}
 /* celebrate */
 .cel{text-align:center;position:relative;overflow:hidden}
@@ -264,7 +265,7 @@ function home(){
   body=`<div class="card"><h4>مهام يوم ${n} · ${esc(D.t)}</h4>
    <p style="margin:-6px 0 12px;color:var(--mute);font-size:15px">سوّ مهمة، وارجع متى ما تبي للي بعدها. ما فيه وقت 👌</p>
    <div class="ms">${ms.map(id=>{const [t,ic,p,bg]=MINFO[id];const r=dd.m&&dd.m[id];const lock=id==='challenge'&&!r&&!ms.filter(x=>x!=='challenge').every(x=>dd.m&&dd.m[x]);
-    return `<button class="m ${r?'done':''} ${lock?'lock':''}" data-m="${id}" ${lock?'disabled':''}><span class="ic" style="background:var(--${bg})">${r?'✅':lock?'🔒':ic}</span><span><h3>${t}</h3><p>${r?`خلصتها · ${r.c} من ${r.t} صح`:lock?'يفتح بعد ما تخلص باقي المهام':p}</p></span><span class="go">${r?'تدريب':lock?'🔒':'ابدأ'}</span></button>`}).join('')}</div>
+    return `<button class="m ${r?'done':''} ${lock?'lock':''}" data-m="${id}" ${lock?'disabled':''}><span class="ic" style="background:var(--${bg})">${r?'✅':lock?'🔒':ic}</span><span><h3>${t}</h3><p>${r?`خلصتها · ${r.c} من ${r.t} صح`:lock?'يفتح بعد ما تخلص باقي المهام':p}</p></span><span class="go">${S.cur&&S.cur.id===id&&S.cur.day===n?'كمّل '+(S.cur.i)+'/'+S.cur.items.length:r?'تدريب':lock?'🔒':'ابدأ'}</span></button>`}).join('')}</div>
    <p style="margin:10px 0 0;color:var(--mute);font-size:14px">المهمة اللي خلصتها تقدر تعيدها تدريب، بس بدون نقاط.</p>
    ${allDone?`<p class="cheer">🎉 خلصت كل مهام اليوم! يوم ${n+1} يفتح بكرة 🌙</p>`:''}</div>`;
  }
@@ -278,7 +279,7 @@ function home(){
    <p class="pnext">${np?`باقي لك <b>${np[0]-S.stars}</b> نجمة على ${np[1]} ${esc(np[2])}`:'🏆 وصلت الجائزة الكبرى! أنت أسطورة يا ريان'}</p>
    <p style="margin:0;color:var(--mute);font-size:14px">${S.stars} من 5000 نجمة · النجوم تجي من المهام الجديدة، وجولات النجوم، والانتظام كل يوم</p></div>
   ${body}
-  ${c.learned>=4?`<button class="m round" id="rd"><span class="ic" style="background:var(--sunL)">⭐</span><span><h3>جولة النجوم</h3><p>٨ أسئلة من الكلمات اللي تحتاج تقويها · الجولة الجاية: ${RMODE[rm]}</p></span><span class="go">العب</span></button>`:''}
+  ${c.learned>=4?`<button class="m round" id="rd"><span class="ic" style="background:var(--sunL)">⭐</span><span><h3>جولة النجوم</h3><p>٨ أسئلة من الكلمات اللي تحتاج تقويها · الجولة الجاية: ${RMODE[rm]}</p></span><span class="go">${S.cur&&S.cur.id==='round'&&S.cur.day===n?'كمّل':'العب'}</span></button>`:''}
   <div class="card"><h4>رحلتك: ٢١ يوم للاختبار${S.streak>1?` · 🔥 ${S.streak} أيام ورا بعض`:''}</h4><div class="path">${Array.from({length:21},(_,i)=>`<i class="${dayDone(i+1)?'ok':i+1===n?'now':''}">${dayDone(i+1)?'✓':i+1}</i>`).join('')}</div></div>
   <div class="card"><h4>أوسمتك</h4><div class="badges">${BADGES.map(b=>`<span class="bd ${b[3](c)?'':'off'}">${b[2]} ${b[1]}</span>`).join('')}</div></div>`;
  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(!b.disabled)startMission(b.dataset.m)});
@@ -333,18 +334,35 @@ function build(id){
 let M=null;
 function startMission(id){
  const n=S.day,done=id!=='round'&&S.days[n]&&S.days[n].m&&S.days[n].m[id];
- M={id,mode:id==='round'?'round':done?'redo':'new',rm:roundMode(),rp:0,items:build(id),i:0,c:0,t:0,run:0,wrong:[],dk:0,start:Date.now(),retry:new Set()};
+ const cur=S.cur&&S.cur.id===id&&S.cur.day===n&&(id==='round'||S.cur.mode===(done?'redo':'new'))?S.cur:null;
+ if(cur){M=Object.assign({},cur,{retry:new Set(cur.retry||[]),lock:false})}
+ else M={id,day:n,mode:id==='round'?'round':done?'redo':'new',rm:roundMode(),rp:0,items:build(id),i:0,c:0,t:0,run:0,wrong:[],dk:0,start:Date.now(),retry:new Set()};
+ S.cur=null;
+ try{history.pushState({m:1},'')}catch(e){}
  next();
+}
+function snap(){if(!M)return;const c=Object.assign({},M,{retry:[...M.retry]});delete c.lock;S.cur=c}
+function exitMission(){try{speechSynthesis.cancel()}catch(e){}
+ if(M){if(M.lock){M.i++}snap()}M=null;save(true);home();toast('انحفظ مكانك 👍 كمّل متى ما تبي')}
+window.addEventListener('popstate',()=>{if(M)exitMission()});
+function addNav(){
+ if(!M)return;const prev=M.items[M.i-1];const canPrev=prev&&['learn','learnIns','intro'].includes(prev.t)&&!M.lock;
+ const d=document.createElement('div');d.className='nav';
+ d.innerHTML=`<button id="ex">✕ للرئيسية</button>${canPrev?'<button id="pv">→ السابق</button>':''}`;
+ app.prepend(d);
+ $('#ex').onclick=()=>{try{history.back()}catch(e){exitMission()}};
+ const pv=$('#pv');if(pv)pv.onclick=()=>{M.i--;next()};
 }
 function prog(){return `<div class="bar">${M.items.map((it,k)=>`<i class="${k<M.i?(it._ok===false?'no':'ok'):k===M.i?'now':''}"></i>`).join('')}</div>`}
 function next(){
- if(M.i>=M.items.length)return finishMission();
+ if(M.i>=M.items.length){try{history.replaceState(null,'')}catch(e){}return finishMission()}
  const it=M.items[M.i];
  $('#tt').innerHTML=`${MINFO[M.id][1]} ${MINFO[M.id][0]}<small>${M.mode==='redo'?'تدريب بدون نقاط':M.mode==='round'?RMODE[M.rm]:'يوم '+S.day}</small>`;
- if(it.t==='learn')return showLearn(it);
- if(it.t==='learnIns')return showLearnIns(it);
- if(it.t==='intro'){app.innerHTML=`<div class="card cel">${prog()}<div class="pic">${it.ic}</div><h2>${esc(it.h)}</h2><p>${esc(it.p)}</p><button class="next" id="nx">يلا!</button></div>`;$('#nx').onclick=()=>{M.i++;next()};return}
- showQ(it);
+ if(it.t==='learn')showLearn(it);
+ else if(it.t==='learnIns')showLearnIns(it);
+ else if(it.t==='intro'){app.innerHTML=`<div class="card cel">${prog()}<div class="pic">${it.ic}</div><h2>${esc(it.h)}</h2><p>${esc(it.p)}</p><button class="next" id="nx">يلا!</button></div>`;$('#nx').onclick=()=>{M.i++;next()}}
+ else showQ(it);
+ addNav();window.scrollTo(0,0);
 }
 function showLearn(it){
  const w=it.w;
@@ -426,7 +444,7 @@ function judge(v,it,btn,sec){
  save(false);
 }
 function finishMission(){
- const n=S.day,id=M.id;
+ S.cur=null;const n=S.day,id=M.id;
  const pct=M.t?Math.round(100*M.c/M.t):100;
  const lines=[];let dayNow=false,earned=0;
  S.days[n]=S.days[n]||{m:{}};
