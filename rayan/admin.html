@@ -89,7 +89,8 @@ function bindLink(){
  $('#cpl').onclick=()=>cp(lk.textContent,'تم نسخ رابط التطبيق ✓');
  $('#cpr').onclick=()=>cp(base+'diag.html?s='+STOK+'&reset','تم نسخ رابط إعادة الاختبار ✓');
 }
-const MN={quiz:'اختبار الأمس',words1:'كلمات (١)',words2:'كلمات (٢)',skill:'الأصوات والتعليمات',exam:'تحدي الاختبار'};
+const MN={quiz:'اختبار الأمس',words1:'كلمات (١)',words2:'كلمات (٢)',skill:'الأصوات والتعليمات',exam:'تحدي الاختبار',challenge:'التحدي السريع',round:'جولة النجوم'};
+const PRZ=[[1000,'🎈 مفاجأة صغيرة'],[2200,'🎉 مفاجأة أكبر'],[3600,'🎊 مفاجأة كبيرة'],[5000,'🎁 الجائزة الكبرى: شي نفسه فيه']];
 let rows=[],cur=0,ST=null;
 function daily(){
  const L=rows.filter(x=>x.kind==='lesson'||x.kind==='quiz').map(x=>x.payload).filter(p=>p&&p.day);
@@ -101,11 +102,14 @@ function daily(){
  const days=Object.keys(byDay).map(Number).sort((a,b)=>b-a);
  return `<div class="card rep"><h2>الخطة اليومية · يوم ${+day} من ٢١</h2>
   <div class="kpis"><div class="kpi"><b>${+ddone}</b><span>أيام مكتملة</span></div><div class="kpi"><b>${+learned}</b><span>كلمة تعلمها</span></div><div class="kpi"><b>⭐ ${+stars}</b><span>نجوم</span></div></div>
+  <h3>الجوائز · ${+stars} من 5000 نجمة</h3>
+  ${PRZ.map(p=>{const got=ST&&ST.prizes&&ST.prizes[p[0]];return `<div class="lv"><span class="t">${p[1]}</span><span class="tr"><i style="width:${Math.min(100,Math.round(100*stars/p[0]))}%;background:${got?'#1f9d55':'#f0a020'}"></i></span><span class="p">${p[0]}</span>${got?`<small>✅ وصلها ${esc(got)} — جهّز له المفاجأة</small>`:''}</div>`}).join('')}
+  <p class="note">جولات النجوم: ${L.filter(p=>p.mission==='round').length} جولة · ${L.filter(p=>p.mission==='round').reduce((a,p)=>a+(+p.earned||0),0)} نجمة منها${ST&&ST.streak?` · 🔥 ${+ST.streak} أيام ورا بعض`:''}</p>
   <h3>اختبار الأمس (أصدق مؤشر للحفظ)</h3>
   ${quiz.length?quiz.map(q=>`<div class="lv"><span class="t">يوم ${+q.day}</span><span class="tr"><i style="width:${+q.pct}%;background:${color(q.pct)}"></i></span><span class="p">${+q.pct}%</span></div>`).join(''):'<p class="note">يبدأ من يوم ٢: أول شي يسويه كل يوم اختبار على كلمات أمس.</p>'}
   ${weak.length?`<h3>كلمات يحتاج يراجعها معك</h3><div class="miss en">${weak.map(w=>`<span>${esc(w)}</span>`).join('')}</div><p class="note">اسأله عنها شفهيًا: «وش معنى …؟» دقيقتين تكفي.</p>`:''}
   <h3>المهام يوم بيوم</h3>
-  ${days.map(d=>{const ms=byDay[d];const last={};ms.forEach(m=>{if(!last[m.mission]||m.at>last[m.mission].at)last[m.mission]=m});
+  ${days.map(d=>{const ms=byDay[d];const last={};ms.filter(m=>m.mode!=='redo'&&m.mission!=='round').forEach(m=>{if(!last[m.mission])last[m.mission]=m});
    return `<p style="margin:12px 0 4px;font-weight:800">يوم ${d}${ms[0].date?` · <span class="note">${esc(ms[0].date)}</span>`:''}</p>`+Object.values(last).map(m=>`<div class="lv"><span class="t">${esc(MN[m.mission]||m.mission)}</span><span class="tr"><i style="width:${+m.pct}%;background:${color(m.pct)}"></i></span><span class="p">${+m.pct}%</span><small>${+m.correct} من ${+m.total} صح من أول مرة${m.dk?` · «ما أعرف» ${+m.dk}`:''} · ${+m.minutes} د${m.wrong&&m.wrong.length?` · غلط في: <span class="en">${m.wrong.map(esc).join('، ')}</span>`:''}</small></div>`).join('')}).join('')}
  </div>`;
 }

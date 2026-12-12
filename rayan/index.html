@@ -104,6 +104,8 @@ h4{margin:0 0 10px;font-size:19px}
 .learn .sent{background:var(--sunL);border-radius:16px;padding:10px 14px;font-size:21px;margin:14px 0 0}
 .row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.mini{background:var(--blueL);border-radius:14px;padding:8px 14px;font-weight:700;font-size:16px;min-height:44px}.mean{background:var(--tealL);border-radius:14px;padding:10px 12px;font-size:20px;font-weight:700;margin-top:10px}
 .gl{position:absolute;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 12px;font-size:17px;font-weight:700;white-space:nowrap;z-index:8;opacity:0;pointer-events:none;transition:opacity .2s}.gl.on{opacity:1}
+.prize .pbar{position:relative;height:16px;background:var(--line);border-radius:10px;margin:24px 18px 10px}.prize .pbar i{position:absolute;inset:0 0 0 auto;display:block;background:linear-gradient(270deg,#ffc857,#f2a65a);border-radius:10px}.prize .pbar b{position:absolute;top:-24px;transform:translateX(50%);font-size:22px;filter:grayscale(1);opacity:.6}.prize .pbar b.ok{filter:none;opacity:1}.pnext{font-size:18px;margin:6px 0 2px}.pnext b{color:#d08a1e;font-size:22px}
+.m.round{border-color:#f3d48a;background:var(--sunL);margin-bottom:16px}.gain{background:var(--sunL);color:#a26a00;border-radius:10px;padding:0 8px}.earn{font-size:36px;font-weight:800;color:#d08a1e;margin:4px 0}.lines{color:var(--mute);font-size:17px}
 .tip{background:var(--sunL);border-radius:14px;padding:10px 12px;font-size:16px;margin-bottom:12px}
 /* celebrate */
 .cel{text-align:center;position:relative;overflow:hidden}
@@ -184,7 +186,7 @@ const GOOD=['كفو يا ريان! 🌟','صح عليك! 👏','أسطورة! �
 const STREAK={3:'ثلاث صح ورا بعض! أنت نار 🔥',5:'خمسة ورا بعض! محد يوقفك 🚀',8:'ثمانية!! هذا مستوى الأبطال 🏆',12:'اثنا عشر! أنت أسطورة يا ريان 👑'};
 const SOFT=['ولا يهمك، الحين عرفتها 👍','قريبة! وبترجع لك وبتجيبها صح 💪','عادي، كل الأبطال يغلطون ويتعلمون 🌱'];
 const HOME=['كل مهمة تخلصها تقربك من الدرجة الكاملة 💯','ريان، أنت قدها! 💪','الأبطال ما يستسلمون… يكملون مهمة مهمة 🦸','اليوم كلمات جديدة تنضاف لعقلك 🧠✨','أبوك فخور فيك على كل نجمة ⭐'];
-const LEVELS=[[0,'مبتدئ','🌱'],[60,'مستكشف','🧭'],[160,'بطل','🦸'],[320,'نجم','🌟'],[520,'أسطورة','👑']];
+const LEVELS=[[0,'مبتدئ','🌱'],[300,'مستكشف','🧭'],[1000,'بطل','🦸'],[2500,'نجم','🌟'],[4000,'أسطورة','👑']];
 const BADGES=[['first','أول مهمة','🎯',s=>s.mdone>=1],['day1','أول يوم كامل','🏅',s=>s.ddone>=1],['words16','١٦ كلمة','📚',s=>s.learned>=16],['streak5','٥ صح ورا بعض','🔥',s=>s.best>=5],['day3','٣ أيام','🚀',s=>s.ddone>=3],['words40','٤٠ كلمة','🧠',s=>s.learned>=40],['streak10','١٠ صح ورا بعض','⚡',s=>s.best>=10],['week','أسبوع كامل','🏆',s=>s.ddone>=7]];
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
@@ -227,8 +229,10 @@ const KEY='rayan-app-v1';
 let S=ls.get(KEY)||{day:1,stars:0,days:{},words:{},best:0,start:today(),upd:0};
 function save(sync){S.upd=Date.now();ls.set(KEY,S);if(sync)queue({fn:'state',v:S})}
 const dayDone=n=>!!(S.days[n]&&S.days[n].done);
-const missionsOf=n=>n===1?['words1','words2','skill','exam']:['quiz','words1','words2','skill','exam'];
-const MINFO={quiz:['اختبار الأمس','🎯','نشوف وش ثبت من كلمات أمس','sunL'],words1:['كلمات اليوم (١)','📚','٤ كلمات جديدة بالصور والصوت','blueL'],words2:['كلمات اليوم (٢)','📗','٤ كلمات جديدة كمان','sunL'],skill:['الأصوات والتعليمات','🔤','كلمات الأسئلة + نطق الحروف','lavL'],exam:['تحدي الاختبار','🏆','أسئلة بنفس شكل الاختبار المركزي','tealL']};
+const missionsOf=n=>n===1?['words1','words2','skill','exam','challenge']:['quiz','words1','words2','skill','exam','challenge'];
+const MINFO={quiz:['اختبار الأمس','🎯','نشوف وش ثبت من كلمات أمس','sunL'],words1:['كلمات اليوم (١)','📚','٤ كلمات جديدة بالصور والصوت','blueL'],words2:['كلمات اليوم (٢)','📗','٤ كلمات جديدة كمان','sunL'],skill:['الأصوات والتعليمات','🔤','كلمات الأسئلة + نطق الحروف','lavL'],exam:['تحدي الاختبار','🏆','أسئلة بنفس شكل الاختبار المركزي','tealL'],challenge:['التحدي السريع','⚡','٨ أسئلة مخلوطة من كل اليوم','tryL'],round:['جولة النجوم','⭐','','sunL']};
+const PTS={pic:1,word:1,ph:1,mean:2,sent:2,ins:2,spell:3,gap:3,tf:3,order:4};
+const PRIZES=[[1000,'🎈','مفاجأة صغيرة'],[2200,'🎉','مفاجأة أكبر'],[3600,'🎊','مفاجأة كبيرة'],[5000,'🎁','الجائزة الكبرى: شي نفسك فيه']];
 function counts(){
  const learned=Object.keys(S.words).length;
  const mdone=Object.values(S.days).reduce((a,d)=>a+Object.keys(d.m||{}).length,0);
@@ -237,10 +241,16 @@ function counts(){
 }
 function level(){let l=LEVELS[0];for(const x of LEVELS)if(S.stars>=x[0])l=x;return l}
 function setStars(){$('#stars').textContent='⭐ '+S.stars}
+function addStars(n){if(!n)return;const b=S.stars;S.stars+=n;setStars();const hit=PRIZES.find(p=>b<p[0]&&S.stars>=p[0]);if(hit){S.prizes=S.prizes||{};if(!S.prizes[hit[0]]){S.prizes[hit[0]]=today();S.prizeNew=hit[0]}}}
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function roundsToday(){S.rounds=S.rounds||{};return S.rounds[today()]||0}
+function roundMode(){const r=roundsToday();return r<2?1:r<4?.5:0}
+const RMODE={1:'نقاط كاملة',0.5:'نص النقاط',0:'تدريب بدون نقاط (رجع بكرة للنقاط الكاملة)'};
 
 /* ================= home ================= */
+function migrate(){if(!S.lastDone){const ds=Object.entries(S.days||{}).filter(([k,d])=>d.done&&d.date).sort((a,b)=>a[0]-b[0]);if(ds.length){S.lastDone=ds[ds.length-1][1].date;S.streak=S.streak||1}}}
 function home(){
- setStars();$('#tt').innerHTML='ريان والإنجليزي<small>خطة الاختبار المركزي</small>';
+ migrate();setStars();$('#tt').innerHTML='ريان والإنجليزي<small>خطة الاختبار المركزي</small>';
  if(!TOK){app.innerHTML=`<div class="card"><h2>الرابط ناقص</h2><p>افتح التطبيق من الرابط الكامل اللي أرسله أبوك.</p></div>`;return}
  const n=S.day,D=DAYS[n-1],c=counts(),lvl=level();
  const dd=S.days[n]||{m:{}};
@@ -253,60 +263,87 @@ function home(){
   const ms=missionsOf(n);
   body=`<div class="card"><h4>مهام يوم ${n} · ${esc(D.t)}</h4>
    <p style="margin:-6px 0 12px;color:var(--mute);font-size:15px">سوّ مهمة، وارجع متى ما تبي للي بعدها. ما فيه وقت 👌</p>
-   <div class="ms">${ms.map(id=>{const [t,ic,p,bg]=MINFO[id];const r=dd.m&&dd.m[id];return `<button class="m ${r?'done':''}" data-m="${id}"><span class="ic" style="background:var(--${bg})">${r?'✅':ic}</span><span><h3>${t}</h3><p>${r?`خلصتها · ${r.c} من ${r.t} صح`:p}</p></span><span class="go">${r?'أعدها':'ابدأ'}</span></button>`}).join('')}</div>
+   <div class="ms">${ms.map(id=>{const [t,ic,p,bg]=MINFO[id];const r=dd.m&&dd.m[id];const lock=id==='challenge'&&!r&&!ms.filter(x=>x!=='challenge').every(x=>dd.m&&dd.m[x]);
+    return `<button class="m ${r?'done':''} ${lock?'lock':''}" data-m="${id}" ${lock?'disabled':''}><span class="ic" style="background:var(--${bg})">${r?'✅':lock?'🔒':ic}</span><span><h3>${t}</h3><p>${r?`خلصتها · ${r.c} من ${r.t} صح`:lock?'يفتح بعد ما تخلص باقي المهام':p}</p></span><span class="go">${r?'تدريب':lock?'🔒':'ابدأ'}</span></button>`}).join('')}</div>
+   <p style="margin:10px 0 0;color:var(--mute);font-size:14px">المهمة اللي خلصتها تقدر تعيدها تدريب، بس بدون نقاط.</p>
    ${allDone?`<p class="cheer">🎉 خلصت كل مهام اليوم! يوم ${n+1} يفتح بكرة 🌙</p>`:''}</div>`;
  }
- app.innerHTML=`<div class="card"><div class="hero">${buddy(92)}<div><h2>أهلًا ريان 👋</h2><p>${esc(rnd(HOME))}</p></div></div>
+ const np=PRIZES.find(p=>S.stars<p[0]);const pn=S.prizeNew&&PRIZES.find(p=>p[0]===S.prizeNew);
+ const rm=roundMode();
+ app.innerHTML=`${pn?`<div class="card cel"><div class="pic pop">${pn[1]}</div><h2>وصلت ${esc(pn[2])}!</h2><p>قل لأبوك إنك وصلت ${S.stars} نجمة 🎉</p><button class="next" id="pz">تمام 👍</button></div>`:''}
+  <div class="card"><div class="hero">${buddy(92)}<div><h2>أهلًا ريان 👋</h2><p>${esc(rnd(HOME))}</p></div></div>
   <div class="stats"><div class="stat" style="background:var(--sunL)"><b>${S.stars}</b><span>نجمة ⭐</span></div><div class="stat" style="background:var(--blueL)"><b>${c.learned}</b><span>كلمة تعلمتها</span></div><div class="stat" style="background:var(--lavL)"><b>${lvl[2]}</b><span>${lvl[1]}</span></div></div></div>
+  <div class="card prize"><h4>🎁 الجائزة الكبرى: شي نفسك فيه</h4>
+   <div class="pbar"><i style="width:${Math.min(100,S.stars/50)}%"></i>${PRIZES.map(p=>`<b style="right:${p[0]/50}%" class="${S.stars>=p[0]?'ok':''}">${p[1]}</b>`).join('')}</div>
+   <p class="pnext">${np?`باقي لك <b>${np[0]-S.stars}</b> نجمة على ${np[1]} ${esc(np[2])}`:'🏆 وصلت الجائزة الكبرى! أنت أسطورة يا ريان'}</p>
+   <p style="margin:0;color:var(--mute);font-size:14px">${S.stars} من 5000 نجمة · النجوم تجي من المهام الجديدة، وجولات النجوم، والانتظام كل يوم</p></div>
   ${body}
-  <div class="card"><h4>رحلتك: ٢١ يوم للاختبار</h4><div class="path">${Array.from({length:21},(_,i)=>`<i class="${dayDone(i+1)?'ok':i+1===n?'now':''}">${dayDone(i+1)?'✓':i+1}</i>`).join('')}</div></div>
+  ${c.learned>=4?`<button class="m round" id="rd"><span class="ic" style="background:var(--sunL)">⭐</span><span><h3>جولة النجوم</h3><p>٨ أسئلة من الكلمات اللي تحتاج تقويها · الجولة الجاية: ${RMODE[rm]}</p></span><span class="go">العب</span></button>`:''}
+  <div class="card"><h4>رحلتك: ٢١ يوم للاختبار${S.streak>1?` · 🔥 ${S.streak} أيام ورا بعض`:''}</h4><div class="path">${Array.from({length:21},(_,i)=>`<i class="${dayDone(i+1)?'ok':i+1===n?'now':''}">${dayDone(i+1)?'✓':i+1}</i>`).join('')}</div></div>
   <div class="card"><h4>أوسمتك</h4><div class="badges">${BADGES.map(b=>`<span class="bd ${b[3](c)?'':'off'}">${b[2]} ${b[1]}</span>`).join('')}</div></div>`;
- app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>startMission(b.dataset.m));
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(!b.disabled)startMission(b.dataset.m)});
+ const rd=$('#rd');if(rd)rd.onclick=()=>startMission('round');
+ const pz=$('#pz');if(pz)pz.onclick=()=>{S.prizeNew=null;save(true);home()};
  window.scrollTo(0,0);
 }
 function buddy(sz){return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12.6 26.2 28.8 3.6-21.2 19.8 5.4 28.6L50 70.4 24.4 84.2l5.4-28.6L8.6 35.8l28.8-3.6z" fill="#ffc857" stroke="#e8a92e" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="46" r="4" fill="#23324a"/><circle cx="60" cy="46" r="4" fill="#23324a"/><path d="M40 57q10 9 20 0" fill="none" stroke="#23324a" stroke-width="3.5" stroke-linecap="round"/><circle cx="33" cy="55" r="3.5" fill="#f5a3a3" opacity=".7"/><circle cx="67" cy="55" r="3.5" fill="#f5a3a3" opacity=".7"/></svg>`}
 
 /* ================= building questions ================= */
 const others=(w,k,n,pool)=>shuffle((pool||ALLW).filter(x=>x.w!==w.w&&x[k]!==w[k])).slice(0,n).map(x=>x[k]);
-function qPic(w){return{t:'mc',lbl:w.w,say:w.w,prompt:'اسمع الكلمة، واختر صورتها',opts:shuffle([w.e,...others(w,'e',3)]),a:w.e,pic:1,word:w.w}}
-function qWord(w){return{t:'mc',prompt:'وش اسم هذي الصورة بالإنجليزي؟',show:w.e,showPic:1,opts:shuffle([w.w,...others(w,'w',3)]),a:w.w,en:1,word:w.w}}
-function qMean(w){return{t:'mc',prompt:'وش معنى الكلمة؟',showEn:w.w,opts:shuffle([w.ar,...others(w,'ar',3)]),a:w.ar,ar:1,word:w.w}}
-function qSpell(w){const s=w.w;const idx=[...s].map((c,i)=>i).filter(i=>i>0&&'aeiou'.includes(s[i]));const i=idx.length?rnd(idx):1;const c=s[i];const pool='aeiou'.includes(c)?'aeiou':'bcdfgklmnprst';return{t:'mc',ins:['Fill in the missing letters','أكمل الحرف الناقص'],show:w.e,showPic:1,showEn:s.slice(0,i)+'_'+s.slice(i+1),opts:shuffle([c,...shuffle([...pool].filter(x=>x!==c)).slice(0,3)]),a:c,en:1,word:w.w}}
-function qSent(w){const blank=w.s.replace(new RegExp('\\b'+w.w+'\\w*','i'),'____');const pool=ALLW.filter(x=>!x.w.includes(' '));return{t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],showEn:blank,small:1,opts:shuffle([w.w,...others(w,'w',2,pool)]),a:w.w,en:1,word:w.w}}
-function qInsAr(x){const pool=DAYS.flatMap(d=>d.ins);return{t:'mc',prompt:'هذا أمر في ورقة الاختبار. وش معناه؟',showEn:x[0],small:1,opts:shuffle([x[1],...shuffle(pool.filter(y=>y[1]!==x[1]).map(y=>y[1])).slice(0,3)]),a:x[1],ar:1,word:x[0]}}
-function qInsEn(x){const pool=DAYS.flatMap(d=>d.ins);return{t:'mc',prompt:`اختر الأمر اللي معناه: «${x[1]}»`,opts:shuffle([x[0],...shuffle(pool.filter(y=>y[0]!==x[0]).map(y=>y[0])).slice(0,2)]),a:x[0],en:1,small:1,word:x[0]}}
-function qPh(p,label){const [say,o]=p;const opts=Array.isArray(o)?o:[...o];const a=Array.isArray(o)?o[0]:say;const isSound=opts.every(x=>x==='ch'||x==='sh');return{t:'mc',prompt:isSound?'اسمع الكلمة: فيها صوت ch ولا sh؟':(opts[0].length===1?'اسمع اسم الحرف، واختره':'اسمع، وأي كلمة سمعت؟'),say,opts:shuffle(opts),a,en:1,word:label+': '+say}}
-function qGap(g,tip){return{t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],tip,showEn:g[0],small:1,opts:shuffle([g[1],...g[2]]),a:g[1],en:1,word:'قاعدة: '+g[0]}}
-function qOrder(o){return{t:'order',ins:['Rearrange the words to make a sentence','رتّب الكلمات لتكوين جملة'],parts:o,a:o.map(x=>x[0]).join(' '),word:'ترتيب: '+o.map(x=>x[0]).join(' ')}}
-function qTF(t){return{t:'mc',ins:['Read then answer True or False','اقرأ ثم أجب بصح أو خطأ'],showEn:t[0],small:1,opts:['True','False'],keep:1,a:t[1]?'True':'False',en:1,word:'صح/خطأ: '+t[0]}}
+function qPic(w){return{k:'pic',t:'mc',lbl:w.w,say:w.w,prompt:'اسمع الكلمة، واختر صورتها',opts:shuffle([w.e,...others(w,'e',3)]),a:w.e,pic:1,word:w.w}}
+function qWord(w){return{k:'word',t:'mc',prompt:'وش اسم هذي الصورة بالإنجليزي؟',show:w.e,showPic:1,opts:shuffle([w.w,...others(w,'w',3)]),a:w.w,en:1,word:w.w}}
+function qMean(w){return{k:'mean',t:'mc',prompt:'وش معنى الكلمة؟',showEn:w.w,opts:shuffle([w.ar,...others(w,'ar',3)]),a:w.ar,ar:1,word:w.w}}
+function qSpell(w){const s=w.w;const idx=[...s].map((c,i)=>i).filter(i=>i>0&&'aeiou'.includes(s[i]));const i=idx.length?rnd(idx):1;const c=s[i];const pool='aeiou'.includes(c)?'aeiou':'bcdfgklmnprst';return{k:'spell',t:'mc',ins:['Fill in the missing letters','أكمل الحرف الناقص'],show:w.e,showPic:1,showEn:s.slice(0,i)+'_'+s.slice(i+1),opts:shuffle([c,...shuffle([...pool].filter(x=>x!==c)).slice(0,3)]),a:c,en:1,word:w.w}}
+function qSent(w){const blank=w.s.replace(new RegExp('\\b'+w.w+'\\w*','i'),'____');const pool=ALLW.filter(x=>!x.w.includes(' '));return{k:'sent',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],showEn:blank,small:1,opts:shuffle([w.w,...others(w,'w',2,pool)]),a:w.w,en:1,word:w.w}}
+function qInsAr(x){const pool=DAYS.flatMap(d=>d.ins);return{k:'ins',t:'mc',prompt:'هذا أمر في ورقة الاختبار. وش معناه؟',showEn:x[0],small:1,opts:shuffle([x[1],...shuffle(pool.filter(y=>y[1]!==x[1]).map(y=>y[1])).slice(0,3)]),a:x[1],ar:1,word:x[0]}}
+function qInsEn(x){const pool=DAYS.flatMap(d=>d.ins);return{k:'ins',t:'mc',prompt:`اختر الأمر اللي معناه: «${x[1]}»`,opts:shuffle([x[0],...shuffle(pool.filter(y=>y[0]!==x[0]).map(y=>y[0])).slice(0,2)]),a:x[0],en:1,small:1,word:x[0]}}
+function qPh(p,label){const [say,o]=p;const opts=Array.isArray(o)?o:[...o];const a=Array.isArray(o)?o[0]:say;const isSound=opts.every(x=>x==='ch'||x==='sh');return{k:'ph',t:'mc',prompt:isSound?'اسمع الكلمة: فيها صوت ch ولا sh؟':(opts[0].length===1?'اسمع اسم الحرف، واختره':'اسمع، وأي كلمة سمعت؟'),say,opts:shuffle(opts),a,en:1,word:label+': '+say}}
+function qGap(g,tip){return{k:'gap',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],tip,showEn:g[0],small:1,opts:shuffle([g[1],...g[2]]),a:g[1],en:1,word:'قاعدة: '+g[0]}}
+function qOrder(o){return{k:'order',t:'order',ins:['Rearrange the words to make a sentence','رتّب الكلمات لتكوين جملة'],parts:o,a:o.map(x=>x[0]).join(' '),word:'ترتيب: '+o.map(x=>x[0]).join(' ')}}
+function qTF(t){return{k:'tf',t:'mc',ins:['Read then answer True or False','اقرأ ثم أجب بصح أو خطأ'],showEn:t[0],small:1,opts:['True','False'],keep:1,a:t[1]?'True':'False',en:1,word:'صح/خطأ: '+t[0]}}
 
+const LETTERS=[['G','GJQC'],['J','JGYQ'],['E','EIYA'],['I','IEYA'],['Y','YIEW'],['A','AEIR']];
+const canSent=w=>!w.w.includes(' ')&&new RegExp('\\b'+w.w,'i').test(w.s);
 function build(id){
- const n=S.day,D=DAYS[n-1],ws=D.w.map(x=>WMAP[x[0]]);
+ const n=S.day,D=DAYS[Math.min(n,DAYS.length)-1],ws=D.w.map(x=>WMAP[x[0]]);
  if(id==='quiz'){const P=DAYS[n-2],pw=shuffle(P.w.map(x=>WMAP[x[0]]));const f=[qPic,qWord,qMean,qSpell];return shuffle([...pw.map((w,i)=>f[i%4](w)),qInsAr(P.ins[0]),qInsEn(P.ins[1])])}
- if(id==='words1'||id==='words2'){const g=id==='words1'?ws.slice(0,4):ws.slice(4);const L=g.map(w=>({t:'learn',w}));
-  return [...L.slice(0,2),...shuffle(g.slice(0,2)).map(qPic),...L.slice(2),...shuffle(g.slice(2)).map(qPic),...shuffle([...g.map(qWord),...shuffle(g).slice(0,2).map(qMean)])]}
- if(id==='skill'){return [{t:'learnIns',x:D.ins[0]},{t:'learnIns',x:D.ins[1]},qInsAr(D.ins[0]),qInsAr(D.ins[1]),qInsEn(D.ins[0]),{t:'phIntro',n:D.ph.n},...shuffle(D.ph.it.map(p=>qPh(p,D.ph.n)))]}
+ if(id==='words1'||id==='words2'){const g=id==='words1'?ws.slice(0,4):ws.slice(4);const L=g.map(w=>({t:'learn',w}));const sh=shuffle(g);
+  return [...L.slice(0,2),...shuffle(g.slice(0,2)).map(qPic),...L.slice(2),...shuffle(g.slice(2)).map(qPic),...shuffle([...g.map(qWord),qMean(sh[0]),qMean(sh[1])]),
+   {t:'intro',ic:'🧠',h:'أسئلة تذكّر',p:'بدون صور هالمرة… خلنا نشوف وش حفظت!'},qMean(sh[2]),qSpell(sh[3]),qSpell(sh[0])]}
+ if(id==='skill'){const lt=n>1?[{t:'intro',ic:'🔠',h:'تحمية الحروف',p:'G و J … E و I و Y … ركّز في الاسم'},...shuffle(LETTERS).slice(0,3).map(p=>qPh(p,'أسماء الحروف'))]:[];
+  return [...lt,{t:'learnIns',x:D.ins[0]},{t:'learnIns',x:D.ins[1]},qInsAr(D.ins[0]),qInsAr(D.ins[1]),qInsEn(D.ins[0]),{t:'intro',ic:'👂',h:'تحدي السمع',p:'اليوم نتدرب على: '+D.ph.n+' — اضغط 🔊 واسمع زين قبل ما تختار'},...shuffle(D.ph.it.map(p=>qPh(p,D.ph.n)))]}
  if(id==='exam'){
   const due=Object.entries(S.words).filter(([w,v])=>v.due<=n&&WMAP[w]&&WMAP[w].d<n).map(([w])=>WMAP[w]);
   const rev=shuffle(due).slice(0,3).map(w=>rnd([qPic,qWord,qSpell])(w));
-  return [...D.g.it.map(g=>qGap(g,D.g.tip)),qOrder(D.o),...D.tf.map(qTF),...shuffle(ws).slice(0,2).map(qSpell),...shuffle(ws.filter(w=>!w.w.includes(' ')&&new RegExp('\\b'+w.w,'i').test(w.s))).slice(0,2).map(qSent),...rev];
+  return [...D.g.it.map(g=>qGap(g,D.g.tip)),qOrder(D.o),...D.tf.map(qTF),...shuffle(ws).slice(0,2).map(qSpell),...shuffle(ws.filter(canSent)).slice(0,2).map(qSent),...rev];
+ }
+ if(id==='challenge'){const sh=shuffle(ws);const s=shuffle(ws.filter(canSent));
+  return shuffle([qMean(sh[0]),qMean(sh[1]),qSpell(sh[2]),qSpell(sh[3]),s[0]?qSent(s[0]):qMean(sh[4]),qInsAr(rnd(D.ins)),qGap(rnd(D.g.it)),qTF(rnd(D.tf))])}
+ if(id==='round'){
+  const L=Object.entries(S.words).filter(([w])=>WMAP[w]);const bag=[];
+  L.forEach(([w,v])=>{const k=v.box>=4?1:v.box===3?2:v.box===2?3:5;for(let i=0;i<k;i++)bag.push(w)});
+  const pick=[];for(const w of shuffle(bag)){if(!pick.includes(w))pick.push(w);if(pick.length>=7)break}
+  const items=pick.map(w=>{const x=WMAP[w];const fs=[qPic,qWord,qMean,qSpell];if(canSent(x))fs.push(qSent);return rnd(fs)(x)});
+  const seen=DAYS.slice(0,Math.min(n,DAYS.length));const gs=seen.flatMap(d=>d.g.it);if(gs.length)items.push(qGap(rnd(gs)));
+  return shuffle(items);
  }
 }
 
 /* ================= mission runner ================= */
 let M=null;
 function startMission(id){
- M={id,items:build(id),i:0,c:0,t:0,run:0,wrong:[],dk:0,start:Date.now(),retry:new Set()};
+ const n=S.day,done=id!=='round'&&S.days[n]&&S.days[n].m&&S.days[n].m[id];
+ M={id,mode:id==='round'?'round':done?'redo':'new',rm:roundMode(),rp:0,items:build(id),i:0,c:0,t:0,run:0,wrong:[],dk:0,start:Date.now(),retry:new Set()};
  next();
 }
 function prog(){return `<div class="bar">${M.items.map((it,k)=>`<i class="${k<M.i?(it._ok===false?'no':'ok'):k===M.i?'now':''}"></i>`).join('')}</div>`}
 function next(){
  if(M.i>=M.items.length)return finishMission();
  const it=M.items[M.i];
- $('#tt').innerHTML=`${MINFO[M.id][1]} ${MINFO[M.id][0]}<small>يوم ${S.day}</small>`;
+ $('#tt').innerHTML=`${MINFO[M.id][1]} ${MINFO[M.id][0]}<small>${M.mode==='redo'?'تدريب بدون نقاط':M.mode==='round'?RMODE[M.rm]:'يوم '+S.day}</small>`;
  if(it.t==='learn')return showLearn(it);
  if(it.t==='learnIns')return showLearnIns(it);
- if(it.t==='phIntro'){app.innerHTML=`<div class="card cel">${prog()}<div class="pic">👂</div><h2>تحدي السمع</h2><p>اليوم نتدرب على: <b>${esc(it.n)}</b></p><p style="color:var(--mute)">اضغط 🔊 واسمع زين قبل ما تختار</p><button class="next" id="nx">يلا!</button></div>`;$('#nx').onclick=()=>{M.i++;next()};return}
+ if(it.t==='intro'){app.innerHTML=`<div class="card cel">${prog()}<div class="pic">${it.ic}</div><h2>${esc(it.h)}</h2><p>${esc(it.p)}</p><button class="next" id="nx">يلا!</button></div>`;$('#nx').onclick=()=>{M.i++;next()};return}
  showQ(it);
 }
 function showLearn(it){
@@ -347,7 +384,7 @@ function showQ(it){
  app.innerHTML=h;
  if(it.say){speak(it.say);$('#sp').onclick=()=>speak(it.say)}
  // don't-know countdown
- let left=4;const dk=$('#dk');const ar=['٠','١','٢','٣','٤'];
+ const t0=performance.now();let left=4;const dk=$('#dk');const ar=['٠','١','٢','٣','٤'];
  const iv=setInterval(()=>{left--;if(!dk.isConnected)return clearInterval(iv);if(left<=0){clearInterval(iv);dk.disabled=false;dk.textContent='ما أعرف'}else dk.textContent='ما أعرف ('+ar[left]+')'},1000);
  dk.onclick=()=>{clearInterval(iv);M.dk++;judge(null,it)};
  if(it.t==='order'){
@@ -356,57 +393,74 @@ function showQ(it){
   draw();
   $('#src').onclick=e=>{const b=e.target.closest('[data-s]');if(b){picked.push(+b.dataset.s);speak(it.parts[+b.dataset.s][0]);draw()}};
   $('#dst').onclick=e=>{const b=e.target.closest('[data-d]');if(b){picked.splice(+b.dataset.d,1);draw()}};
-  $('#ok').onclick=()=>{if(picked.length===it.parts.length){clearInterval(iv);judge(picked.map(k=>it.parts[k][0]).join(' '),it)}else toast('رتّب كل الكلمات أول 😉')};
+  $('#ok').onclick=()=>{if(picked.length===it.parts.length){clearInterval(iv);judge(picked.map(k=>it.parts[k][0]).join(' '),it,null,(performance.now()-t0)/1000)}else toast('رتّب كل الكلمات أول 😉')};
  }else{
-  $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||M.lock)return;clearInterval(iv);judge(o[+b.dataset.j],it,b)};
+  $('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||M.lock)return;clearInterval(iv);judge(o[+b.dataset.j],it,b,(performance.now()-t0)/1000)};
  }
 }
-function judge(v,it,btn){
+function judge(v,it,btn,sec){
  M.lock=true;
  const ok=v!==null&&v===it.a;
  const first=it._ok===undefined&&!it._again;
  if(first){M.t++;if(ok)M.c++}
  it._ok=ok;
- if(ok){M.run++;S.best=Math.max(S.best||0,M.run);if(first){S.stars++;setStars()}}
+ let gain=0;
+ const wv=it.word&&S.words[it.word];
+ if(ok&&first){
+  if(M.mode==='new'){gain=PTS[it.k]||1;addStars(gain)}
+  else if(M.mode==='round'&&M.rm>0&&(sec||9)>=1.2){gain=wv&&wv.box>=4?1:(PTS[it.k]||1);M.rp+=gain}
+ }
+ if(ok){M.run++;S.best=Math.max(S.best||0,M.run)}
  else{M.run=0;if(first)M.wrong.push(it.word||it.a);if(!it._again&&!M.retry.has(M.i)){M.retry.add(M.i);const copy=Object.assign({},it);delete copy._ok;delete copy._sh;copy._again=1;M.items.push(copy)}}
- // word boxes
- if(it.word&&S.words[it.word]&&first){const wv=S.words[it.word];if(ok){wv.box=Math.min(5,(wv.box||1)+(M.id==='quiz'||M.id==='exam'?1:0));}else{wv.box=1}wv.due=S.day+[1,1,2,4,7,10][wv.box]}
- // visuals
+ // word strength: grows once per day, only in recall-type missions
+ if(wv&&first){if(ok){if(['quiz','exam','challenge','round'].includes(M.id)&&wv.last!==S.day){wv.box=Math.min(5,(wv.box||1)+1);wv.last=S.day}}else{wv.box=1}wv.due=S.day+[1,1,2,4,7,10][wv.box]}
  if(btn)btn.classList.add(ok?'ok':'no');
  if(!ok&&it.t!=='order'){const right=[...document.querySelectorAll('.opt')].find(b=>it.opts[+b.dataset.j]===it.a);if(right)right.classList.add('ok')}
  tone(ok);
  const msg=ok?(STREAK[M.run]||rnd(GOOD)):rnd(SOFT);
  const ans=`<span class="en">${esc(it.a)}</span>`;
- $('#fbx').innerHTML=`<div class="fb ${ok?'ok':'no'} pop">${ok?'':'الصح: '+ans+' · '}${esc(msg)}</div><button class="next" id="nx">${M.i+1>=M.items.length?'خلّص المهمة 🎉':'التالي'}</button>`;
+ $('#fbx').innerHTML=`<div class="fb ${ok?'ok':'no'} pop">${ok?'':'الصح: '+ans+' · '}${esc(msg)}${gain?` <span class="gain">+${gain} ⭐</span>`:''}</div><button class="next" id="nx">${M.i+1>=M.items.length?'خلّص 🎉':'التالي'}</button>`;
  $('#dkw').remove();
  if(!ok&&/^[A-Za-z]/.test(it.a))speak(it.a);
  $('#nx').onclick=()=>{M.lock=false;M.i++;next()};
  save(false);
 }
 function finishMission(){
- const n=S.day,id=M.id,isLearnOnly=M.t===0;
- S.days[n]=S.days[n]||{m:{}};
- const first=!S.days[n].m[id];
- S.days[n].m[id]={c:M.c,t:M.t,dk:M.dk,at:Date.now()};
- if(first){S.stars+=5}
- const all=missionsOf(n).every(x=>S.days[n].m[x]);
- let dayNow=false;
- if(all&&!S.days[n].done){S.days[n].done=true;S.days[n].date=today();S.stars+=10;dayNow=true}
- save(true);setStars();
+ const n=S.day,id=M.id;
  const pct=M.t?Math.round(100*M.c/M.t):100;
- queue({kind:id==='quiz'?'quiz':'lesson',p:{day:n,mission:id,title:MINFO[id][0],correct:M.c,total:M.t,pct,dk:M.dk,wrong:M.wrong,minutes:Math.round((Date.now()-M.start)/60000),taps:S.taps||0,date:today(),at:new Date().toLocaleString('en-GB'),stars:S.stars,learned:Object.keys(S.words).length,dayDone:!!S.days[n].done}});
+ const lines=[];let dayNow=false,earned=0;
+ S.days[n]=S.days[n]||{m:{}};
+ if(M.mode==='round'){
+  const mult=pct>=80?1.5:pct<50?0:1;earned=Math.round(M.rp*mult*M.rm);
+  S.rounds=S.rounds||{};S.rounds[today()]=(S.rounds[today()]||0)+1;addStars(earned);
+  if(M.rm===0)lines.push('هذي جولة تدريب: النقاط الكاملة ترجع بكرة 🌙');
+  else if(mult===0)lines.push('الدقة أقل من النص، فما انحسبت نقاط. ركّز وجرب مرة ثانية 💪');
+  else{lines.push(`+${M.rp} من الأسئلة`);if(mult>1)lines.push('دقتك 80% أو أكثر: النقاط ×1.5 🔥');if(M.rm<1)lines.push('الجولة الثالثة والرابعة بنص النقاط')}
+ }else if(M.mode==='new'){
+  S.days[n].m[id]={c:M.c,t:M.t,dk:M.dk,at:Date.now()};
+  addStars(5);earned+=5;lines.push('+5 مكافأة المهمة');
+  if(id==='quiz'&&pct>=80){addStars(15);earned+=15;lines.push('+15 الكلمات ثبتت من أمس! 🧠')}
+  if(missionsOf(n).every(x=>S.days[n].m[x])&&!S.days[n].done){
+   S.days[n].done=true;S.days[n].date=today();dayNow=true;addStars(20);earned+=20;lines.push('+20 يوم كامل 🏆');
+   S.streak=S.lastDone===yday()?(S.streak||0)+1:(S.lastDone===today()?(S.streak||1):1);S.lastDone=today();
+   if(S.streak%7===0){addStars(80);earned+=80;lines.push(`+80 أسبوع كامل ورا بعض 🔥🔥`)}else if(S.streak%3===0){addStars(30);earned+=30;lines.push(`+30 ${S.streak} أيام ورا بعض 🔥`)}
+  }
+ }else{lines.push('هذي إعادة للتدريب، بدون نقاط 👍')}
+ save(true);setStars();
+ queue({kind:id==='quiz'?'quiz':'lesson',p:{day:n,mission:id,mode:M.mode,title:MINFO[id][0],correct:M.c,total:M.t,pct,dk:M.dk,wrong:M.wrong,earned,minutes:Math.round((Date.now()-M.start)/60000),taps:S.taps||0,date:today(),at:new Date().toLocaleString('en-GB'),stars:S.stars,learned:Object.keys(S.words).length,dayDone:!!S.days[n].done,streak:S.streak||0}});
  S.taps=0;
  const left=missionsOf(n).filter(x=>!S.days[n].m[x]).length;
- const head=dayNow?'خلصت يوم كامل! 🏆':pct>=90?'مهمة خارقة! 🚀':pct>=70?'خلصت المهمة! 💪':'خلصت المهمة! 🌱';
- const line=dayNow?`يوم ${n} من ٢١ ✓ — كل يوم تقرب أكثر من الدرجة الكاملة`:left?`باقي لك ${left===1?'مهمة وحدة':left===2?'مهمتين':left+' مهام'} وتكسب جائزة اليوم الكبيرة 🏆`:'';
- const conf=Array.from({length:dayNow?26:14},(_,k)=>`<i style="left:${Math.random()*96}%;animation-delay:${Math.random()*.8}s">${rnd(['⭐','✨','🌟','🎉','💙'])}</i>`).join('');
+ const head=dayNow?'خلصت يوم كامل! 🏆':pct>=90?'خارق! 🚀':pct>=70?'كفو! 💪':'خلصت! 🌱';
+ const line=dayNow?`يوم ${n} من ٢١ ✓ — كل يوم تقرب أكثر من الدرجة الكاملة`:M.mode==='new'&&left?`باقي لك ${left===1?'مهمة وحدة':left===2?'مهمتين':left+' مهام'} وتكسب جائزة اليوم 🏆`:'';
+ const conf=Array.from({length:dayNow?26:14},()=>`<i style="left:${Math.random()*96}%;animation-delay:${Math.random()*.8}s">${rnd(['⭐','✨','🌟','🎉','💙'])}</i>`).join('');
  app.innerHTML=`<div class="card cel"><div class="conf">${conf}</div><div class="pop">${dayNow?'<div class="pic">🏆</div>':buddy(120)}</div><h2>${head}</h2>
   ${M.t?`<div class="sc">${M.c} من ${M.t}</div>`:''}
-  <p>+${first?5:0}${dayNow?' +10':''} نجمة ⭐</p><p style="font-weight:700;color:var(--blue)">${esc(line)}</p>
-  ${pct<70&&M.t?'<p style="color:var(--mute)">الكلمات اللي غلطت فيها بترجع لك بكرة، وبتجيبها صح 💪</p>':''}
-  <button class="next" id="hm">ارجع للمهام</button></div>`;
+  ${earned?`<p class="earn">+${earned} ⭐</p>`:''}<p class="lines">${lines.map(esc).join('<br>')}</p>
+  ${line?`<p style="font-weight:700;color:var(--blue)">${esc(line)}</p>`:''}
+  ${pct<70&&M.t?'<p style="color:var(--mute)">الكلمات اللي غلطت فيها بترجع لك، وبتجيبها صح 💪</p>':''}
+  <button class="next" id="hm">ارجع للرئيسية</button></div>`;
  tone(true);
- $('#hm').onclick=()=>{$('#tt').innerHTML='ريان والإنجليزي<small>خطة الاختبار المركزي</small>';M=null;home()};
+ $('#hm').onclick=()=>{M=null;home()};
 }
 
 /* ================= boot ================= */
