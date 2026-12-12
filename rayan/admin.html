@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة متابعة ريان</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#17181c);--card:light-dark(#ffffff,#22242a);--ink:light-dark(#1f1d2b,#f3f1ea);--mute:light-dark(#6b6878,#a9a6b4);--main:#e8492f;--main2:light-dark(#c73a22,#ff7a5c);--sky:light-dark(#2f6fde,#7fb0ff);--line:light-dark(#efe6d8,#33363e);--soft:light-dark(#fff1dc,#2b2a26)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+button,a.btn{font:inherit;color:inherit;cursor:pointer;border:0;text-decoration:none}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.en{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{background:var(--main);color:#fff;padding:16px 0}
+header h1{margin:0;font-size:24px;line-height:1.1}
+header p{margin:2px 0 0;opacity:.9;font-size:15px}
+main{padding:20px 0 40px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 18px;margin-bottom:16px}
+.big{background:var(--main);color:#fff;font-weight:800;padding:12px 22px;border-radius:16px;min-height:50px}
+.ghost{background:var(--soft);font-weight:700;padding:10px 18px;border-radius:14px;min-height:46px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{color:var(--mute);font-size:15px}
+.rep h2{font-size:36px;line-height:1.05;margin:0 0 4px;color:var(--main2)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.kpi{background:var(--soft);border-radius:16px;padding:10px 12px}
+.kpi b{display:block;font-size:30px;line-height:1.1}
+.kpi span{font-size:14px;color:var(--mute)}
+.lv{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.8em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lv .t{font-weight:700;font-size:16px}
+.lv .tr{height:14px;background:var(--line);border-radius:9px;overflow:hidden}
+.lv .tr i{display:block;height:100%;border-radius:9px}
+.lv .p{font-weight:800;text-align:left;direction:ltr}
+.lv small{grid-column:1/-1;color:var(--mute);font-size:14px;margin-top:-6px}
+.rec{margin:0;padding-inline-start:20px}.rec li{margin-bottom:6px}
+.miss{display:flex;flex-wrap:wrap;gap:8px}.miss span{background:var(--soft);border-radius:10px;padding:2px 10px;font-size:15px}
+h3{font-size:21px;margin:20px 0 8px}
+.hist button{display:flex;justify-content:space-between;width:100%;background:transparent;border-bottom:1px solid var(--line);padding:10px 4px;text-align:start}
+.hist button.on{color:var(--main2);font-weight:800}
+code{overflow-wrap:anywhere;font-size:14px;background:var(--soft);padding:6px 8px;border-radius:8px;display:block;direction:ltr}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>لوحة متابعة ريان</h1><p>إنجليزي سادس · الاستعداد للاختبار المركزي</p></div></header>
+<main><div class="wrap" id="app"><div class="card"><p>جاري التحميل…</p></div></div></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SB='https://amehpnphlrbcxqxltvul.supabase.co',KEYP='sb_publishable__ogKd1QSOfGyXIqjjYkrsw_kvnm6HR-';
+const H=location.hash;
+const ATOK=(H.match(/a=([a-f0-9]+)/)||[])[1],STOK=(H.match(/s=([a-f0-9]+)/)||[])[1];
+async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEYP,Authorization:'Bearer '+KEYP},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());return r.json()}
+
+function color(p){return p>=80?'#1f9d55':p>=50?'#f0a020':'#e8492f'}
+function status(l){return l.pct>=80?'متقن':l.pct>=50?'جزئي':'يحتاج تأسيس'}
+function recs(r){
+ const p=Object.fromEntries(r.levels.map(l=>[l.id,l.pct]));const out=[];
+ if(p.L1<80||p.L2<80)out.push('يبدأ الأسبوع الأول بـ ١٠ دقائق يوميًا على الحروف وأصواتها قبل أي شي ثاني.');
+ if(p.L3<70||p.L6<60)out.push('القراءة هي العائق الأكبر: مساعد القراءة (يضغط على الكلمة فيسمعها) يبقى مفتوح أول أسبوعين.');
+ if(p.L5<80)out.push('كلمات التعليمات أولوية في أول ٥ أيام، لأنه ما يفهم المطلوب في السؤال.');
+ if(p.L4<70)out.push('مفردات أساسية ناقصة (ألوان، أرقام، أفعال يومية): تدخل مع مفردات الوحدات.');
+ if(p.L7<70)out.push('مفردات المنهج: ٨ كلمات يوميًا، كل كلمة بصورة وصوت وجملة.');
+ if(p.L8<60)out.push('القواعد تتعلم كقوالب جاهزة: إذا شاف If فالجواب فيه will، وإذا شاف How long فالجواب have…');
+ if(p.L9<70)out.push('الإملاء: تمرين حروف ناقصة يومي على كلمات اليوم.');
+ if(p.L10<60||p.L11<60)out.push('تدريب يومي على سؤال بنفس شكل الاختبار (صح وخطأ، وترتيب جملة).');
+ if(!out.length)out.push('مستوى ممتاز في كل المهارات: نركز على نماذج الاختبار والسرعة.');
+ return out;
+}
+function plain(r){return `نتيجة اختبار ريان التشخيصي (${r.finishedAt})\nالمجموع: ${r.got}/${r.all} (${r.pct}%) — المدة ${r.minutes} دقيقة\n`+r.levels.map(l=>`${l.n}: ${l.got}/${l.total} (${l.pct}%)${l.stopped?' توقف مبكر':''} — متوسط ${l.avg} ث`).join('\n')+`\n\nالأخطاء:\n`+r.wrong.map(w=>`[${w.lv}] ${w.tag} ← ${w.chose}`).join('\n')}
+
+function linkCard(){
+ if(!STOK)return '';
+ const base=location.origin+location.pathname.replace(/admin\.html$/,'');
+ const link=base+'#s='+STOK;
+ return `<div class="card"><h3 style="margin-top:0">رابط ريان</h3>
+  <p class="note">افتحه على آيباد ريان مرة وحدة، وأضفه للشاشة الرئيسية. ما يحتاج أي حساب.</p>
+  <code id="lk">${esc(link)}</code>
+  <div class="row" style="margin-top:10px"><button class="ghost" id="cpl">انسخ الرابط</button><button class="ghost" id="cpr">رابط إعادة الاختبار</button></div>
+  <p class="note" id="lkn"></p></div>`;
+}
+function bindLink(){
+ const lk=$('#lk');if(!lk)return;
+ const cp=(t,m)=>{try{navigator.clipboard.writeText(t).then(()=>$('#lkn').textContent=m,()=>$('#lkn').textContent='انسخه يدويًا')}catch(e){}};
+ $('#cpl').onclick=()=>cp(lk.textContent,'تم نسخ الرابط ✓');
+ $('#cpr').onclick=()=>cp(lk.textContent+'&reset','تم نسخ رابط إعادة الاختبار ✓ (يمسح المحاولة القديمة من الآيباد)');
+}
+
+let rows=[],cur=0;
+function render(){
+ const diags=rows.filter(x=>x.kind==='diag');
+ if(!diags.length){app.innerHTML=linkCard()+`<div class="card rep"><h2>ما فيه نتيجة بعد</h2><p>أول ما يخلص ريان الاختبار التشخيصي، تظهر نتيجته هنا تلقائيًا.</p><div class="row"><button class="ghost" id="rf">تحديث</button></div></div>`;bindLink();$('#rf').onclick=load;return}
+ const row=diags[cur]||diags[0],r=row.payload;
+ const found=r.levels.filter(l=>l.s==='تأسيس'),curL=r.levels.filter(l=>l.s==='منهج');
+ const pct=a=>Math.round(100*a.reduce((s,l)=>s+l.got,0)/a.reduce((s,l)=>s+l.total,0));
+ const lvRow=l=>`<div class="lv"><span class="t">${esc(l.n)}</span><span class="tr"><i style="width:${+l.pct}%;background:${color(l.pct)}"></i></span><span class="p">${+l.pct}%</span><small>${status(l)} · ${+l.got} من ${+l.total}${l.stopped?' · توقف مبكرًا (٤ أخطاء متتالية)':''}${l.dk?` · «ما أعرف» ${+l.dk}`:''} · متوسط ${+l.avg} ث للسؤال</small></div>`;
+ const byLv={};r.wrong.forEach(w=>(byLv[w.lv]=byLv[w.lv]||[]).push(w));
+ app.innerHTML=`<div class="card rep">
+  <h2>الاختبار التشخيصي: ${+r.pct}%</h2><p class="note">${esc(r.finishedAt)} · المدة ${+r.minutes} دقيقة</p>
+  <div class="kpis"><div class="kpi"><b>${pct(found)}%</b><span>التأسيس</span></div><div class="kpi"><b>${pct(curL)}%</b><span>المنهج</span></div><div class="kpi"><b>${+r.got}/${+r.all}</b><span>إجابات صحيحة</span></div></div>
+  <h3>التأسيس</h3>${found.map(lvRow).join('')}
+  <h3>المنهج (الكتاب)</h3>${curL.map(lvRow).join('')}
+  <h3>وش يعني هذا للخطة</h3><ul class="rec">${recs(r).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h3>اللي غلط فيه أو ما عرفه</h3>
+  ${r.levels.filter(l=>byLv[l.id]).map(l=>`<p style="margin:10px 0 4px;font-weight:700">${esc(l.n)}</p><div class="miss en">${byLv[l.id].map(w=>`<span>${esc(w.tag)}</span>`).join('')}</div>`).join('')||'<p>ولا خطأ!</p>'}
+  <div class="row" style="margin-top:20px"><button class="big" id="cp">انسخ النتيجة</button><button class="ghost" id="rf">تحديث</button></div>
+  <p class="note" id="cpn"></p></div>
+  ${diags.length>1?`<div class="card hist"><h3 style="margin-top:0">كل المحاولات</h3>${diags.map((d,k)=>`<button data-k="${k}" class="${k===cur?'on':''}"><span>${esc(d.payload.finishedAt)}</span><b>${+d.payload.pct}%</b></button>`).join('')}</div>`:''}
+  ${linkCard()}`;
+ $('#cp').onclick=()=>{try{navigator.clipboard.writeText(plain(r)).then(()=>$('#cpn').textContent='تم النسخ ✓',()=>$('#cpn').textContent='ما قدرت أنسخ')}catch(e){}};
+ $('#rf').onclick=load;
+ const h=document.querySelector('.hist');if(h)h.onclick=e=>{const b=e.target.closest('[data-k]');if(b){cur=+b.dataset.k;render();scrollTo(0,0)}};
+ bindLink();
+}
+async function load(){
+ if(!ATOK){app.innerHTML=`<div class="card rep"><h2>الرابط ناقص</h2><p>افتح لوحة المتابعة من الرابط الكامل.</p></div>`;return}
+ try{rows=await rpc('eng_admin_results',{tok:ATOK,lim:100});cur=0;render()}
+ catch(e){app.innerHTML=`<div class="card rep"><h2>ما قدرت أفتح اللوحة</h2><p>${/denied/.test(e.message)?'الرابط غير صحيح.':'تأكد من الإنترنت وحاول مرة ثانية.'}</p><div class="row"><button class="ghost" id="rf">حاول مرة ثانية</button></div></div>`;const b=$('#rf');if(b)b.onclick=load}
+}
+load();
+}
+</script>
+</body>
+</html>
