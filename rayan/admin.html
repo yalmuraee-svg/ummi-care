@@ -7,7 +7,7 @@
 <title>لوحة متابعة ريان</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#17181c);--card:light-dark(#ffffff,#22242a);--ink:light-dark(#1f1d2b,#f3f1ea);--mute:light-dark(#6b6878,#a9a6b4);--main:#e8492f;--main2:light-dark(#c73a22,#ff7a5c);--sky:light-dark(#2f6fde,#7fb0ff);--line:light-dark(#efe6d8,#33363e);--soft:light-dark(#fff1dc,#2b2a26)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#17181c);--card:light-dark(#ffffff,#22242a);--ink:light-dark(#1f1d2b,#f3f1ea);--mute:light-dark(#6b6878,#a9a6b4);--main:#3b82c4;--main2:light-dark(#2f6db5,#7fb0ff);--sky:light-dark(#2f6fde,#7fb0ff);--line:light-dark(#efe6d8,#33363e);--soft:light-dark(#fff1dc,#2b2a26)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
 button,a.btn{font:inherit;color:inherit;cursor:pointer;border:0;text-decoration:none}
@@ -44,7 +44,7 @@ code{overflow-wrap:anywhere;font-size:14px;background:var(--soft);padding:6px 8p
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>لوحة متابعة ريان</h1><p>إنجليزي سادس · الاستعداد للاختبار المركزي</p></div></header>
+<header><div class="wrap"><h1>لوحة متابعة ريان</h1><p>إنجليزي سادس · الاستعداد للاختبار المركزي · أهلًا أبو ريان</p></div></header>
 <main><div class="wrap" id="app"><div class="card"><p>جاري التحميل…</p></div></div></main>
 <script>
 {
@@ -76,49 +76,63 @@ function plain(r){return `نتيجة اختبار ريان التشخيصي (${r
 function linkCard(){
  if(!STOK)return '';
  const base=location.origin+location.pathname.replace(/admin\.html$/,'');
- const link=base+'#s='+STOK;
- return `<div class="card"><h3 style="margin-top:0">رابط ريان</h3>
-  <p class="note">افتحه على آيباد ريان مرة وحدة، وأضفه للشاشة الرئيسية. ما يحتاج أي حساب.</p>
-  <code id="lk">${esc(link)}</code>
-  <div class="row" style="margin-top:10px"><button class="ghost" id="cpl">انسخ الرابط</button><button class="ghost" id="cpr">رابط إعادة الاختبار</button></div>
+ const app=base+'?s='+STOK, diag=base+'diag.html?s='+STOK+'&reset';
+ return `<div class="card"><h3 style="margin-top:0">الروابط</h3>
+  <p class="note">رابط التطبيق اليومي لريان (نفس الرابط القديم):</p><code id="lk">${esc(app)}</code>
+  <div class="row" style="margin-top:8px"><button class="ghost" id="cpl">انسخ رابط التطبيق</button><button class="ghost" id="cpr">انسخ رابط إعادة الاختبار التشخيصي</button></div>
   <p class="note" id="lkn"></p></div>`;
 }
 function bindLink(){
  const lk=$('#lk');if(!lk)return;
+ const base=location.origin+location.pathname.replace(/admin\.html$/,'');
  const cp=(t,m)=>{try{navigator.clipboard.writeText(t).then(()=>$('#lkn').textContent=m,()=>$('#lkn').textContent='انسخه يدويًا')}catch(e){}};
- $('#cpl').onclick=()=>cp(lk.textContent,'تم نسخ الرابط ✓');
- $('#cpr').onclick=()=>cp(lk.textContent+'&reset','تم نسخ رابط إعادة الاختبار ✓ (يمسح المحاولة القديمة من الآيباد)');
+ $('#cpl').onclick=()=>cp(lk.textContent,'تم نسخ رابط التطبيق ✓');
+ $('#cpr').onclick=()=>cp(base+'diag.html?s='+STOK+'&reset','تم نسخ رابط إعادة الاختبار ✓');
 }
-
-let rows=[],cur=0;
-function render(){
+const MN={quiz:'اختبار الأمس',words1:'كلمات (١)',words2:'كلمات (٢)',skill:'الأصوات والتعليمات',exam:'تحدي الاختبار'};
+let rows=[],cur=0,ST=null;
+function daily(){
+ const L=rows.filter(x=>x.kind==='lesson'||x.kind==='quiz').map(x=>x.payload).filter(p=>p&&p.day);
+ if(!ST&&!L.length)return `<div class="card rep"><h2>الخطة اليومية</h2><p>لسا ريان ما بدأ أول مهمة. أول ما يخلص مهمة تظهر هنا.</p></div>`;
+ const day=ST?ST.day:1,stars=ST?ST.stars:0,learned=ST?Object.keys(ST.words||{}).length:0,ddone=ST?Object.values(ST.days||{}).filter(d=>d.done).length:0;
+ const quiz=L.filter(p=>p.mission==='quiz').sort((a,b)=>a.day-b.day);
+ const byDay={};L.forEach(p=>{(byDay[p.day]=byDay[p.day]||[]).push(p)});
+ const weak=ST?Object.entries(ST.words||{}).filter(([w,v])=>v.box===1&&v.due<=day).map(([w])=>w):[];
+ const days=Object.keys(byDay).map(Number).sort((a,b)=>b-a);
+ return `<div class="card rep"><h2>الخطة اليومية · يوم ${+day} من ٢١</h2>
+  <div class="kpis"><div class="kpi"><b>${+ddone}</b><span>أيام مكتملة</span></div><div class="kpi"><b>${+learned}</b><span>كلمة تعلمها</span></div><div class="kpi"><b>⭐ ${+stars}</b><span>نجوم</span></div></div>
+  <h3>اختبار الأمس (أصدق مؤشر للحفظ)</h3>
+  ${quiz.length?quiz.map(q=>`<div class="lv"><span class="t">يوم ${+q.day}</span><span class="tr"><i style="width:${+q.pct}%;background:${color(q.pct)}"></i></span><span class="p">${+q.pct}%</span></div>`).join(''):'<p class="note">يبدأ من يوم ٢: أول شي يسويه كل يوم اختبار على كلمات أمس.</p>'}
+  ${weak.length?`<h3>كلمات يحتاج يراجعها معك</h3><div class="miss en">${weak.map(w=>`<span>${esc(w)}</span>`).join('')}</div><p class="note">اسأله عنها شفهيًا: «وش معنى …؟» دقيقتين تكفي.</p>`:''}
+  <h3>المهام يوم بيوم</h3>
+  ${days.map(d=>{const ms=byDay[d];const last={};ms.forEach(m=>{if(!last[m.mission]||m.at>last[m.mission].at)last[m.mission]=m});
+   return `<p style="margin:12px 0 4px;font-weight:800">يوم ${d}${ms[0].date?` · <span class="note">${esc(ms[0].date)}</span>`:''}</p>`+Object.values(last).map(m=>`<div class="lv"><span class="t">${esc(MN[m.mission]||m.mission)}</span><span class="tr"><i style="width:${+m.pct}%;background:${color(m.pct)}"></i></span><span class="p">${+m.pct}%</span><small>${+m.correct} من ${+m.total} صح من أول مرة${m.dk?` · «ما أعرف» ${+m.dk}`:''} · ${+m.minutes} د${m.wrong&&m.wrong.length?` · غلط في: <span class="en">${m.wrong.map(esc).join('، ')}</span>`:''}</small></div>`).join('')}).join('')}
+ </div>`;
+}
+function diagHtml(){
  const diags=rows.filter(x=>x.kind==='diag');
- if(!diags.length){app.innerHTML=linkCard()+`<div class="card rep"><h2>ما فيه نتيجة بعد</h2><p>أول ما يخلص ريان الاختبار التشخيصي، تظهر نتيجته هنا تلقائيًا.</p><div class="row"><button class="ghost" id="rf">تحديث</button></div></div>`;bindLink();$('#rf').onclick=load;return}
+ if(!diags.length)return '';
  const row=diags[cur]||diags[0],r=row.payload;
  const found=r.levels.filter(l=>l.s==='تأسيس'),curL=r.levels.filter(l=>l.s==='منهج');
  const pct=a=>Math.round(100*a.reduce((s,l)=>s+l.got,0)/a.reduce((s,l)=>s+l.total,0));
- const lvRow=l=>`<div class="lv"><span class="t">${esc(l.n)}</span><span class="tr"><i style="width:${+l.pct}%;background:${color(l.pct)}"></i></span><span class="p">${+l.pct}%</span><small>${status(l)} · ${+l.got} من ${+l.total}${l.stopped?' · توقف مبكرًا (٤ أخطاء متتالية)':''}${l.dk?` · «ما أعرف» ${+l.dk}`:''} · متوسط ${+l.avg} ث للسؤال</small></div>`;
- const byLv={};r.wrong.forEach(w=>(byLv[w.lv]=byLv[w.lv]||[]).push(w));
- app.innerHTML=`<div class="card rep">
-  <h2>الاختبار التشخيصي: ${+r.pct}%</h2><p class="note">${esc(r.finishedAt)} · المدة ${+r.minutes} دقيقة</p>
-  <div class="kpis"><div class="kpi"><b>${pct(found)}%</b><span>التأسيس</span></div><div class="kpi"><b>${pct(curL)}%</b><span>المنهج</span></div><div class="kpi"><b>${+r.got}/${+r.all}</b><span>إجابات صحيحة</span></div></div>
-  <h3>التأسيس</h3>${found.map(lvRow).join('')}
-  <h3>المنهج (الكتاب)</h3>${curL.map(lvRow).join('')}
-  <h3>وش يعني هذا للخطة</h3><ul class="rec">${recs(r).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-  <h3>اللي غلط فيه أو ما عرفه</h3>
-  ${r.levels.filter(l=>byLv[l.id]).map(l=>`<p style="margin:10px 0 4px;font-weight:700">${esc(l.n)}</p><div class="miss en">${byLv[l.id].map(w=>`<span>${esc(w.tag)}</span>`).join('')}</div>`).join('')||'<p>ولا خطأ!</p>'}
-  <div class="row" style="margin-top:20px"><button class="big" id="cp">انسخ النتيجة</button><button class="ghost" id="rf">تحديث</button></div>
-  <p class="note" id="cpn"></p></div>
-  ${diags.length>1?`<div class="card hist"><h3 style="margin-top:0">كل المحاولات</h3>${diags.map((d,k)=>`<button data-k="${k}" class="${k===cur?'on':''}"><span>${esc(d.payload.finishedAt)}</span><b>${+d.payload.pct}%</b></button>`).join('')}</div>`:''}
-  ${linkCard()}`;
- $('#cp').onclick=()=>{try{navigator.clipboard.writeText(plain(r)).then(()=>$('#cpn').textContent='تم النسخ ✓',()=>$('#cpn').textContent='ما قدرت أنسخ')}catch(e){}};
+ const lvRow=l=>`<div class="lv"><span class="t">${esc(l.n)}</span><span class="tr"><i style="width:${+l.pct}%;background:${color(l.pct)}"></i></span><span class="p">${+l.pct}%</span><small>${status(l)} · ${+l.got} من ${+l.total}${l.stopped?' · توقف مبكرًا':''}${l.dk?` · «ما أعرف» ${+l.dk}`:''}</small></div>`;
+ return `<details class="card rep"><summary style="cursor:pointer;font-weight:800;font-size:21px">الاختبار التشخيصي: ${+r.pct}% <span class="note">(${esc(r.finishedAt)})</span></summary>
+  <div class="kpis"><div class="kpi"><b>${pct(found)}%</b><span>التأسيس</span></div><div class="kpi"><b>${pct(curL)}%</b><span>المنهج</span></div><div class="kpi"><b>${+r.got}/${+r.all}</b><span>صح</span></div></div>
+  <h3>التأسيس</h3>${found.map(lvRow).join('')}<h3>المنهج</h3>${curL.map(lvRow).join('')}
+  ${diags.length>1?`<div class="hist"><h3>كل المحاولات</h3>${diags.map((d,k)=>`<button data-k="${k}" class="${k===cur?'on':''}"><span>${esc(d.payload.finishedAt)}</span><b>${+d.payload.pct}%</b></button>`).join('')}</div>`:''}
+  <div class="row" style="margin-top:14px"><button class="ghost" id="cp">انسخ نتيجة التشخيص</button></div><p class="note" id="cpn"></p></details>`;
+}
+function render(){
+ app.innerHTML=daily()+diagHtml()+linkCard()+`<div class="row"><button class="ghost" id="rf">تحديث</button></div>`;
+ const diags=rows.filter(x=>x.kind==='diag');
+ const cpb=$('#cp');if(cpb){const r=(diags[cur]||diags[0]).payload;cpb.onclick=()=>{try{navigator.clipboard.writeText(plain(r)).then(()=>$('#cpn').textContent='تم النسخ ✓')}catch(e){}}}
  $('#rf').onclick=load;
- const h=document.querySelector('.hist');if(h)h.onclick=e=>{const b=e.target.closest('[data-k]');if(b){cur=+b.dataset.k;render();scrollTo(0,0)}};
+ const h=document.querySelector('.hist');if(h)h.onclick=e=>{const b=e.target.closest('[data-k]');if(b){cur=+b.dataset.k;render()}};
  bindLink();
 }
 async function load(){
  if(!ATOK){app.innerHTML=`<div class="card rep"><h2>الرابط ناقص</h2><p>افتح لوحة المتابعة من الرابط الكامل.</p></div>`;return}
- try{rows=await rpc('eng_admin_results',{tok:ATOK,lim:100});cur=0;render()}
+ try{const [r,s]=await Promise.all([rpc('eng_admin_results',{tok:ATOK,lim:300}),rpc('eng_state_get',{tok:ATOK,k:'rayan_app'}).catch(()=>null)]);rows=r||[];ST=s;cur=0;render()}
  catch(e){app.innerHTML=`<div class="card rep"><h2>ما قدرت أفتح اللوحة</h2><p>${/denied/.test(e.message)?'الرابط غير صحيح.':'تأكد من الإنترنت وحاول مرة ثانية.'}</p><div class="row"><button class="ghost" id="rf">حاول مرة ثانية</button></div></div>`;const b=$('#rf');if(b)b.onclick=load}
 }
 load();

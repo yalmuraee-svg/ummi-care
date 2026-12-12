@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار ريان التشخيصي</title>
+<meta name="claude:search" content="اختبار تشخيصي تفاعلي في اللغة الإنجليزية لطالب في الصف السادس، يبدأ من الحروف والأصوات وينتهي بمفردات وقواعد المنهج وقراءة قطعة وترتيب جمل. الطالب يجاوب على أسئلة اختيار بالصور والنطق الصوتي، وفي النهاية تُرسل النتيجة تلقائيًا لولي الأمر. تصميم ملون بأزرار كبيرة يناسب الآيباد. Placement test, diagnostic English quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#17181c);--card:light-dark(#ffffff,#22242a);--ink:light-dark(#1f1d2b,#f3f1ea);--mute:light-dark(#6b6878,#a9a6b4);--main:#e8492f;--main2:light-dark(#c73a22,#ff7a5c);--sky:light-dark(#2f6fde,#7fb0ff);--sun:#ffc83d;--line:light-dark(#efe6d8,#33363e);--soft:light-dark(#fff1dc,#2b2a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Baloo Bhaijaan 2",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--main);color:#fff;padding:14px 0 16px}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:22px;line-height:1.1;flex:1}
+#lvname{font-size:15px;opacity:.95}
+.bar{height:10px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden;flex-basis:100%}
+.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:9px;transition:width .3s}
+</style>
+<header><div class="wrap"><h1>اختبار تحديد المستوى — إنجليزي</h1><span id="lvname"></span><div class="bar"><i id="prog"></i></div></div></header>
+
+<style>
+main{padding:22px 0 40px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:24px 20px;box-shadow:0 6px 0 var(--line)}
+.hello{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.hello h2{font-size:44px;line-height:1.05;margin:0;color:var(--main2)}
+.hello p{margin:0;font-size:19px}
+.big{background:var(--main);color:#fff;font-weight:800;font-size:22px;padding:14px 26px;border-radius:18px;min-height:56px;box-shadow:0 5px 0 #a8311d}
+a.big{display:inline-flex;align-items:center;text-decoration:none}
+.wa{background:#1fa855;box-shadow:0 5px 0 #157a3d}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #a8311d}
+.ghost{background:var(--soft);font-weight:700;padding:12px 20px;border-radius:16px;min-height:48px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{color:var(--mute);font-size:15px}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps span{background:var(--soft);border-radius:12px;padding:4px 12px;font-size:15px}
+</style>
+<main><div class="wrap" id="app"></div></main>
+
+<style>
+.q-ar{font-size:21px;font-weight:700;margin:0 0 10px}
+.q-en{font-size:34px;font-weight:800;line-height:1.25;margin:6px 0 16px;text-align:center;letter-spacing:.5px}
+.q-en.sm{font-size:26px}
+.pass{background:var(--soft);border-radius:18px;padding:14px 16px;font-size:20px;line-height:1.55;margin-bottom:14px}
+.say{background:var(--sky);color:#fff;font-weight:800;font-size:20px;border-radius:50px;padding:10px 26px;min-height:54px;display:block;margin:4px auto 18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opt{background:var(--bg);border:3px solid var(--line);border-radius:20px;min-height:78px;padding:12px;font-size:26px;font-weight:700;transition:transform .1s,border-color .15s}
+.opt.pic{font-size:58px;min-height:120px;line-height:1.1}
+.opt.ar{font-size:20px}
+.opt:active{transform:scale(.97)}
+.opt.on{border-color:var(--sky);background:light-dark(#e8f0ff,#1d2b45)}
+.dk{margin:18px auto 0;display:block;background:transparent;border:2px dashed var(--line);color:var(--mute);font-weight:700;border-radius:16px;padding:10px 24px;min-height:48px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:ltr;min-height:64px}
+.tile{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:8px 16px;font-size:24px;font-weight:700;min-height:52px}
+.slot{border:3px dashed var(--line);border-radius:18px;padding:10px;margin-bottom:16px}
+</style>
+
+<style>
+.rep h2{font-size:38px;line-height:1.05;margin:0 0 6px;color:var(--main2)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--soft);border-radius:18px;padding:12px}
+.kpi b{display:block;font-size:34px;line-height:1.1}
+.kpi span{font-size:14px;color:var(--mute)}
+.lv{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lv .t{font-weight:700;font-size:16px}
+.lv .tr{height:16px;background:var(--line);border-radius:9px;overflow:hidden}
+.lv .tr i{display:block;height:100%;border-radius:9px}
+.lv .p{font-weight:800;text-align:left;direction:ltr}
+.lv small{grid-column:1/-1;color:var(--mute);font-size:14px;margin-top:-6px}
+.rec{margin:0;padding-inline-start:20px}
+.rec li{margin-bottom:6px}
+.miss{display:flex;flex-wrap:wrap;gap:8px}
+.miss span{background:var(--soft);border-radius:10px;padding:2px 10px;font-size:15px}
+h3{font-size:22px;margin:22px 0 8px}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='rayan-diag-v1', PEND='rayan-diag-pending';
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* ---------- levels ---------- */
+const LV=[
+ {id:'L1',n:'الحروف',s:'تأسيس'},
+ {id:'L2',n:'أصوات الحروف',s:'تأسيس'},
+ {id:'L3',n:'قراءة كلمات بسيطة',s:'تأسيس'},
+ {id:'L4',n:'مفردات أساسية',s:'تأسيس'},
+ {id:'L5',n:'كلمات التعليمات',s:'تأسيس'},
+ {id:'L6',n:'قراءة جمل قصيرة',s:'تأسيس'},
+ {id:'L7',n:'مفردات المنهج',s:'منهج'},
+ {id:'L8',n:'القواعد',s:'منهج'},
+ {id:'L9',n:'الإملاء',s:'منهج'},
+ {id:'L10',n:'فهم قطعة قراءة',s:'منهج'},
+ {id:'L11',n:'ترتيب الجمل',s:'منهج'}
+];
+
+/* ---------- items ---------- */
+const I=[];
+const add=(lv,o)=>I.push(Object.assign({lv},o));
+// L1 letters
+[['B','BDPR'],['M','NMWH'],['G','JGCQ'],['E','IAEY']].forEach(([a,o])=>add('L1',{ar:'اسمع الحرف، واختره',say:a,opts:[...o],a,tag:'حرف '+a}));
+[['D','bdpq','d'],['R','rnmh','r'],['A','eoau','a'],['Q','pgqy','q']].forEach(([c,o,a])=>add('L1',{ar:'اختر الحرف الصغير لهذا الحرف',en:c,opts:[...o],a,tag:c+' → '+a}));
+// L2 initial sounds
+[['ball',['b','d','p','v'],'b'],['fish',['f','v','s','p'],'f'],['sun',['s','z','t','f'],'s'],['moon',['m','n','w','b'],'m'],['dog',['d','b','t','g'],'d'],['ship',['sh','ch','s','th'],'sh'],['chair',['ch','sh','c','k'],'ch'],['three',['th','t','f','s'],'th']]
+ .forEach(([w,o,a])=>add('L2',{ar:'اسمع الكلمة: بأي حرف تبدأ؟',say:w,opts:o,a,tag:w+' ('+a+')'}));
+// L3 read words -> picture (no audio)
+const P3={cat:'🐈',sun:'☀️',bed:'🛏️',fish:'🐟',hat:'🎩',bus:'🚌',ship:'🚢',tree:'🌳',dog:'🐕',egg:'🥚',car:'🚗',moon:'🌙'};
+const pool3=Object.values(P3);
+['cat','sun','bed','fish','hat','bus','ship','tree'].forEach(w=>add('L3',{ar:'اقرأ الكلمة، واختر صورتها',en:w,pic:1,opts:[P3[w],...pick(pool3.filter(x=>x!==P3[w]),3)],a:P3[w],tag:w}));
+// L4 basic vocab
+[['apple','🍎',['🍌','🍇','🍞']],['car','🚗',['🚲','✈️','🚌']],['book','📖',['✏️','🎒','📏']],['house','🏠',['🏫','🏥','🕌']],['hand','✋',['🦶','👂','👁️']]]
+ .forEach(([w,e,d])=>add('L4',{ar:'اسمع الكلمة، واختر الصورة',say:w,pic:1,opts:[e,...d],a:e,tag:w}));
+[['🔴','red',['blue','green','yellow']],['7️⃣','seven',['six','eleven','four']],['✏️','pencil',['ruler','eraser','bag']],['🏃','run',['sleep','eat','swim']],['😴','sleep',['run','read','write']]]
+ .forEach(([e,w,d])=>add('L4',{ar:'شوف الصورة، واختر الكلمة',en:e,big:1,opts:[w,...d],a:w,tag:w}));
+// L5 instruction words
+const INS=[['Choose the correct answer','اختر الإجابة الصحيحة'],['Match column A with column B','صِل العمود (أ) بالعمود (ب)'],['Rearrange the words to form a sentence','رتّب الكلمات لتكوين جملة'],['Fill in the missing letters','أكمل الحروف الناقصة'],['Read then answer True or False','اقرأ ثم أجب بصح أو خطأ'],['Write the word under the picture','اكتب الكلمة تحت الصورة'],['Answer the following questions','أجب عن الأسئلة التالية'],['Do as shown between brackets','نفّذ المطلوب بين القوسين'],['Correct the verb','صحّح الفعل'],['Complete with words from the box','أكمل بكلمات من الصندوق']];
+INS.forEach(([e,a])=>add('L5',{ar:'هذا أمر سؤال في الاختبار. وش معناه؟',en:e,sm:1,arOpts:1,opts:[a,...pick(INS.filter(x=>x[1]!==a).map(x=>x[1]),3)],a,tag:e}));
+// L6 sentences -> picture
+[['The boy is eating an apple.','👦🍎',['👧📖','👦⚽','🐈🛏️']],['She is reading a book.','👧📖',['👦🍎','👧🍕','👦📖']],['The cat is sleeping on the bed.','🐈🛏️',['🐕🛏️','🐈🌳','🐟🛏️']],['He is playing football.','👦⚽',['👦🏀','👧⚽','👦🚲']],['It is raining today.','🌧️',['☀️','❄️','🌈']],['I drink milk every morning.','🥛🌅',['🧃🌙','🥛🌙','☕🌅']]]
+ .forEach(([s,e,d])=>add('L6',{ar:'اقرأ الجملة، واختر الصورة المناسبة',en:s,sm:1,pic:1,opts:[e,...d],a:e,tag:s}));
+// L7 curriculum vocab
+[['🦋','butterfly',['beetle','eagle','swan']],['🐪','camel',['tortoise','octopus','dinosaur']],['🚀','rocket',['satellite','planet','ambulance']],['💊','medicine',['soap','bandage','knife']],['🥁','drum',['violin','oud','stamp']],['🧑‍🚒','firefighter',['police officer','astronaut','journalist']]]
+ .forEach(([e,w,d])=>add('L7',{ar:'شوف الصورة، واختر الكلمة',en:e,big:1,opts:[w,...d],a:w,tag:w}));
+[['tortoise','🐢',['🐙','🦅','🦢']],['spoon','🥄',['🍴','🔪','🧂']],['satellite','🛰️',['🚀','🪐','🌍']],['chess','♟️',['🧩','🎻','🏆']],['knee','🦵',['☝️','✋','👂']],['ambulance','🚑',['🚒','🚓','🚕']]]
+ .forEach(([w,e,d])=>add('L7',{ar:'اسمع الكلمة، واختر الصورة',say:w,pic:1,opts:[e,...d],a:e,tag:w}));
+[['Dinosaurs are ____ . We can\'t see them today.','extinct',['furry','quiet','heavy']],['You buy medicine from a ____ .','pharmacy',['stadium','festival','desert']]]
+ .forEach(([s,a,d])=>add('L7',{ar:'اختر الكلمة المناسبة للفراغ',en:s,sm:1,opts:[a,...d],a,tag:a}));
+// L8 grammar
+[['Insects ____ eaten by other animals.','are',['is','am','be'],'المبني للمجهول'],['The desert is ____ camels live.','where',['who','which','when'],'where'],['If you go to the hospital, they ____ give you an X-ray.','will',['are','did','was'],'If … will'],['Add a ____ salt and pepper.','little',['few','many','lot'],'a little'],['Add a ____ strawberries.','few',['little','much','any'],'a few'],['I\'ve taken lessons ____ six years.','for',['since','at','on'],'for / since'],['How long ____ you played the drums?','have',['has','did','are'],'How long have'],['They ____ traveling when we recorded the video.','were',['was','are','is'],'الماضي المستمر'],['The firefighter ____ was in the tree didn\'t find the rabbit.','who',['which','where','when'],'who / which'],['I\'m sure I ____ be a doctor.','am going to',['might','may','isn\'t going to'],'going to / may / might']]
+ .forEach(([s,a,d,t])=>add('L8',{ar:'اختر الإجابة الصحيحة',en:s,sm:1,opts:[a,...d],a,tag:t}));
+// L9 spelling
+[['butt_rfly','e','aio'],['ast_onaut','r','lnm'],['med_cine','i','eay'],['cam_l','e','iao'],['viol_n','i','eau'],['rock_t','e','aio'],['fing_r','e','aoi']]
+ .forEach(([w,a,d])=>add('L9',{ar:'اختر الحرف الناقص',en:w,opts:[a,...d],a,tag:w.replace('_',a)}));
+// L10 passage
+const PASS='Sara is twelve years old. She has played the violin for three years. Last Friday, she went to a music festival with her father. She won a prize! After the festival, they ate pizza at a restaurant.';
+[['Sara plays the drums.','False'],['She has played the violin for three years.','True'],['She went to the festival with her mother.','False'],['She won a prize.','True'],['They ate pizza after the festival.','True']]
+ .forEach(([s,a])=>add('L10',{ar:'اقرأ القطعة، ثم اختر: صح أم خطأ؟',pass:PASS,en:s,sm:1,opts:['True','False'],keep:1,a,tag:s}));
+// L11 order
+['camels live in the desert','the astronaut is in space','I have played chess for two years'].forEach(s=>add('L11',{ar:'رتّب الكلمات لتكوين جملة',order:s.split(' '),a:s,tag:s}));
+
+function pick(a,n){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b.slice(0,n)}
+const shuffle=a=>pick(a,a.length);
+
+/* ---------- speech ---------- */
+let voices=[];
+const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
+loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;const v=voices.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Google US|Aaron|Nicky/i.test(v.name))||voices.find(v=>/^en[-_]US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- server ---------- */
+const SB='https://amehpnphlrbcxqxltvul.supabase.co',KEYP='sb_publishable__ogKd1QSOfGyXIqjjYkrsw_kvnm6HR-';
+const TOK=(location.hash.match(/s=([a-f0-9]+)/)||location.search.match(/s=([a-f0-9]+)/)||[])[1]||ls.get('rayan-tok');
+if(TOK)ls.set('rayan-tok',TOK);
+if(/reset/.test(location.hash)){ls.del(KEY);ls.del('rayan-diag-last');history.replaceState(null,'',location.pathname+'#s='+TOK)}
+async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEYP,Authorization:'Bearer '+KEYP},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());return r.json()}
+async function flush(){const p=ls.get(PEND);if(!p||!TOK)return false;try{await rpc('eng_submit',{tok:TOK,kind:'diag',payload:p});ls.del(PEND);return true}catch(e){return false}}
+flush();
+
+/* ---------- state ---------- */
+let S=null;
+function fresh(){return{id:'d'+Date.now(),startedAt:new Date().toLocaleString('en-GB'),i:0,ans:{},miss:{},order:I.map(it=>it.order?shuffle(it.order):(it.keep?it.opts:shuffle(it.opts)))}}
+const save=()=>ls.set(KEY,S);
+
+/* ---------- screens ---------- */
+function home(){
+ const old=ls.get(KEY);
+ $('#lvname').textContent='';$('#prog').style.width='0';
+ app.innerHTML=`<div class="card hello">
+  <h2>أهلًا ريان</h2>
+  <p>هذا <b>مو اختبار درجات</b>. نبغى نعرف وش تعرف بالضبط عشان نسوي لك خطة تناسبك.</p>
+  <p>إذا ما تعرف الجواب اضغط <b>«ما أعرف»</b>، ولا تخمّن. كذا نساعدك أكثر.</p>
+  <div class="steps">${LV.map((l,k)=>`<span>${k+1}. ${l.n}</span>`).join('')}</div>
+  <div class="row"><button class="ghost" id="t">🔊 جرّب الصوت</button><span class="note">لازم تسمع صوت إنجليزي. ارفع صوت الآيباد.</span></div>
+  <div class="row">${old&&!old.done?`<button class="big" id="c">كمّل من حيث وقفت</button><button class="ghost" id="n">ابدأ من جديد</button>`:`<button class="big" id="n">يلا نبدأ</button>`}</div>
+  <p class="note">الوقت تقريبًا ٢٥ دقيقة. تقدر توقف وترجع تكمل.</p>
+ </div>`;
+ $('#t').onclick=()=>speak('Hello Rayan! You can do it.');
+ $('#n').onclick=()=>{S=fresh();save();intro(true)};
+ const c=$('#c');if(c)c.onclick=()=>{S=old;intro(true)};
+}
+function lvIndex(it){return LV.findIndex(l=>l.id===it.lv)}
+function intro(first){
+ // skip items in a stopped level
+ while(S.i<I.length&&S.miss[I[S.i].lv]==='stop')S.i++;
+ if(S.i>=I.length)return finish();
+ const it=I[S.i],k=lvIndex(it);
+ const startOfLevel=S.i===0||I[S.i-1].lv!==it.lv;
+ if(startOfLevel&&!first){
+  app.innerHTML=`<div class="card hello"><h2>${k===6?'استراحة قصيرة':'أحسنت!'}</h2>
+   <p>${k===6?'خلصت مرحلة التأسيس. الحين أسئلة من كتابك.':'خلصت المرحلة. اللي بعدها:'}</p>
+   <p><b>المرحلة ${k+1} من ${LV.length}: ${LV[k].n}</b></p>
+   <div class="row"><button class="big" id="g">التالي</button></div></div>`;
+  $('#g').onclick=()=>show();return;
+ }
+ show();
+}
+function show(){
+ const it=I[S.i],k=lvIndex(it),o=S.order[S.i];
+ $('#lvname').textContent=`المرحلة ${k+1}/${LV.length} · ${LV[k].n}`;
+ $('#prog').style.width=(100*S.i/I.length)+'%';
+ let h=`<div class="card"><p class="q-ar">${esc(it.ar)}</p>`;
+ if(it.pass)h+=`<div class="pass en">${esc(it.pass)}</div>`;
+ if(it.en)h+=`<div class="q-en en ${it.sm?'sm':''}" style="${it.big?'font-size:84px':''}">${esc(it.en)}</div>`;
+ if(it.say)h+=`<button class="say" id="sp">🔊 اسمع</button>`;
+ if(it.order){
+  h+=`<div class="slot"><div class="tiles" id="dst"></div></div><div class="tiles" id="src"></div>
+  <div class="row" style="justify-content:center;margin-top:16px"><button class="big" id="ok">تأكيد</button><button class="ghost" id="clr">امسح</button></div>`;
+ }else{
+  h+=`<div class="opts">${o.map((x,j)=>`<button class="opt ${it.pic?'pic':''} ${it.arOpts?'ar':'en'}" data-j="${j}">${esc(x)}</button>`).join('')}</div>`;
+ }
+ h+=`<button class="dk" id="dk">ما أعرف</button></div>`;
+ app.innerHTML=h;
+ const t0=performance.now();
+ if(it.say){$('#sp').onclick=()=>speak(it.say);speak(it.say)}
+ const done=(v)=>answer(v,(performance.now()-t0)/1000);
+ $('#dk').onclick=()=>done(null);
+ if(it.order){
+  const picked=[];const src=$('#src'),dst=$('#dst');
+  const draw=()=>{dst.innerHTML=picked.map((w,j)=>`<button class="tile" data-d="${j}">${esc(o[w])}</button>`).join('');src.innerHTML=o.map((w,j)=>picked.includes(j)?'':`<button class="tile" data-s="${j}">${esc(w)}</button>`).join('')};
+  draw();
+  src.onclick=e=>{const b=e.target.closest('[data-s]');if(b){picked.push(+b.dataset.s);draw()}};
+  dst.onclick=e=>{const b=e.target.closest('[data-d]');if(b){picked.splice(+b.dataset.d,1);draw()}};
+  $('#clr').onclick=()=>{picked.length=0;draw()};
+  $('#ok').onclick=()=>{if(picked.length)done(picked.map(j=>o[j]).join(' '))};
+ }else{
+  app.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;b.classList.add('on');const v=o[+b.dataset.j];setTimeout(()=>done(v),180)};
+ }
+}
+function answer(v,sec){
+ const it=I[S.i];
+ const ok=v!==null&&(it.order?v.toLowerCase()===it.a.toLowerCase():v===it.a);
+ S.ans[S.i]={v,ok,sec:Math.round(sec*10)/10};
+ // stop rule: 4 misses in a row inside a level
+ const lvItems=I.map((x,j)=>j).filter(j=>I[j].lv===it.lv&&j<=S.i);
+ const last=lvItems.slice(-4);
+ if(last.length===4&&last.every(j=>S.ans[j]&&!S.ans[j].ok))S.miss[it.lv]='stop';
+ S.i++;save();
+ if(S.i>=I.length)return finish();
+ intro(false);
+}
+
+/* ---------- results ---------- */
+function summarize(st){
+ const lv=LV.map(l=>{
+  const js=I.map((x,j)=>j).filter(j=>I[j].lv===l.id);
+  const got=js.filter(j=>st.ans[j]&&st.ans[j].ok).length;
+  const done=js.filter(j=>st.ans[j]);
+  const dk=done.filter(j=>st.ans[j].v===null).length;
+  const avg=done.length?Math.round(done.reduce((a,j)=>a+st.ans[j].sec,0)/done.length*10)/10:0;
+  return{id:l.id,n:l.n,s:l.s,got,total:js.length,pct:Math.round(100*got/js.length),stopped:st.miss[l.id]==='stop',dk,avg};
+ });
+ const wrong=I.map((it,j)=>({it,j})).filter(({j})=>!(st.ans[j]&&st.ans[j].ok)).map(({it,j})=>({lv:it.lv,tag:it.tag,chose:st.ans[j]?(st.ans[j].v===null?'ما أعرف':st.ans[j].v):'لم يصل'}));
+ const all=I.length,got=lv.reduce((a,l)=>a+l.got,0);
+ const secs=Object.values(st.ans).reduce((a,x)=>a+x.sec,0);
+ return{id:st.id,student:'ريان',startedAt:st.startedAt,finishedAt:st.finishedAt||new Date().toLocaleString('en-GB'),ts:st.ts||Date.now(),pct:Math.round(100*got/all),got,all,minutes:Math.round(secs/60),levels:lv,wrong};
+}
+function finish(){
+ S.done=true;S.finishedAt=new Date().toLocaleString('en-GB');S.ts=Date.now();save();
+ const r=summarize(S);
+ r.items=I.map((it,j)=>({lv:it.lv,tag:it.tag,v:S.ans[j]?S.ans[j].v:'-',ok:!!(S.ans[j]&&S.ans[j].ok),sec:S.ans[j]?S.ans[j].sec:0}));
+ ls.set('rayan-diag-last',r);ls.set(PEND,r);
+ $('#prog').style.width='100%';$('#lvname').textContent='';
+ app.innerHTML=`<div class="card hello"><h2>خلصت! بطل يا ريان</h2>
+  <p>شكرًا على تركيزك. الحين نعرف من وين نبدأ، وقريب تبدأ خطتك.</p>
+  <p id="st" class="note">جاري إرسال النتيجة لأبوك…</p>
+  <div class="row"><button class="ghost" id="rt" hidden>حاول الإرسال مرة ثانية</button></div></div>`;
+ const go=async()=>{$('#st').textContent='جاري إرسال النتيجة لأبوك…';const ok=await flush();$('#st').textContent=ok?'وصلت النتيجة لأبوك ✓':'ما وصلت النتيجة. تأكد من الإنترنت واضغط الزر.';$('#rt').hidden=ok};
+ $('#rt').onclick=go;go();
+}
+if(!TOK){app.innerHTML=`<div class="card hello"><h2>الرابط ناقص</h2><p>افتح الاختبار من الرابط الكامل اللي أرسله أبوك.</p></div>`}
+else{const o=ls.get(KEY);if(o&&o.done)finishedView();else home()}
+function finishedView(){app.innerHTML=`<div class="card hello"><h2>خلصت الاختبار ✓</h2><p>أحسنت يا ريان. أبوك بيشوف النتيجة، وقريب تبدأ خطتك اليومية.</p><p class="note" id="st"></p></div>`;flush().then(ok=>{if(ls.get(PEND))$('#st').textContent=ok?'':'النتيجة لسا ما وصلت. افتح الصفحة والإنترنت شغال.'})}
+}
+</script>
+</body>
+</html>
