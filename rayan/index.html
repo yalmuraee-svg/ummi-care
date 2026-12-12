@@ -356,7 +356,7 @@ function judge(v,it,btn){
  if(first){M.t++;if(ok)M.c++}
  it._ok=ok;
  if(ok){M.run++;S.best=Math.max(S.best||0,M.run);if(first){S.stars++;setStars()}}
- else{M.run=0;if(first)M.wrong.push(it.word||it.a);if(!M.retry.has(M.i)){M.retry.add(M.i);const copy=Object.assign({},it);delete copy._ok;delete copy._sh;copy._again=1;M.items.push(copy)}}
+ else{M.run=0;if(first)M.wrong.push(it.word||it.a);if(!it._again&&!M.retry.has(M.i)){M.retry.add(M.i);const copy=Object.assign({},it);delete copy._ok;delete copy._sh;copy._again=1;M.items.push(copy)}}
  // word boxes
  if(it.word&&S.words[it.word]&&first){const wv=S.words[it.word];if(ok){wv.box=Math.min(5,(wv.box||1)+(M.id==='quiz'||M.id==='exam'?1:0));}else{wv.box=1}wv.due=S.day+[1,1,2,4,7,10][wv.box]}
  // visuals
