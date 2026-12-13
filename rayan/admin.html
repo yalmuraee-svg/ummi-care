@@ -89,7 +89,7 @@ function bindLink(){
  $('#cpl').onclick=()=>cp(lk.textContent,'تم نسخ رابط التطبيق ✓');
  $('#cpr').onclick=()=>cp(base+'diag.html?s='+STOK+'&reset','تم نسخ رابط إعادة الاختبار ✓');
 }
-const MN={review:'مراجعة اليوم',quiz:'اختبار الأمس',words1:'كلمات (١)',words2:'كلمات (٢)',skill:'الأصوات والتعليمات',exam:'تحدي الاختبار',challenge:'التحدي السريع',round:'جولة النجوم'};
+const MN={base:'كلمات الأساس',gram:'القواعد',review:'مراجعة اليوم',quiz:'اختبار الأمس',words1:'كلمات (١)',words2:'كلمات (٢)',skill:'الأصوات والتعليمات',exam:'تحدي الاختبار',challenge:'التحدي السريع',round:'صيد الوحوش'};
 const PRZ=[[1000,'🎈 مفاجأة صغيرة'],[2200,'🎉 مفاجأة أكبر'],[3600,'🎊 مفاجأة كبيرة'],[5000,'🎁 الجائزة الكبرى: شي نفسه فيه']];
 let rows=[],cur=0,ST=null;
 function daily(){
@@ -109,6 +109,9 @@ function daily(){
    const chips=a=>a.length?`<div class="miss en">${a.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`:'<p class="note">—</p>';
    return `<h3>الكلمات</h3><div class="kpis"><div class="kpi"><b>${m.length}</b><span>محفوظة ✅</span></div><div class="kpi"><b>${l.length}</b><span>تثبت 🟡</span></div><div class="kpi"><b>${s.length}</b><span>يتعثر فيها 🔴</span></div></div>
    <p style="margin:6px 0 4px;font-weight:700">🔴 يتعثر فيها (راجعها معه شفهيًا)</p>${chips(s)}<p style="margin:10px 0 4px;font-weight:700">✅ محفوظة (صح في ٣ أيام مختلفة)</p>${chips(m)}`})():''}
+  ${ST&&ST.mon?(()=>{const lab=k=>{const t=k[0],v=k.slice(2);return t==='w'?v:t==='b'?'🧱 '+v:t==='i'?'🎮 '+v:t==='g'?'🧩 '+v:t==='t'?'👯 '+v.replace('-',' / '):v};
+   const E=Object.entries(ST.mon),A=E.filter(([k,m])=>!m.beaten),Bt=E.filter(([k,m])=>m.beaten);
+   return `<h3>👾 الوحوش (نقاط ضعفه)</h3><p class="note">${A.length} وحش نشط · ${Bt.length} مهزوم</p>${A.length?`<div class="miss en">${A.map(([k,m])=>`<span>${esc(lab(k))} ${'❤️'.repeat(Math.max(0,+m.h||0))}</span>`).join('')}</div><p class="note">هذي أكثر شي يحتاج تسأله عنه شفهيًا.</p>`:''}${Bt.length?`<p style="margin:10px 0 4px;font-weight:700">🏆 هزمها</p><div class="miss en">${Bt.map(([k])=>`<span>${esc(lab(k))}</span>`).join('')}</div>`:''}`})():''}
   <h3>🎙️ تسجيلات نطقه</h3><div id="aud"><p class="note">جاري التحميل…</p></div>
   <h3>اختبار الأمس (أصدق مؤشر للحفظ)</h3>
   ${quiz.length?quiz.map(q=>`<div class="lv"><span class="t">يوم ${+q.day}</span><span class="tr"><i style="width:${+q.pct}%;background:${color(q.pct)}"></i></span><span class="p">${+q.pct}%</span></div>`).join(''):'<p class="note">يبدأ من يوم ٢: أول شي يسويه كل يوم اختبار على كلمات أمس.</p>'}

@@ -112,6 +112,13 @@ h4{margin:0 0 10px;font-size:19px}
 .dots{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}.dots i{width:18px;height:18px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--teal)}
 .recb{background:var(--teal);color:#fff;font-weight:800;font-size:22px;border-radius:40px;padding:12px 30px;min-height:58px}.recb:disabled{opacity:.6}
 .inp{width:100%;font:inherit;font-size:26px;font-weight:700;text-align:center;border:2px solid var(--line);border-radius:18px;padding:12px;background:var(--card);color:var(--ink)}.inp:focus{outline:none;border-color:var(--blue)}
+.big .w.hl{background:var(--sunL);color:#b26b00;border-radius:8px;border-bottom-color:transparent}
+.fr{display:block;margin:-4px auto 12px}
+.formula{background:var(--blueL);border-radius:16px;padding:12px;font-size:19px;font-weight:700;margin-bottom:8px}
+.opt.ring{box-shadow:0 0 0 5px #e8954a inset;border-radius:50%}
+.uopts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:ltr}.opt.u{min-height:52px;font-size:24px;border:0;background:transparent;padding:6px 8px}.opt.u.ok,.opt.u.ul{text-decoration:underline 4px #2fa596;text-underline-offset:6px;background:transparent}
+.monx{font-size:16px;margin-top:6px;color:#7a4fd0}
+.mons .mlist{display:grid;gap:8px}.mon{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--lavL);border-radius:14px;padding:8px 12px;font-weight:700}.mon b{color:#a26a00}
 .tip{background:var(--sunL);border-radius:14px;padding:10px 12px;font-size:16px;margin-bottom:12px}
 /* celebrate */
 .cel{text-align:center;position:relative;overflow:hidden}
@@ -235,8 +242,8 @@ const KEY='rayan-app-v1';
 let S=ls.get(KEY)||{day:1,stars:0,days:{},words:{},best:0,start:today(),upd:0};
 function save(sync){S.upd=Date.now();ls.set(KEY,S);if(sync)queue({fn:'state',v:S})}
 const dayDone=n=>!!(S.days[n]&&S.days[n].done);
-const missionsOf=n=>n===1?['words1','words2','skill','exam','challenge']:n===2?['quiz','words1','words2','skill','exam','challenge']:['quiz','review','words1','words2','skill','exam','challenge'];
-const MINFO={quiz:['اختبار الأمس','🎯','نشوف وش ثبت من كلمات أمس','sunL'],review:['مراجعة اليوم','🔁','كلمات من الأيام اللي فاتت قبل ما تنساها','tealL'],words1:['كلمات اليوم (١)','📚','٤ كلمات جديدة بالصور والصوت','blueL'],words2:['كلمات اليوم (٢)','📗','٤ كلمات جديدة كمان','sunL'],skill:['الأصوات والتعليمات','🔤','كلمات الأسئلة + نطق الحروف','lavL'],exam:['تحدي الاختبار','🏆','أسئلة بنفس شكل الاختبار المركزي','tealL'],challenge:['التحدي السريع','⚡','٨ أسئلة مخلوطة من كل اليوم','tryL'],round:['جولة النجوم','⭐','','sunL']};
+const missionsOf=n=>n===1?['words1','words2','skill','exam','challenge']:n===2?['quiz','words1','words2','skill','exam','challenge']:['quiz','review','words1','words2','base','gram','skill','exam'];
+const MINFO={quiz:['اختبار الأمس','🎯','نشوف وش ثبت من كلمات أمس','sunL'],review:['مراجعة اليوم','🔁','كلمات من الأيام اللي فاتت قبل ما تنساها','tealL'],words1:['كلمات اليوم (١)','📚','٤ كلمات جديدة بالصور والصوت','blueL'],words2:['كلمات اليوم (٢)','📗','٤ كلمات جديدة كمان','sunL'],skill:['ريان يقول والأصوات','🎮','أوامر الاختبار + نطق الحروف','lavL'],base:['كلمات الأساس','🧱','الكلمات الصغيرة اللي تبني كل الجمل + توأم مخادع 👯','sunL'],gram:['القواعد','🧩','قاعدة اليوم بأسئلة مثل الاختبار','blueL'],exam:['تحدي الاختبار','🏆','أسئلة بنفس شكل الاختبار المركزي','tealL'],challenge:['التحدي السريع','⚡','٨ أسئلة مخلوطة من كل اليوم','tryL'],round:['صيد الوحوش','👾','','sunL']};
 const PTS={pic:1,word:1,ph:1,mean:2,sent:2,ins:2,spell:3,gap:3,tf:3,order:4,typeAr:3,typeEn:4,rec:1};
 const PRIZES=[[1000,'🎈','مفاجأة صغيرة'],[2200,'🎉','مفاجأة أكبر'],[3600,'🎊','مفاجأة كبيرة'],[5000,'🎁','الجائزة الكبرى: شي نفسك فيه']];
 function counts(){
@@ -254,7 +261,7 @@ function roundMode(){const r=roundsToday();return r<2?1:r<4?.5:0}
 const RMODE={1:'نقاط كاملة',0.5:'نص النقاط',0:'تدريب بدون نقاط (رجع بكرة للنقاط الكاملة)'};
 
 /* ================= home ================= */
-function migrate(){if(S.noMic)delete S.noMic;if(!S.lastDone){const ds=Object.entries(S.days||{}).filter(([k,d])=>d.done&&d.date).sort((a,b)=>a[0]-b[0]);if(ds.length){S.lastDone=ds[ds.length-1][1].date;S.streak=S.streak||1}}}
+function migrate(){if(!S.monInit){S.mon=S.mon||{};S.miss=S.miss||{};Object.entries(S.words||{}).forEach(([w,v])=>{if(v.miss){S.miss['w:'+w]=v.miss;if(v.miss>=2&&!S.mon['w:'+w])S.mon['w:'+w]={h:3,hits:[],since:S.day}}});S.monInit=1}if(S.noMic)delete S.noMic;if(!S.lastDone){const ds=Object.entries(S.days||{}).filter(([k,d])=>d.done&&d.date).sort((a,b)=>a[0]-b[0]);if(ds.length){S.lastDone=ds[ds.length-1][1].date;S.streak=S.streak||1}}}
 function home(){
  migrate();setStars();$('#tt').innerHTML='ريان والإنجليزي<small>خطة الاختبار المركزي</small>';
  if(!TOK){app.innerHTML=`<div class="card"><h2>الرابط ناقص</h2><p>افتح التطبيق من الرابط الكامل اللي أرسله أبوك.</p></div>`;return}
@@ -283,8 +290,10 @@ function home(){
    <div class="pbar"><i style="width:${Math.min(100,S.stars/50)}%"></i>${PRIZES.map(p=>`<b style="right:${p[0]/50}%" class="${S.stars>=p[0]?'ok':''}">${p[1]}</b>`).join('')}</div>
    <p class="pnext">${np?`باقي لك <b>${np[0]-S.stars}</b> نجمة على ${np[1]} ${esc(np[2])}`:'🏆 وصلت الجائزة الكبرى! أنت أسطورة يا ريان'}</p>
    <p style="margin:0;color:var(--mute);font-size:14px">${S.stars} من 5000 نجمة · النجوم تجي من المهام الجديدة، وجولات النجوم، والانتظام كل يوم</p></div>
+  ${(()=>{const A=monActive();const B=Object.values(S.mon||{}).filter(m=>m.beaten).length;if(!A.length&&!B)return '';
+   return `<div class="card mons"><h4>👾 وحوشك ${B?`<span style="font-size:15px;color:var(--mute)">· هزمت ${B} 🏆</span>`:''}</h4>${A.length?`<div class="mlist">${A.sort((a,b)=>b[1].h-a[1].h).map(([k,m])=>`<div class="mon"><span class="en">${esc(monLabel(k))}</span><span>${'❤️'.repeat(m.h)}${'🤍'.repeat(3-m.h)}</span><b>${m.h*8+30} ⭐</b></div>`).join('')}</div><p style="margin:8px 0 0;font-size:14px;color:var(--mute)">كل قلب تكسره +8 ، وهزيمة الوحش +30 . ولازم الضربات تكون في يومين مختلفين 💪</p>`:'<p>ما فيه وحوش الحين 💪</p>'}</div>`})()}
   ${body}
-  ${c.learned>=4?`<button class="m round" id="rd"><span class="ic" style="background:var(--sunL)">⭐</span><span><h3>جولة النجوم</h3><p>٨ أسئلة من الكلمات اللي تحتاج تقويها · الجولة الجاية: ${RMODE[rm]}</p></span><span class="go">${S.cur&&S.cur.id==='round'&&S.cur.day===n?'كمّل':'العب'}</span></button>`:''}
+  ${c.learned>=4?`<button class="m round" id="rd"><span class="ic" style="background:var(--sunL)">⭐</span><span><h3>${monActive().length?'👾 اصطد الوحوش':'⭐ جولة النجوم'}</h3><p>${monActive().length?'أسئلة من وحوشك والكلمات الضعيفة':'٨ أسئلة من الكلمات اللي تحتاج تقويها'} · الجولة الجاية: ${RMODE[rm]}</p></span><span class="go">${S.cur&&S.cur.id==='round'&&S.cur.day===n?'كمّل':'العب'}</span></button>`:''}
   <div class="card"><h4>رحلتك: ٢١ يوم للاختبار${S.streak>1?` · 🔥 ${S.streak} أيام ورا بعض`:''}</h4><div class="path">${Array.from({length:21},(_,i)=>`<i class="${dayDone(i+1)?'ok':i+1===n?'now':''}">${dayDone(i+1)?'✓':i+1}</i>`).join('')}</div></div>
   <div class="card"><h4>أوسمتك</h4><div class="badges">${BADGES.map(b=>`<span class="bd ${b[3](c)?'':'off'}">${b[2]} ${b[1]}</span>`).join('')}</div></div>`;
  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(!b.disabled)startMission(b.dataset.m)});
@@ -310,6 +319,121 @@ function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>1)return 9;let p=
 function arOk(input,w){const n=normAr(input);if(!n)return false;const cands=[WMAP[w]?WMAP[w].ar:'',...(ACC[w]||[])].map(normAr).filter(Boolean).flatMap(c=>c.endsWith('ه')?[c,c.slice(0,-1)+'ات']:[c]);
  return cands.some(c=>n===c||(c.length>=4&&lev(n,c)<=1)||(c.length>=3&&n.includes(c))||(n.length>=3&&c.startsWith(n)&&c.length-n.length<=2))}
 const enOk=(input,w)=>String(input||'').toLowerCase().replace(/[^a-z]/g,'')===w.toLowerCase().replace(/[^a-z]/g,'');
+/* ===== كلمات الأساس (من تحليل تكرار اختبارات 1447 + الكتاب) ===== */
+const BASE=[
+ [['what','وش / ماذا'],['who','مين'],['where','وين'],['when','متى'],['how','كيف'],['why','ليش'],['which','أي واحد'],['many','كثير (ينعد)']],
+ [['answer','إجابة / يجاوب'],['sentence','جملة'],['word','كلمة'],['question','سؤال'],['picture','صورة'],['letter','حرف'],['missing','ناقص'],['correct','صحيح']],
+ [['live','يعيش'],['love','يحب'],['like','يحب / مثل'],['see','يشوف'],['look','ينظر'],['go','يروح'],['come','يجي'],['play','يلعب']],
+ [['eat','ياكل'],['drink','يشرب'],['write','يكتب'],['read','يقرأ'],['make','يسوي / يصنع'],['help','يساعد'],['need','يحتاج'],['want','يبي']],
+ [['with','مع'],['under','تحت'],['on','على'],['in','في'],['from','من'],['between','بين'],['every','كل'],['always','دايمًا']],
+ [['was','كان'],['were','كانوا'],['did','سوّى (ماضي)'],['went','راح'],['bought','اشترى'],['had','كان عنده'],['saw','شاف'],['made','سوّى / صنع']],
+ [['can','يقدر'],['will','راح / سوف'],['may','ممكن'],['might','يمكن'],['should','المفروض'],['must','لازم'],['never','أبدًا'],['sometimes','أحيانًا']],
+ [['friend','صديق'],['family','عائلة'],['school','مدرسة'],['house','بيت'],['job','وظيفة'],['week','أسبوع'],['month','شهر'],['year','سنة']],
+ [['big','كبير'],['small','صغير'],['good','زين'],['new','جديد'],['old','قديم / كبير بالعمر'],['important','مهم'],['healthy','صحي'],['favorite','المفضل']],
+ [['because','لأن'],['but','لكن'],['or','أو'],['then','بعدين'],['about','عن'],['very','جدًا'],['much','كثير (ما ينعد)'],['some','بعض']],
+ [['yesterday','أمس'],['tomorrow','بكرة'],['today','اليوم'],['morning','صباح'],['evening','مساء'],['night','ليل'],['early','بدري'],['last','الماضي / آخر']],
+ [['doctor','دكتور'],['teacher','معلم'],['pilot','طيار'],['engineer','مهندس'],['nurse','ممرض'],['driver','سواق'],['artist','فنان'],['student','طالب']]
+];
+const BMAP={};BASE.forEach((d,i)=>d.forEach(x=>BMAP[x[0]]={w:x[0],ar:x[1],d:i}));
+const LOOK=['life','like','lift','lie','sit','set','sea','she','bee','cut','cat','hat','hot','work','world','her','there','their','three','tree','than','them','want','went','wish','order','sheep','ship','shop','same','came','name','game','take','late','at','it','no','not','now','know','way','won','one','own','out','for','form','four','of','off','to','too','two','by','buy','bag','bug','dog','dig','food','foot','book','cook','wear','here','hear','right','quite','quiet','bed','bad','pen','pan','live','love','will','well','wall','hall','ball','call','sad','said','seen','send','sand'];
+const LOOKPOOL=[...new Set([...LOOK,...Object.keys(BMAP)])];
+function lookAlike(w,n){return LOOKPOOL.filter(x=>x!==w).map(x=>({x,s:lev2(x,w)+(x[0]===w[0]?0:1)+Math.abs(x.length-w.length)*.5})).sort((a,b)=>a.s-b.s||Math.random()-.5).slice(0,8).sort(()=>Math.random()-.5).slice(0,n).map(o=>o.x)}
+function lev2(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+
+/* ===== التوائم المخادعة ===== */
+const TWINS=[
+ {k:'live-love',a:['live','يعيش','🏠'],b:['love','يحب','❤️'],h:['i','o'],s:[['Camels ____ in the desert.','live'],['I ____ my mother.','love'],['Fish ____ in the sea.','live'],['We ____ pizza!','love']]},
+ {k:'sea-see',a:['sea','بحر','🌊'],b:['see','يشوف','👀'],h:['ea','ee'],s:[['An octopus lives in the ____ .','sea'],['I can ____ a bird.','see'],['We swim in the ____ .','sea'],['Can you ____ the camel?','see']]},
+ {k:'where-were',a:['where','وين','📍'],b:['were','كانوا','⏪'],h:['wh','w'],s:[['____ do camels live?','where'],['They ____ at school yesterday.','were'],['____ is my bag?','where'],['We ____ happy.','were']]},
+ {k:'hear-here',a:['hear','يسمع','👂'],b:['here','هنا','📌'],h:['ea','e…e'],s:[['I can ____ the music.','hear'],['Come ____ , please.','here'],['Can you ____ me?','hear'],['My book is ____ .','here']]},
+ {k:'write-right',a:['write','يكتب','✍️'],b:['right','صح / يمين','✅'],h:['wr','r…gh'],s:[['I ____ with a pencil.','write'],['Your answer is ____ .','right'],['Please ____ your name.','write'],['Turn ____ .','right']]},
+ {k:'buy-by',a:['buy','يشتري','🛒'],b:['by','بواسطة / عن طريق','🚌'],h:['uy','y'],s:[['I want to ____ a new bag.','buy'],['Insects are eaten ____ birds.','by'],['We ____ bread every day.','buy'],['I go to school ____ bus.','by']]},
+ {k:'their-there',a:['their','حقهم','👨‍👩‍👦'],b:['there','هناك','👉'],h:['ei','er'],s:[['The birds are in ____ nest.','their'],['Look ____ !','there'],['They love ____ cat.','their'],['____ is a camel.','there']]},
+ {k:'quiet-quite',a:['quiet','هادئ','🤫'],b:['quite','نوعًا ما','〰️'],h:['et','te'],s:[['Be ____ in the library.','quiet'],['The test was ____ easy.','quite'],['The tortoise is a ____ animal.','quiet'],['It is ____ hot today.','quite']]},
+ {k:'wear-where',a:['wear','يلبس','👕'],b:['where','وين','📍'],h:['ea','he'],s:[['I ____ a helmet on my bike.','wear'],['____ is the pharmacy?','where'],['I ____ a jacket in winter.','wear'],['____ do you live?','where']]},
+ {k:'then-than',a:['then','بعدين','➡️'],b:['than','من (للمقارنة)','⚖️'],h:['e','a'],s:[['Eat, ____ sleep.','then'],['A camel is bigger ____ a cat.','than'],['First read, ____ answer.','then'],['An elephant is heavier ____ a dog.','than']]},
+ {k:'from-form',a:['from','من','📦'],b:['form','نموذج / يكوّن','📝'],h:['ro','or'],s:[['I am ____ Saudi Arabia.','from'],['Rearrange the words to ____ a sentence.','form'],['Cheese is made ____ milk.','from'],['Please fill in this ____ .','form']]},
+ {k:'of-off',a:['of','من / حق','🔗'],b:['off','مطفي / يشيل','📴'],h:['f','ff'],s:[['A cup ____ tea.','of'],['Turn ____ the TV.','off'],['One ____ my friends.','of'],['Take ____ your shoes.','off']]}
+];
+
+/* ===== القواعد ===== */
+const GRAM=[
+ null,null,
+ {id:'passive',n:'المبني للمجهول',f:'🔵 الشي + 🟢 is / are + 🟣 الفعل الثالث (eaten, seen, found, made)',ar:'مفرد ← is ، جمع ← are . يعني الشي «يُفعل فيه»',ex:[['Insects are eaten by birds.','الحشرات تُؤكل من الطيور.'],['Cheese is made from milk.','الجبن يُصنع من الحليب.']],
+  no:['Camels are found in the desert.','are found',['Camels','in the desert']],
+  gap:[['Butterflies ____ seen in spring.','are',['is','am']],['Milk ____ used to make cheese.','is',['are','be']],['Eagles ____ found in the mountains.','are',['is','was']]],
+  fix:[['Bread (make) from flour.','is made',['makes','is make']]],
+  brk:[['Camels live in the desert. (make it negative)',"Camels don't live in the desert.",["Camels doesn't live in the desert.",'Camels not live in the desert.']]],
+  o:[['insects','s'],['are','v'],['eaten','v'],['by','p'],['birds','p']]},
+ {id:'where',n:'where + الحاضر البسيط (s)',f:'المكان + is + 🟢 where + جملة … و he / she / it + فعل + s',ar:'where = المكان اللي . ومع المفرد الفعل ياخذ s (lives, flies)',ex:[['The desert is where camels live.','الصحراء هي المكان اللي تعيش فيه الجمال.'],['A camel lives in the desert.','الجمل يعيش في الصحراء.']],
+  no:['The desert is where camels live.','where',['desert','camels']],
+  gap:[['A nest is ____ birds lay their eggs.','where',['who','when']],['The sea is ____ octopuses live.','where',['what','who']],['A camel ____ in the desert.','lives',['live','living']]],
+  fix:[['The tortoise (walk) very slowly.','walks',['walk','walking']]],
+  brk:[['The eagle flies high. (make it negative)',"The eagle doesn't fly high.",["The eagle don't fly high.","The eagle doesn't flies high."]]],
+  o:[['the','s'],['desert','s'],['is','v'],['where','p'],['camels','p'],['live','p']]},
+ {id:'if',n:'If … will',f:'🔵 If + فعل ، 🟢 will + فعل',ar:'إذا شفت If في الجملة ← النتيجة فيها will',ex:[['If you eat too much, you will feel sick.','إذا أكلت كثير، بتتعب.'],['If you take this medicine, you will feel better.','إذا أخذت الدواء، بتتحسن.']],
+  no:['If it rains, we will stay home.','will stay',['it rains','home']],
+  gap:[['If it rains, we ____ stay at home.','will',['are','did']],['If you ____ your hands, they will be clean.','wash',['washed','will wash']],['If you fall over, you ____ hurt your knee.','will',['is','was']]],
+  fix:[['If you study hard, you (pass) the exam.','will pass',['passed','passing']]],
+  brk:[['You will feel better. (ask a question)','Will you feel better?',['You will feel better?','Do you will feel better?']]],
+  o:[['if','p'],['you','s'],['run','v'],['you','s'],['will','v'],['win','v']]},
+ {id:'few',n:'a few / a little',f:'🟢 a few + شي ينعد (eggs) … 🟣 a little + شي ما ينعد (milk, salt)',ar:'تقدر تعدّه؟ ← a few . ما تقدر تعدّه؟ ← a little',ex:[['Add a few eggs.','أضف كم بيضة.'],['Add a little milk.','أضف شوي حليب.']],
+  no:['Add a little milk.','a little',['Add','milk']],
+  gap:[['I need a ____ eggs.','few',['little','much']],['Put a ____ salt.','little',['few','many']],['There are a ____ strawberries.','few',['little','much']]],
+  fix:[['She (eat) cereal every morning.','eats',['eat','eating']]],
+  brk:[['Add a little sugar. (make it negative)',"Don't add sugar.",["Doesn't add sugar.",'Not add sugar.']]],
+  o:[['add','v'],['a','p'],['little','p'],['salt','p']]},
+ {id:'tense',n:'كل يوم ولا الحين؟',f:'كل يوم ← 🟢 plays . الحين now ← 🟣 am / is / are + ing',ar:'كل يوم أو دايم ← الحاضر البسيط . الحين ← is playing',ex:[['He plays football every day.','يلعب كورة كل يوم.'],['He is playing football now.','يلعب كورة الحين.']],
+  no:['He is playing now.','is playing',['He','now']],
+  gap:[['Look! The eagle ____ now.','is flying',['flies','fly']],['I ____ milk every day.','drink',['am drinking','drinks']],['She ____ her homework now.','is doing',['does','do']]],
+  fix:[['Yesterday I (visit) my grandmother.','visited',['visit','visiting']]],
+  brk:[['They are playing. (ask a question)','Are they playing?',['They are playing?','Do they playing?']]],
+  o:[['she','s'],['is','v'],['reading','v'],['a','p'],['book','p']]}
+];
+
+/* ===== ريان يقول ===== */
+const ACT={choose:['✔️','أختار الإجابة'],circle:['⭕','أرسم دائرة'],match:['🔗','أوصّل'],order:['🔀','أرتب الكلمات'],fill:['✏️','أكمل الناقص'],write:['✍️','أكتب الكلمة'],tf:['✅❌','أقول صح أو خطأ'],answer:['💬','أجاوب على السؤال'],brackets:['🧰','أنفذ اللي بين القوسين'],fixverb:['🔧','أصحح الفعل'],underline:['➖','أخط تحت']};
+const CMDS=[['Choose the correct answer','choose'],['Circle the correct word','circle'],['Match the word with the picture','match'],['Rearrange the words to make a sentence','order'],['Fill in the missing letters','fill'],['Complete the sentence','fill'],['Write the word under the picture','write'],['Read then answer True or False','tf'],['Answer the following questions','answer'],['Do as shown between brackets','brackets'],['Correct the verb','fixverb'],['Underline the correct word','underline'],['Complete with words from the box','fill']];
+
+/* ===== monsters, points ===== */
+function monLabel(k){const [t,v]=[k.slice(0,1),k.slice(2)];if(t==='w')return (WMAP[v]?WMAP[v].e+' ':'')+v;if(t==='b')return '🧱 '+v;if(t==='i')return '🎮 '+v.split(' ').slice(0,2).join(' ');if(t==='g'){const g=GRAM.find(x=>x&&x.id===v);return '🧩 '+(g?g.n:v)}if(t==='t'){return '👯 '+v.replace('-',' / ')}return v}
+function monActive(){S.mon=S.mon||{};return Object.entries(S.mon).filter(([k,m])=>!m.beaten)}
+function noteMiss(key){if(!key)return;S.miss=S.miss||{};S.mon=S.mon||{};S.miss[key]=(S.miss[key]||0)+1;
+ const m=S.mon[key];if(m&&!m.beaten){m.h=Math.min(3,m.h+1);return 'الوحش استرجع قلب ❤️'}
+ if(!m&&S.miss[key]>=2){S.mon[key]={h:3,hits:[],since:S.day};return 'طلع لك وحش جديد 👾 اهزمه وتكسب نجوم كثيرة!'}return ''}
+function noteHit(key,fmt){const m=S.mon&&S.mon[key];if(!m||m.beaten)return null;
+ if(m.hits.some(x=>x.d===S.day&&x.f===fmt))return null;
+ {const ds=new Set(m.hits.map(x=>x.d));if(m.h<=1&&ds.size<=1&&(ds.size===0||ds.has(S.day)))return null}
+ m.hits.push({d:S.day,f:fmt});m.h--;let txt='👾 ضربة! −❤️',st=8;
+ if(m.h<=0){const days=new Set(m.hits.map(x=>x.d));if(days.size>=2){m.beaten=S.day;st+=30;txt='💥 هزمت الوحش! +30'}else{m.h=1;txt='👾 باقي ضربة أخيرة… في يوم ثاني!'}}
+ addStars(st);return{txt,st}}
+function mastered(it){
+ if(it.word&&S.words[it.word]){const v=S.words[it.word];if(v.box>=4)return true;if((it.k==='pic'||it.k==='word')&&WMAP[it.word]&&WMAP[it.word].d<S.day)return true}
+ if(it.bw&&S.base&&S.base[it.bw]&&S.base[it.bw].box>=4)return true;
+ if(it.cmd){const c=S.ins&&S.ins[it.cmd];if(c&&c.ok>=3&&!c.miss)return true}
+ if(it.gid){const g=S.gram&&S.gram[it.gid];if(g&&g.ok>=6&&(g.days||[]).length>=2&&!(S.mon&&S.mon['g:'+it.gid]&&!S.mon['g:'+it.gid].beaten))return true}
+ return false}
+const PTS2={pic:1,word:1,ph:1,mean:2,sent:2,ins:2,spell:3,gap:5,fix:5,brk:5,notice:2,tf:3,order:4,typeAr:3,typeEn:4,rec:1,cmd:4,act:1,bh:2,bm:2,twin:4};
+const ptsOf=it=>mastered(it)?0:(PTS2[it.k]||1);
+/* ===== new item builders ===== */
+function qBaseHear(b){return{k:'bh',t:'mc',prompt:'اسمع، وأي كلمة سمعت؟ (ركّز في الحروف)',say:b.w,opts:shuffle([b.w,...lookAlike(b.w,3)]),a:b.w,en:1,bw:b.w,mk:'b:'+b.w,word:'🧱 '+b.w}}
+function qBaseMean(b){const pool=Object.values(BMAP).filter(x=>x.w!==b.w&&x.ar!==b.ar);return{k:'bm',t:'mc',np:1,prompt:'وش معنى الكلمة؟',showEn:b.w,opts:shuffle([b.ar,...shuffle(pool).slice(0,3).map(x=>x.ar)]),a:b.ar,ar:1,bw:b.w,mk:'b:'+b.w,word:'🧱 '+b.w,nm:b.w}}
+function qTwin(T,s){const opts=[T.a[0],T.b[0]];return{k:'twin',t:'mc',ins:['Choose the correct word','اختر الكلمة الصحيحة'],showEn:s[0],small:1,read:1,opts,keep:1,a:s[1],en:1,mk:'t:'+T.k,word:'👯 '+T.k}}
+function qCmd(c){const [en,act]=c;const others=shuffle(Object.keys(ACT).filter(x=>x!==act)).slice(0,2);const lab=x=>ACT[x][0]+' '+ACT[x][1];
+ return{k:'cmd',t:'mc',prompt:'ريان يقول! 🎮 وش المطلوب منك؟',showEn:en,small:1,opts:shuffle([act,...others].map(lab)),a:lab(act),ar:1,cmd:en,mk:'i:'+en,word:en,nm:en}}
+function qAct(kind){if(kind==='circle'){const ws=shuffle(ALLW.filter(w=>WMAP[w.w].d<=S.day)).slice(0,3);const t=ws[0];return{k:'act',t:'mc',ins:['Circle the '+t.w,'ضع دائرة حول '+t.ar],ring:1,opts:shuffle(ws.map(w=>w.e)),a:t.e,pic:1,word:'⭕ '+t.w}}
+ const s=rnd(ALLW.filter(w=>WMAP[w.w].d<=S.day&&!w.w.includes(' ')));const words=s.s.replace(/[.!?]/g,'').split(' ');const target=words.find(x=>x.toLowerCase().startsWith(s.w))||words[words.length-1];
+ return{k:'act',t:'mc',ins:['Underline the word: '+s.w,'خط تحت الكلمة: '+s.ar],uline:1,opts:words,keep:1,a:target,en:1,word:'➖ '+s.w}}
+function qGram(G,kind,x){
+ if(kind==='gap')return{k:'gap',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],tip:G.ar,showEn:x[0],small:1,read:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,gid:G.id,mk:'g:'+G.id,word:'🧩 '+G.n};
+ if(kind==='fix')return{k:'fix',t:'mc',ins:['Correct the verb','صحّح الفعل اللي بين القوسين'],showEn:x[0],small:1,read:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,gid:G.id,mk:'g:'+G.id,word:'🧩 '+G.n};
+ if(kind==='brk'){const m=x[0].match(/^(.*)\((.*)\)\s*$/);const hint=/negative/.test(m[2])?'حوّلها نفي':/question/.test(m[2])?'حوّلها سؤال':'نفّذ المطلوب';return{k:'brk',t:'mc',ins:['Do as shown between brackets','نفّذ المطلوب بين القوسين: '+hint],showEn:x[0],small:1,read:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,gid:G.id,mk:'g:'+G.id,word:'🧩 '+G.n}}
+ if(kind==='no')return{k:'notice',t:'mc',prompt:'لاحظ 👀 وين القاعدة في الجملة؟',showEn:x[0],small:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,gid:G.id,word:'🧩 '+G.n};
+ if(kind==='o'){const it=qOrder(x);it.gid=G.id;it.mk='g:'+G.id;return it}}
+const gramOf=n=>{for(let i=Math.min(n,GRAM.length)-1;i>=0;i--)if(GRAM[i])return GRAM[i];return null};
+const twinOf=n=>TWINS[Math.max(0,Math.min(n-3,TWINS.length-1))];
+const baseOf=n=>BASE[Math.max(0,Math.min(n-3,BASE.length-1))].map(x=>BMAP[x[0]]);
+
 const others=(w,k,n,pool)=>{const base=(pool||ALLW).filter(x=>x.w!==w.w&&x[k]!==w[k]);const same=shuffle(base.filter(x=>CAT[x.w]===CAT[w.w]));const rest=shuffle(base.filter(x=>CAT[x.w]!==CAT[w.w]));return [...same,...rest].slice(0,n).map(x=>x[k])};
 function qPic(w){return{k:'pic',t:'mc',lbl:w.w,say:w.w,prompt:'اسمع الكلمة، واختر صورتها',opts:shuffle([w.e,...others(w,'e',3)]),a:w.e,pic:1,word:w.w}}
 function qWord(w){return{k:'word',t:'mc',prompt:'وش اسم هذي الصورة بالإنجليزي؟',show:w.e,showPic:1,opts:shuffle([w.w,...others(w,'w',3)]),a:w.w,en:1,word:w.w}}
@@ -331,9 +455,16 @@ const LETTERS=[['G','GJQC'],['J','JGYQ'],['E','EIYA'],['I','IEYA'],['Y','YIEW'],
 const canSent=w=>!w.w.includes(' ')&&new RegExp('\\b'+w.w,'i').test(w.s);
 const npQ=(w,n)=>{const fs=[qMean,x=>qSpell(x,1),qTypeAr];if(canSent(w))fs.push(qSent);return rnd(fs)(w)};
 function insPair(a,b){return [a,b].map(x=>({k:'ins',t:'mc',prompt:'هذا الأمر وش المطلوب فيه؟',showEn:x[0],small:1,opts:shuffle([a[1],b[1]]),a:x[1],ar:1,word:x[0]}))}
-function build(id){
+function monItem(key){const t=key[0],v=key.slice(2);
+ if(t==='w'&&WMAP[v]){const w=WMAP[v];const fs=[qMean,x=>qSpell(x,1),qTypeAr,qPic];if(S.day>=4)fs.push(qTypeEn);if(canSent(w))fs.push(qSent);return rnd(fs)(w)}
+ if(t==='b'&&BMAP[v])return rnd([qBaseHear,qBaseMean])(BMAP[v]);
+ if(t==='i'){const c=CMDS.find(x=>x[0]===v);return c?qCmd(c):qInsAr([v,(DAYS.flatMap(d=>d.ins).find(x=>x[0]===v)||[v,v])[1]])}
+ if(t==='g'){const G=GRAM.find(x=>x&&x.id===v);if(G){const k=rnd(['gap','gap','fix','brk']);return qGram(G,k,rnd(G[k]))}}
+ if(t==='t'){const T=TWINS.find(x=>x.k===v);if(T)return qTwin(T,rnd(T.s))}
+ return null}
+function build0(id){
  const n=S.day,D=DAYS[Math.min(n,DAYS.length)-1],ws=D.w.map(x=>WMAP[x[0]]);
- if(id==='quiz'){const P=DAYS[n-2],pw=shuffle(P.w.map(x=>WMAP[x[0]]));const f=[qPic,qWord,qMean,x=>qSpell(x,1)];return shuffle([...pw.map((w,i)=>f[i%4](w)),qInsAr(P.ins[0]),qInsEn(P.ins[1])])}
+ if(id==='quiz'){const P=DAYS[Math.min(n-1,DAYS.length)-1],pw=shuffle(P.w.map(x=>WMAP[x[0]]));const f=[qPic,qWord,qMean,x=>qSpell(x,1)];return shuffle([...pw.map((w,i)=>f[i%4](w)),qInsAr(P.ins[0]),qInsEn(P.ins[1])])}
  if(id==='words1'||id==='words2'){
   const g=id==='words1'?ws.slice(0,4):ws.slice(4);const tw=w=>n>=4?qTypeEn(w):qTypeAr(w);
   const seq=w=>[{t:'learn',w},qRec(w),tw(w)];
@@ -344,31 +475,51 @@ function build(id){
   const ent=Object.entries(S.words).filter(([w])=>WMAP[w]&&WMAP[w].d<n-1);
   let due=ent.filter(([w,v])=>v.due<=n).sort((a,b)=>(a[1].box-b[1].box)||((b[1].miss||0)-(a[1].miss||0)));
   if(due.length<8)due=due.concat(ent.filter(x=>!due.includes(x)).sort((a,b)=>a[1].box-b[1].box).slice(0,8-due.length));
-  const list=due.slice(0,14).map(([w])=>WMAP[w]);if(!list.length)return [{t:'intro',ic:'✅',h:'ما فيه مراجعة اليوم',p:'كل كلماتك ثابتة. كفو!'}];
+  const list=due.slice(0,12).map(([w])=>WMAP[w]);
   const fmt=n>=4?[qTypeEn,qMean,x=>qSpell(x,1),qTypeAr]:[qTypeAr,qMean,x=>qSpell(x,1),qSent];
   const items=list.map((w,i)=>{let f=fmt[i%fmt.length];if(f===qSent&&!canSent(w))f=qMean;return f(w)});
-  return [...items,...list.slice(0,2).map(qRec)];
+  const bd=Object.entries(S.base||{}).filter(([w,v])=>BMAP[w]&&v.due<=n&&v.d0<n).sort((a,b)=>a[1].box-b[1].box).slice(0,3).map(([w])=>rnd([qBaseHear,qBaseMean])(BMAP[w]));
+  const all=[...items,...bd];if(!all.length)return [{t:'intro',ic:'✅',h:'ما فيه مراجعة اليوم',p:'كل كلماتك ثابتة. كفو!'}];
+  return [...shuffle(all),...list.slice(0,2).map(qRec)];
  }
- if(id==='skill'){const lt=n>1?[{t:'intro',ic:'🔠',h:'تحمية الحروف',p:'G و J … E و I و Y … ركّز في الاسم'},...shuffle(LETTERS).slice(0,3).map(p=>qPh(p,'أسماء الحروف'))]:[];
+ if(id==='base'){
+  const B=baseOf(n),T=twinOf(n);const L=b=>({t:'learnB',b});
+  return [...B.slice(0,4).map(L),...shuffle(B.slice(0,4)).map(qBaseHear),...B.slice(4).map(L),...shuffle(B.slice(4)).map(qBaseHear),...shuffle(B).slice(0,4).map(qBaseMean),
+   {t:'twinCard',T},...shuffle(T.s).slice(0,3).map(s=>qTwin(T,s))];
+ }
+ if(id==='gram'){
+  const G=gramOf(n);if(!G)return [{t:'intro',ic:'🧩',h:'القواعد تبدأ بكرة',p:''}];
+  const prev=GRAM.filter(x=>x&&x!==G&&GRAM.indexOf(x)<n);const rv=prev.length?[qGram(rnd(prev),'gap',rnd(rnd(prev).gap))]:[];
+  return [{t:'gramCard',G},qGram(G,'no',G.no),...shuffle(G.gap).map(x=>qGram(G,'gap',x)),qGram(G,'fix',G.fix[0]),qGram(G,'brk',G.brk[0]),qGram(G,'o',G.o),...rv];
+ }
+ if(id==='skill'){
+  const lt=n>1&&n<=7?[{t:'intro',ic:'🔠',h:'تحمية الحروف',p:'G و J … E و I و Y … ركّز في الاسم'},...shuffle(LETTERS).slice(0,2).map(p=>qPh(p,'أسماء الحروف'))]:[];
   const C=['Choose the correct answer','اختر الإجابة الصحيحة'],R=['Circle the correct word','ضع دائرة حول الكلمة الصحيحة'];
   const ct=(n===2||n===7)?[{t:'contrast'},...insPair(C,R)]:[];
-  return [...lt,...ct,{t:'learnIns',x:D.ins[0]},{t:'learnIns',x:D.ins[1]},qInsAr(D.ins[0]),qInsAr(D.ins[1]),qInsEn(D.ins[0]),{t:'intro',ic:'👂',h:'تحدي السمع',p:'اليوم نتدرب على: '+D.ph.n+' — اضغط 🔊 واسمع زين قبل ما تختار'},...shuffle(D.ph.it.map(p=>qPh(p,D.ph.n)))]}
+  const today=D.ins.map(x=>CMDS.find(c=>c[0]===x[0])||[x[0],'choose']);
+  const weak=CMDS.filter(c=>!today.includes(c)).sort((a,b)=>{const A=(S.ins||{})[a[0]]||{},B2=(S.ins||{})[b[0]]||{};return ((B2.miss||0)-(A.miss||0))||((A.ok||0)-(B2.ok||0))||Math.random()-.5}).slice(0,3);
+  const ph=n<=2?D.ph.it:shuffle(D.ph.it).slice(0,4);
+  return [...lt,...ct,{t:'learnIns',x:D.ins[0]},{t:'learnIns',x:D.ins[1]},{t:'intro',ic:'🎮',h:'ريان يقول!',p:'يطلع لك أمر بالإنجليزي… اختر وش المطلوب منك تسويه'},...shuffle([...today,...weak]).map(qCmd),qAct('circle'),qAct('underline'),
+   {t:'intro',ic:'👂',h:'تحدي السمع',p:'اليوم نتدرب على: '+D.ph.n+' — اضغط 🔊 واسمع زين قبل ما تختار'},...shuffle(ph.map(p=>qPh(p,D.ph.n)))];
+ }
  if(id==='exam'){
   const due=Object.entries(S.words).filter(([w,v])=>v.due<=n&&WMAP[w]&&WMAP[w].d<n).map(([w])=>WMAP[w]);
-  const rev=shuffle(due).slice(0,3).map(w=>rnd([qPic,qWord,x=>qSpell(x,1)])(w));
-  return [...D.g.it.map(g=>qGap(g,D.g.tip)),qOrder(D.o),...D.tf.map(qTF),...shuffle(ws).slice(0,2).map(qSpell),...shuffle(ws.filter(canSent)).slice(0,2).map(qSent),...(n>=4?shuffle(ws).slice(0,1).map(qTypeEn):[]),...rev];
+  const rev=shuffle(due).slice(0,2).map(w=>rnd([qPic,qWord,x=>qSpell(x,1)])(w));const sh=shuffle(ws);
+  const gs=D.g.it.map(g=>{const it=qGap(g,D.g.tip);it.read=1;return it});const tfs=D.tf.map(t=>{const it=qTF(t);it.read=1;return it});const ss=shuffle(ws.filter(canSent)).slice(0,2).map(w=>{const it=qSent(w);it.read=1;return it});
+  return [...gs,qOrder(D.o),...tfs,qSpell(sh[0]),qSpell(sh[1]),...ss,...(n>=4?[qTypeEn(sh[2])]:[]),qMean(sh[3]),qTypeAr(sh[4]),qInsAr(rnd(D.ins)),...rev];
  }
  if(id==='challenge'){const sh=shuffle(ws);const s=shuffle(ws.filter(canSent));
   return shuffle([qMean(sh[0]),qTypeAr(sh[1]),qSpell(sh[2],1),n>=4?qTypeEn(sh[3]):qSpell(sh[3],1),s[0]?qSent(s[0]):qMean(sh[4]),qInsAr(rnd(D.ins)),qGap(rnd(D.g.it)),qTF(rnd(D.tf))])}
  if(id==='round'){
+  const ms=shuffle(monActive().map(x=>x[0])).slice(0,6).map(monItem).filter(Boolean);
   const L=Object.entries(S.words).filter(([w])=>WMAP[w]);const bag=[];
   L.forEach(([w,v])=>{const k=v.box>=4?1:v.box===3?2:v.box===2?3:5;for(let i=0;i<k;i++)bag.push(w)});
-  const pick=[];for(const w of shuffle(bag)){if(!pick.includes(w))pick.push(w);if(pick.length>=7)break}
-  const items=pick.map(w=>{const x=WMAP[w];const fs=[qPic,qWord,qMean,x=>qSpell(x,1),qTypeAr];if(n>=4)fs.push(qTypeEn);if(canSent(x))fs.push(qSent);return rnd(fs)(x)});
-  const seen=DAYS.slice(0,Math.min(n,DAYS.length));const gs=seen.flatMap(d=>d.g.it);if(gs.length)items.push(qGap(rnd(gs)));
-  return shuffle(items);
+  const pick=[];for(const w of shuffle(bag)){if(!pick.includes(w)&&!(S.mon&&S.mon['w:'+w]&&!S.mon['w:'+w].beaten))pick.push(w);if(pick.length>=Math.max(2,8-ms.length))break}
+  const items=pick.map(w=>{const x=WMAP[w];const fs=[qMean,x=>qSpell(x,1),qTypeAr];if(n>=4)fs.push(qTypeEn);if(canSent(x))fs.push(qSent);return rnd(fs)(x)});
+  return shuffle([...ms,...items]);
  }
 }
+function build(id){const items=build0(id)||[];items.forEach(it=>{if(it.mk)return;if(it.word&&WMAP[it.word])it.mk='w:'+it.word;else if(it.k==='ins'&&it.word)it.mk='i:'+it.word});return items}
 
 /* ================= mission runner ================= */
 let M=null;
@@ -386,7 +537,7 @@ function exitMission(){try{speechSynthesis.cancel()}catch(e){}stopMic();
  if(M){if(M.lock){M.i++}snap()}M=null;save(true);home();toast('انحفظ مكانك 👍 كمّل متى ما تبي')}
 window.addEventListener('popstate',()=>{if(M)exitMission()});
 function addNav(){
- if(!M)return;const prev=M.items[M.i-1];const canPrev=prev&&['learn','learnIns','intro','contrast'].includes(prev.t)&&!M.lock&&!['rec','type'].includes((M.items[M.i]||{}).t);
+ if(!M)return;const prev=M.items[M.i-1];const canPrev=prev&&['learn','learnIns','intro','contrast','learnB','twinCard','gramCard'].includes(prev.t)&&!M.lock&&!['rec','type'].includes((M.items[M.i]||{}).t);
  const d=document.createElement('div');d.className='nav';
  d.innerHTML=`<button id="ex">✕ للرئيسية</button>${canPrev?'<button id="pv">→ السابق</button>':''}`;
  app.prepend(d);
@@ -408,6 +559,9 @@ function next(){
  if(it.t==='learn')showLearn(it);
  else if(it.t==='learnIns')showLearnIns(it);
  else if(it.t==='rec')showRec(it);
+ else if(it.t==='learnB')showLearnB(it);
+ else if(it.t==='twinCard')showTwinCard(it);
+ else if(it.t==='gramCard')showGramCard(it);
  else if(it.t==='contrast')showContrast();
  else if(it.t==='intro'){app.innerHTML=`<div class="card cel">${prog()}<div class="pic">${it.ic}</div><h2>${esc(it.h)}</h2><p>${esc(it.p)}</p><button class="next" id="nx">يلا!</button></div>`;$('#nx').onclick=()=>{M.i++;next()}}
  else showQ(it);
@@ -455,6 +609,41 @@ function showRec(it){
    $('#rb').onclick=()=>{if(done<3){mark();speak(w.w)}}}};
  $('#nx').onclick=()=>{if(M.mode==='new'&&!it._done){it._done=1;addStars(1)}M.i++;next()};
 }
+function showLearnB(it){
+ const b=it.b;S.base=S.base||{};
+ app.innerHTML=`<div class="card learn">${prog()}<p class="q">كلمة أساس 🧱 <span style="color:var(--mute);font-size:15px">(تجي في جمل كثيرة)</span></p><div class="word en" style="font-size:54px;margin-top:10px">${spellCol(b.w)}</div><div class="ar">${esc(b.ar)}</div>
+  <button class="say" id="sp" style="margin-top:12px">🔊 اسمعها</button><p style="color:var(--mute);font-size:15px">ركّز في حروفها واحد واحد 👀</p>
+  <button class="next" id="nx">حفظتها ✓</button></div>`;
+ speak(b.w);$('#sp').onclick=()=>speak(b.w);
+ $('#nx').onclick=()=>{if(!S.base[b.w])S.base[b.w]={box:1,due:S.day+1,d0:S.day};M.i++;next()};
+}
+const spellCol=w=>[...w].map((c,i)=>`<span style="color:${['#3b82c4','#2fa596','#8e8ce6','#e8954a'][i%4]}">${esc(c)}</span>`).join('');
+function showTwinCard(it){
+ const T=it.T;const hl=(w,h)=>esc(w).replace(h,`<b style="color:#e8954a;font-size:1.25em;text-decoration:underline">${h}</b>`);
+ app.innerHTML=`<div class="card learn">${prog()}<p class="q">توأم مخادع 👯 انتبه للفرق!</p>
+  <div class="cmp"><div><div class="pic" style="font-size:56px">${T.a[2]}</div><div class="word en" style="font-size:34px">${hl(T.a[0],T.h[0])}</div><div class="ar">${esc(T.a[1])}</div><button class="mini" id="s1">🔊</button></div>
+  <div><div class="pic" style="font-size:56px">${T.b[2]}</div><div class="word en" style="font-size:34px">${hl(T.b[0],T.h[1])}</div><div class="ar">${esc(T.b[1])}</div><button class="mini" id="s2">🔊</button></div></div>
+  <p style="color:var(--mute)">شكلهم قريب، بس حرف واحد يغيّر المعنى كله. اقرأ كل حرف 👆</p><button class="next" id="nx">فهمت الفرق ✓</button></div>`;
+ $('#s1').onclick=()=>speak(T.a[0]);$('#s2').onclick=()=>speak(T.b[0]);$('#nx').onclick=()=>{M.i++;next()};
+}
+function showGramCard(it){
+ const G=it.G;
+ app.innerHTML=`<div class="card learn">${prog()}<p class="q">قاعدة اليوم 🧩</p><h2 style="margin:4px 0 10px">${esc(G.n)}</h2>
+  <div class="formula">${esc(G.f)}</div><p style="font-size:18px">${esc(G.ar)}</p>
+  ${G.ex.map((x,k)=>`<div class="sent en" style="margin-top:10px">${tapEn(x[0])}</div><div class="row2"><button class="mini" data-s="${k}">🔊 اسمع</button><button class="mini" data-m="${k}">🤔 المعنى</button></div><div class="mean" id="gm${k}" hidden>${esc(x[1])}</div>`).join('')}
+  <button class="next" id="nx">فهمت القاعدة ✓</button></div>`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>speak(G.ex[+b.dataset.s][0],.75));
+ app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$('#gm'+b.dataset.m).hidden=false;b.remove()});
+ $('#nx').onclick=()=>{M.i++;next()};
+}
+/* finger reading: words light up one by one */
+function fingerRead(it,done){
+ const sp=[...document.querySelectorAll('.big .w')];if(!sp.length){done();return}
+ let i=0;const step=()=>{if(!M||!sp[0].isConnected)return;sp.forEach(s=>s.classList.remove('hl'));if(i>=sp.length){done();return}
+  const s=sp[i];s.classList.add('hl');if(s.dataset.say)speak(s.dataset.say,.85);i++;setTimeout(step,Math.max(550,(s.dataset.say||'').length*110+420))};
+ step();
+}
+
 function showLearn(it){
  const w=it.w;
  app.innerHTML=`<div class="card learn">${prog()}<p class="q">كلمة جديدة ✨</p><div class="pic pop">${w.e}</div><div class="word en">${esc(w.w)}</div><div class="ar">${esc(w.ar)}</div>
@@ -482,18 +671,22 @@ function showQ(it){
  if(it.tip)h+=`<div class="tip">💡 ${esc(it.tip)}</div>`;
  if(it.prompt)h+=`<p class="q">${esc(it.prompt)}</p>`;
  if(it.showPic)h+=`<div class="pic">${it.show}</div>`;
- if(it.showEn)h+=`<div class="big ${it.small?'s':''} en">${tapEn(it.showEn,[it.word||'',it.a||''])}</div>`;
+ if(it.showEn)h+=`<div class="big ${it.small?'s':''} en">${tapEn(it.showEn,[it.word||'',it.a||'',it.nm||''])}</div>`;
+ if(it.read&&it.showEn)h+=`<button class="mini fr" id="fr">👆 اقرأ معي</button>`;
  if(it.say)h+=`<button class="say" id="sp">🔊 اسمع</button>`;
  if(it.t==='order'){
   h+=`<div class="leg"><span class="r-s">مين؟</span><span class="r-v">يسوي إيش؟</span><span class="r-p">الباقي</span></div><div class="slot"><div class="tiles" id="dst"></div></div><div class="tiles" id="src"></div><button class="next" id="ok">تأكيد</button>`;
  }else if(it.t==='type'){
   h+=`${it.hint?`<p style="text-align:center;color:var(--mute);margin:-6px 0 10px">(${esc(it.hint)})</p>`:''}<input class="inp" id="ti" ${it.k==='typeEn'?'dir="ltr" lang="en" autocapitalize="off" placeholder="type here"':'dir="rtl" lang="ar" placeholder="اكتب هنا"'} autocomplete="off" autocorrect="off" spellcheck="false"><button class="next" id="ok">تحقق ✓</button>`;
  }else{
-  h+=`<div class="opts" id="opts">${o.map((x,j)=>`<button class="opt ${it.pic?'p':''} ${it.ar?'ar':'en'}" data-j="${j}">${esc(x)}</button>`).join('')}</div>`;
+  h+=`<div class="opts ${it.uline?'uopts':''}" id="opts">${o.map((x,j)=>`<button class="opt ${it.pic?'p':''} ${it.ar?'ar':'en'} ${it.uline?'u':''}" data-j="${j}">${esc(x)}</button>`).join('')}</div>`;
  }
  h+=`<div id="fbx"></div><div class="dkw" id="dkw"><p>ريان، أنت أقوى من هذا الزر 💪 لا تضغطه إلا إذا كنت متأكد إنك ما تعرف</p><button class="dk" id="dk" disabled>ما أعرف (٤)</button></div></div>`;
  app.innerHTML=h;
  if(it.say){speak(it.say);$('#sp').onclick=()=>speak(it.say)}
+ if(it.read&&it.showEn){const op=$('#opts');const auto=S.day<=7&&!it._readDone;
+  const run=(hide)=>{if(hide&&op)op.style.visibility='hidden';fingerRead(it,()=>{it._readDone=1;if(op)op.style.visibility='visible'})};
+  $('#fr').onclick=()=>run(false);if(auto){if(op)op.style.visibility='hidden';setTimeout(()=>run(true),250)}}
  // don't-know countdown
  const t0=performance.now();let left=4;const dk=$('#dk');const ar=['٠','١','٢','٣','٤'];
  const iv=setInterval(()=>{left--;if(!dk.isConnected)return clearInterval(iv);if(left<=0){clearInterval(iv);dk.disabled=false;dk.textContent='ما أعرف'}else dk.textContent='ما أعرف ('+ar[left]+')'},1000);
@@ -522,24 +715,36 @@ function judge(v,it,btn,sec){
  const first=it._ok===undefined&&!it._again;
  if(first){M.t++;if(ok)M.c++}
  it._ok=ok;
- let gain=0;
+ let gain=0;const extra=[];
  const wv=it.word&&S.words[it.word];
  if(ok&&first){
-  if(M.mode==='new'){gain=PTS[it.k]||1;addStars(gain)}
-  else if(M.mode==='round'&&M.rm>0&&(sec||9)>=1.2){gain=wv&&wv.box>=4?1:(PTS[it.k]||1);M.rp+=gain}
+  const p=ptsOf(it);
+  if(M.mode==='new'){gain=p;addStars(gain)}
+  else if(M.mode==='round'&&M.rm>0&&(sec||9)>=1.2){gain=p;M.rp+=gain}
+ }
+ // monsters
+ if(M.mode!=='redo'&&it.mk&&first){
+  if(ok){const h=noteHit(it.mk,it.k);if(h){extra.push(h.txt+' +'+h.st+' ⭐')}}
+  else{const t=noteMiss(it.mk);if(t)extra.push(t)}
  }
  if(ok){M.run++;S.best=Math.max(S.best||0,M.run)}
- else{M.run=0;if(first)M.wrong.push(it.word||it.a);if(!it._again&&!M.retry.has(M.i)){M.retry.add(M.i);const copy=Object.assign({},it);delete copy._ok;delete copy._sh;copy._again=1;M.items.push(copy)}}
- // word strength: grows once per day, only in recall-type missions
- if(wv&&first){if(ok){if(['quiz','exam','challenge','round','review'].includes(M.id)&&wv.last!==S.day){wv.box=Math.min(5,(wv.box||1)+1);wv.last=S.day}}else{wv.box=1;wv.miss=(wv.miss||0)+1}wv.due=S.day+[1,1,2,4,7,7][wv.box]}
+ else{M.run=0;if(first)M.wrong.push(it.word||it.a);if(!it._again&&!M.retry.has(M.i)){M.retry.add(M.i);const copy=Object.assign({},it);delete copy._ok;delete copy._sh;delete copy._readDone;copy._again=1;M.items.push(copy)}}
+ // strength tracking (once per day, recall missions only)
+ const recall=['quiz','exam','challenge','round','review','base','gram','skill'].includes(M.id);
+ if(wv&&first){if(ok){if(recall&&M.id!=='base'&&wv.last!==S.day){wv.box=Math.min(5,(wv.box||1)+1);wv.last=S.day}}else{wv.box=1;wv.miss=(wv.miss||0)+1}wv.due=S.day+[1,1,2,4,7,7][wv.box]}
+ if(it.bw&&first){S.base=S.base||{};const bv=S.base[it.bw]||(S.base[it.bw]={box:1,due:S.day+1,d0:S.day});if(ok){if(bv.last!==S.day&&bv.d0<S.day){bv.box=Math.min(5,bv.box+1);bv.last=S.day}}else{bv.box=1;bv.miss=(bv.miss||0)+1}bv.due=S.day+[1,1,2,4,7,7][bv.box]}
+ if(it.cmd&&first){S.ins=S.ins||{};const c=S.ins[it.cmd]||(S.ins[it.cmd]={ok:0,miss:0});if(ok)c.ok++;else{c.miss++;c.ok=0}}
+ if(it.gid&&first){S.gram=S.gram||{};const g=S.gram[it.gid]||(S.gram[it.gid]={ok:0,miss:0,days:[]});if(ok){g.ok++;if(!g.days.includes(S.day))g.days.push(S.day)}else{g.miss++}}
  if(btn)btn.classList.add(ok?'ok':'no');
+ if(btn&&ok&&it.ring)btn.classList.add('ring');if(btn&&ok&&it.uline)btn.classList.add('ul');
  if(!ok&&it.t!=='order'){const right=[...document.querySelectorAll('.opt')].find(b=>it.opts[+b.dataset.j]===it.a);if(right)right.classList.add('ok')}
  tone(ok);
  const msg=ok?(STREAK[M.run]||rnd(GOOD)):rnd(SOFT);
- const ans=it.k==='typeAr'?`<b>${esc(it.a)}</b>`:`<span class="en">${esc(it.a)}</span>`;
+ const ans=it.ar?`<b>${esc(it.a)}</b>`:`<span class="en">${esc(it.a)}</span>`;
  const typed=it.t==='type'&&v?`<div style="font-size:16px;margin-top:4px">كتبت: <span ${it.k==='typeEn'?'class="en"':''}>${esc(v)}</span>${ok&&it.k==='typeAr'?' — المعنى: '+esc(it.a):''}</div>`:'';
- $('#fbx').innerHTML=`<div class="fb ${ok?'ok':'no'} pop">${ok?'':'الصح: '+ans+' · '}${esc(msg)}${gain?` <span class="gain">+${gain} ⭐</span>`:''}${typed}</div><button class="next" id="nx">${M.i+1>=M.items.length?'خلّص 🎉':'التالي'}</button>`;
- $('#dkw').remove();
+ const zero=ok&&first&&M.mode==='new'&&gain===0&&!extra.length?'<div style="font-size:14px;color:var(--mute);margin-top:4px">هذي صارت سهلة عليك، نقاطها صفر 😎 النجوم الكبيرة عند الوحوش 👾</div>':'';
+ $('#fbx').innerHTML=`<div class="fb ${ok?'ok':'no'} pop">${ok?'':'الصح: '+ans+' · '}${esc(msg)}${gain?` <span class="gain">+${gain} ⭐</span>`:''}${extra.map(x=>`<div class="monx">${esc(x)}</div>`).join('')}${typed}${zero}</div><button class="next" id="nx">${M.i+1>=M.items.length?'خلّص 🎉':'التالي'}</button>`;
+ const dk=$('#dkw');if(dk)dk.remove();
  if(!ok&&/^[A-Za-z]/.test(it.a))speak(it.a);
  $('#nx').onclick=()=>{M.lock=false;M.i++;next()};
  save(false);
