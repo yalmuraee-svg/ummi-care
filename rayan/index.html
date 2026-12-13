@@ -254,7 +254,7 @@ function roundMode(){const r=roundsToday();return r<2?1:r<4?.5:0}
 const RMODE={1:'نقاط كاملة',0.5:'نص النقاط',0:'تدريب بدون نقاط (رجع بكرة للنقاط الكاملة)'};
 
 /* ================= home ================= */
-function migrate(){if(!S.lastDone){const ds=Object.entries(S.days||{}).filter(([k,d])=>d.done&&d.date).sort((a,b)=>a[0]-b[0]);if(ds.length){S.lastDone=ds[ds.length-1][1].date;S.streak=S.streak||1}}}
+function migrate(){if(S.noMic)delete S.noMic;if(!S.lastDone){const ds=Object.entries(S.days||{}).filter(([k,d])=>d.done&&d.date).sort((a,b)=>a[0]-b[0]);if(ds.length){S.lastDone=ds[ds.length-1][1].date;S.streak=S.streak||1}}}
 function home(){
  migrate();setStars();$('#tt').innerHTML='ريان والإنجليزي<small>خطة الاختبار المركزي</small>';
  if(!TOK){app.innerHTML=`<div class="card"><h2>الرابط ناقص</h2><p>افتح التطبيق من الرابط الكامل اللي أرسله أبوك.</p></div>`;return}
@@ -436,7 +436,7 @@ async function recordOnce(ms){const s=await getMic();const types=['audio/webm;co
  return new Promise((res,rej)=>{mr.onstop=()=>res(new Blob(ch,{type:mr.mimeType||mime||'audio/webm'}));mr.onerror=rej;mr.start();setTimeout(()=>{if(mr.state!=='inactive')mr.stop()},ms)})}
 const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]||'');f.readAsDataURL(blob)});
 function showRec(it){
- const w=it.w;let done=0,last=null;const noMic=!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)||S.noMic;
+ const w=it.w;let done=0,last=null;const noMic=!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)||window._noMic;
  app.innerHTML=`<div class="card learn">${prog()}<p class="q">${noMic?'قلها بصوت عالي ٣ مرات 🗣️':'سجّل نطقك ٣ مرات 🎙️'}</p><div class="pic" style="font-size:80px">${w.e}</div><div class="word en">${esc(w.w)}</div>
   <button class="say" id="sp" style="margin-top:10px">🔊 اسمع الصح أول</button>
   <div class="dots" id="dots"><i></i><i></i><i></i></div>
@@ -451,7 +451,7 @@ function showRec(it){
   try{rb.disabled=true;rb.textContent='🔴 قلها الحين…';last=await recordOnce(2200);rb.textContent='🎙️ مرة ثانية';rb.disabled=false;$('#pb').hidden=false;
    const u=URL.createObjectURL(last);const a=new Audio(u);a.play().catch(()=>{});$('#me').onclick=()=>new Audio(u).play().catch(()=>{});mark();
    if(done>=3&&M.mode==='new'&&last.size<140000){b64(last).then(b=>{if(b)queue({fn:'audio',d:S.day,w:w.w,m:(last.type||'audio/webm').split(';')[0],b})})}}
-  catch(e){S.noMic=true;rb.disabled=false;rb.textContent='🗣️ قلتها';$('#rs').textContent='ما قدرنا نستخدم المايك، قلها بصوت عالي واضغط الزر';$('.q').textContent='قلها بصوت عالي ٣ مرات 🗣️';
+  catch(e){window._noMic=true;window._micErr=String(e&&e.name||e);rb.disabled=false;rb.textContent='🗣️ قلتها';$('#rs').textContent='ما قدرنا نستخدم المايك، قلها بصوت عالي واضغط الزر';$('.q').textContent='قلها بصوت عالي ٣ مرات 🗣️';
    $('#rb').onclick=()=>{if(done<3){mark();speak(w.w)}}}};
  $('#nx').onclick=()=>{if(M.mode==='new'&&!it._done){it._done=1;addStars(1)}M.i++;next()};
 }
@@ -566,7 +566,7 @@ function finishMission(){
   }
  }else{lines.push('هذي إعادة للتدريب، بدون نقاط 👍')}
  save(true);setStars();
- queue({kind:id==='quiz'?'quiz':'lesson',p:{day:n,mission:id,mode:M.mode,title:MINFO[id][0],correct:M.c,total:M.t,pct,dk:M.dk,wrong:M.wrong,earned,minutes:Math.round((Date.now()-M.start)/60000),taps:S.taps||0,date:today(),at:new Date().toLocaleString('en-GB'),stars:S.stars,learned:Object.keys(S.words).length,dayDone:!!S.days[n].done,streak:S.streak||0}});
+ queue({kind:id==='quiz'?'quiz':'lesson',p:{day:n,mission:id,mode:M.mode,title:MINFO[id][0],correct:M.c,total:M.t,pct,dk:M.dk,wrong:M.wrong,earned,minutes:Math.round((Date.now()-M.start)/60000),taps:S.taps||0,date:today(),at:new Date().toLocaleString('en-GB'),stars:S.stars,learned:Object.keys(S.words).length,dayDone:!!S.days[n].done,streak:S.streak||0,mic:window._micErr||(window._noMic?'nomic':(window.MediaRecorder?'ok':'no-recorder'))}});
  S.taps=0;
  const left=missionsOf(n).filter(x=>!S.days[n].m[x]).length;
  const head=dayNow?'خلصت يوم كامل! 🏆':pct>=90?'خارق! 🚀':pct>=70?'كفو! 💪':'خلصت! 🌱';
