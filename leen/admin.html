@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة متابعة لين</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+:root{--bg:#f3f9fc;--card:#fff;--ink:#22384a;--mute:#6b8294;--main:#3f9bd6;--line:#dcebf3;--soft:#eef6fb;--g:#3fb487;--y:#e8b923;--r:#f08a4b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{background:var(--main);color:#fff;padding:16px 0}
+header h1{margin:0;font-size:24px}header p{margin:0;opacity:.9;font-size:15px}
+main{padding:18px 0 40px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}h3{margin:16px 0 6px;font-size:19px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--main);color:#fff;font-weight:700;padding:8px 16px;border-radius:12px;min-height:44px}
+.ghost{background:var(--soft);font-weight:700;padding:8px 14px;border-radius:12px;min-height:44px}
+.note{color:var(--mute);font-size:15px}
+.qr svg{width:170px;height:170px}
+.sess{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sess div{background:var(--soft);border-radius:12px;padding:8px;font-size:14px;text-align:center}
+.sess div.d{background:#dff5ea}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{color:var(--mute);font-weight:700}
+.lvl{font-size:18px}
+.nas{font-family:"Noto Naskh Arabic",serif;font-size:19px}
+.bad{color:#c2611f}.ok{color:#2a8b64}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:700}
+.tag{display:inline-block;background:#ffe9da;color:#a2501c;border-radius:8px;padding:0 8px;font-size:13px;margin:2px}
+.plan li{margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--soft);border-radius:14px;padding:10px}.kpi b{font-size:28px;display:block;line-height:1.2}.kpi span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.sess{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>لوحة متابعة لين 🌸</h1><p>الصف الثاني · رياضيات ولغتي · أهلًا أبو لين</p></div></header>
+<main><div class="wrap" id="app"><div class="card">جاري التحميل…</div></div></main>
+<script src="data.js"></script>
+<script>
+{
+const {SKILLS,SESS,ar}=LEEN;
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SB='https://amehpnphlrbcxqxltvul.supabase.co',KEYP='sb_publishable__ogKd1QSOfGyXIqjjYkrsw_kvnm6HR-';
+async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEYP,Authorization:'Bearer '+KEYP},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
+const H=location.hash,ATOK=(H.match(/a=([a-f0-9]+)/)||[])[1],STOK=(H.match(/s=([a-f0-9]+)/)||[])[1];
+const base=location.href.split('#')[0].replace(/admin\.html.*$/,'');
+const kidUrl=base+'#s='+STOK;
+const itemById={};SESS.forEach(s=>s.stages.forEach((st,si)=>st.items.forEach(it=>itemById[it.id]=Object.assign({sid:s.id,stName:st.n},it))));
+const sec=ms=>ms==null?'':ar((ms/1000).toFixed(1))+' ث';
+const qLabel=id=>{const it=itemById[id]||{};if(it.va)return it.va.filter(v=>v!=null).map(ar).join(it.vop=='+'?' + ':' − ');if(it.ty==='dict')return 'إملاء: '+strip(it.word);if(it.word)return strip(it.text)+' ('+strip(it.word)+')';return strip(it.text||it.show||it.say||id)};
+const strip=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
+
+async function load(){
+ if(!ATOK){app.innerHTML='<div class="card">الرابط ناقص.</div>';return}
+ let rows,prog;
+ try{rows=await rpc('leen_admin_results',{tok:ATOK,lim:500});prog=await rpc('leen_state_get',{tok:ATOK,k:'progress'})}catch(e){app.innerHTML='<div class="card">ما قدرت أفتح البيانات: '+esc(e.message)+'</div>';return}
+ // آخر نتيجة لكل جلسة
+ const last={};rows.filter(r=>r.kind==='diag').forEach(r=>{const p=r.payload;if(!last[p.sid])last[p.sid]=Object.assign({rid:r.id,at:r.created_at},p)});
+ const done=prog&&prog.done||{};
+ let h='';
+ // الروابط
+ h+=`<div class="card"><h2>رابط لين</h2><div class="row"><div class="qr" id="qr"></div><div style="flex:1"><p class="note">افتحه على آيبادها من سفاري، وبعدين «مشاركة ← إضافة إلى الشاشة الرئيسية».</p><button class="btn" id="cp">نسخ رابط لين</button></div></div></div>`;
+ // الجلسات
+ h+=`<div class="card"><h2>الجلسات</h2><div class="sess">${SESS.map(s=>`<div class="${last[s.id]?'d':''}">${s.e} ${s.t}<br>${last[s.id]?'✅ '+new Date(last[s.id].at).toLocaleDateString('ar-SA',{weekday:'short',day:'numeric',month:'short'}):(prog&&prog.cur&&prog.cur.sid==s.id?'▶ شغالة':'—')}</div>`).join('')}</div></div>`;
+ const all=Object.values(last).flatMap(p=>p.items.map(x=>Object.assign({sid:p.sid},x)));
+ if(!all.length){h+='<div class="card">ما فيه نتائج للحين. أول ما تخلص لين جلسة تطلع هنا.</div>';app.innerHTML=h;after();return}
+ // المهارات
+ const by={};all.forEach(x=>{(by[x.sk]=by[x.sk]||[]).push(x)});
+ const lev={};
+ const skRow=sk=>{const L=by[sk];const S=SKILLS[sk];const tot=L.length;let score=0,fl=0,att=0,dk=0,sk2=0,tm=[];
+  L.forEach(x=>{if(x.skip){sk2++;return}att++;if(x.dk)dk++;if(x.rate)score+=x.rate==='ok'?1:x.rate==='slow'?.5:0;else if(x.ok)score++;if(x.ok&&x.ms<=6000)fl++;if(x.ms)tm.push(x.ms)});
+  const pct=Math.round(score/tot*100);const avg=tm.length?tm.reduce((a,b)=>a+b,0)/tm.length:null;
+  let lv=pct>=80?'g':pct>=50?'y':'r';
+  if(S.flu&&lv==='g'&&fl/tot<.7)lv='y';
+  if(S.rate&&L.some(x=>x.rate==='slow')&&lv==='g')lv='y';
+  lev[sk]=lv;
+  const note=[];if(sk2)note.push('توقفت المرحلة: '+ar(sk2)+' سؤال ما وصلته');if(dk)note.push('«ما أعرف» '+ar(dk));if(S.flu)note.push('سريعة (≤٦ ث): '+ar(fl)+' من '+ar(tot));if(S.rate){const sl=L.filter(x=>x.rate==='slow').length;if(sl)note.push('بتهجي: '+ar(sl))}
+  return `<tr><td class="lvl">${lv=='g'?'🟢':lv=='y'?'🟡':'🔴'}</td><td>${S.t}</td><td>${ar(pct)}٪</td><td>${avg?sec(avg):''}</td><td class="note">${note.join(' · ')}</td></tr>`};
+ for(const subj of ['ar','ma']){const sks=Object.keys(SKILLS).filter(k=>SKILLS[k].s===subj&&by[k]);if(!sks.length)continue;
+  h+=`<div class="card"><h2>${subj=='ar'?'📖 لغتي':'📐 رياضيات'}: خريطة المهارات</h2><table><tr><th></th><th>المهارة</th><th>الإتقان</th><th>متوسط الوقت</th><th>ملاحظات</th></tr>${sks.map(skRow).join('')}</table></div>`}
+ // وش يعني للخطة
+ const red=Object.keys(lev).filter(k=>lev[k]==='r'),yel=Object.keys(lev).filter(k=>lev[k]==='y'),grn=Object.keys(lev).filter(k=>lev[k]==='g');
+ const ins=[];
+ const pctOf=sk=>{const L=by[sk];if(!L)return null;return L.filter(x=>x.ok).length/L.length};
+ const cr=pctOf('comp_read'),cl=pctOf('comp_listen');
+ if(cr!=null&&cl!=null&&cl-cr>=.34)ins.push('تفهم لما تسمع أحسن بكثير من لما تقرأ بنفسها. يعني المشكلة في فك الحروف مو في الفهم، والحل تدريب القراءة المتصلة (القراءة بالإصبع).');
+ if(cr!=null&&cl!=null&&cl<.67)ins.push('الفهم المسموع نفسه ضعيف، فنحتاج نشتغل على الفهم والمفردات مع القراءة.');
+ const allErr=all.flatMap(x=>x.err||[]);const cnt=t=>allErr.filter(e=>e.includes(t)).length;
+ if(cnt('الحمل')||cnt('بدون حمل'))ins.push('في الجمع تنسى الحمل ('+ar(cnt('الحمل')+cnt('بدون حمل'))+' مرة). نرجع لتأسيس إعادة التجميع بالمكعبات قبل الخوارزمية.');
+ if(cnt('الصغير من الكبير')||cnt('نسيت تنقص'))ins.push('في الطرح تطرح الصغير من الكبير أو تستلف وتنسى تنقص العشرات. هذا أشهر خطأ في الصف الثاني ويحتاج تأسيس بالمكعبات.');
+ ['add_facts','sub_facts'].forEach(k=>{const L=by[k];if(!L)return;const ok=L.filter(x=>x.ok).length,fast=L.filter(x=>x.ok&&x.ms<=6000).length;if(ok>=L.length*.7&&fast<ok*.6)ins.push((k=='add_facts'?'حقائق الجمع':'حقائق الطرح')+': تحلها صح بس ببطء (تعد على أصابعها غالبًا). نحتاج تثبيت يومي سريع، وهذا يسرّع كل عمليات العشرات.')});
+ {const de={};all.filter(x=>x.sk&&x.sk.startsWith('dict')).flatMap(x=>x.err||[]).forEach(e=>de[e]=(de[e]||0)+1);Object.entries(de).sort((a,b)=>b[1]-a[1]).forEach(([e,n])=>ins.push('في الإملاء: «'+e+'» '+ar(n)+' مرة.'))}
+ const dkItems=all.filter(x=>x.dk);
+ h+=`<div class="card"><h2>وش يعني هذا للخطة</h2><div class="kpis"><div class="kpi"><b>${ar(red.length)} 🔴</b><span>تحتاج تأسيس</span></div><div class="kpi"><b>${ar(yel.length)} 🟡</b><span>جزئي، تحتاج تدريب</span></div><div class="kpi"><b>${ar(grn.length)} 🟢</b><span>متقنة، مراجعة متباعدة</span></div></div>
+ ${ins.length?'<h3>أهم الملاحظات</h3><ul class="plan">'+ins.map(x=>'<li>'+x+'</li>').join('')+'</ul>':''}
+ ${red.length?'<h3>🔴 نبدأ فيها الخطة اليومية</h3><p>'+red.map(k=>SKILLS[k].t).join('، ')+'</p>':''}
+ ${yel.length?'<h3>🟡 تدريب</h3><p>'+yel.map(k=>SKILLS[k].t).join('، ')+'</p>':''}
+ ${dkItems.length?'<h3>🗣️ راجعها معها شفهيًا (ضغطت «ما أعرف»)</h3><p>'+dkItems.map(x=>esc(qLabel(x.id).slice(0,60))).join(' · ')+'</p>':''}</div>`;
+ // التفاصيل
+ h+=`<div class="card"><h2>كل سؤال بالتفصيل</h2>${SESS.filter(s=>last[s.id]).map(s=>{const p=last[s.id];const its=p.items;const ok=its.filter(x=>x.ok).length;
+  return `<details><summary>${s.e} ${s.t} — ${ar(ok)} من ${ar(its.length)} · ${ar(Math.round((p.end-p.start)/60000))} دقيقة <button class="ghost" data-del="${p.rid}" data-sid="${s.id}" style="margin-inline-start:8px;font-size:13px;min-height:30px;padding:2px 10px">إعادة الجلسة</button></summary>
+  <table><tr><th></th><th>السؤال</th><th>إجابتها</th><th>الصحيح</th><th>الوقت</th></tr>${its.map(x=>{const it=itemById[x.id]||{};const q=qLabel(x.id);
+   const mark=x.skip?'⏭️':x.rate?(x.rate==='ok'?'✅':x.rate==='slow'?'🐢':'❌'):x.ok?'✅':x.dk?'🤷':'❌';
+   const a=x.skip?'<span class="note">ما وصلته</span>':x.dk?'<span class="note">ما أعرف</span>':x.rate?'':esc(typeof x.a==='number'?ar(x.a):x.a);
+   return `<tr><td>${mark}</td><td class="${it.ty==='rate'||it.ty==='dict'?'nas':''}">${esc(q.length>90?q.slice(0,90)+'…':q)}</td><td class="${x.ok?'ok':'bad'} nas">${a}${(x.err||[]).map(e=>'<br><span class="tag">'+esc(e)+'</span>').join('')}</td><td class="nas">${x.rate||x.skip?'':esc(typeof x.c==='number'?ar(x.c):x.c)}</td><td>${sec(x.ms)}</td></tr>`}).join('')}</table>
+  <p class="note">الصوت على جهازها: ${esc(p.voice)}</p></details>`}).join('')}</div>`;
+ app.innerHTML=h;after();
+ app.querySelectorAll('[data-del]').forEach(b=>b.onclick=async e=>{e.preventDefault();if(!confirm('تعيد هذي الجلسة؟ نتيجتها القديمة تنحذف.'))return;
+  try{await rpc('leen_admin_delete',{tok:ATOK,rid:+b.dataset.del});const pr=prog||{done:{}};delete pr.done[b.dataset.sid];if(pr.cur&&pr.cur.sid==b.dataset.sid)pr.cur=null;pr.upd=Date.now();await rpc('leen_state_set',{tok:ATOK,k:'progress',v:pr});load()}catch(err){alert('ما زبط: '+err.message)}});
+}
+function after(){try{const q=qrcode(0,'M');q.addData(kidUrl);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:5,margin:2,scalable:true})}catch(e){$('#qr').textContent=''}
+ const c=$('#cp');if(c)c.onclick=()=>{navigator.clipboard.writeText(kidUrl).then(()=>c.textContent='تم النسخ ✓')}}
+load();
+}
+</script>
+</body>
+</html>

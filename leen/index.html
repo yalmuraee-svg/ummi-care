@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#dff1fb">
+<title>لين 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef8fd;--sky:#bfe3f7;--sky2:#5aaee0;--mint:#c9f0de;--mint2:#3fb487;--sun:#ffd23f;--ink:#26394a;--mute:#6d8396;--soft:#fff;--line:#d6e9f3;--oops:#ffe3cf;--oops2:#f2994a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.wrap{max-width:820px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.home{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:6px 14px;font-weight:700;min-height:48px}
+.pbar{flex:1;height:14px;background:#fff;border-radius:9px;overflow:hidden;border:2px solid var(--line)}
+.pbar i{display:block;height:100%;background:var(--mint2);border-radius:9px;transition:width .3s}
+.card{background:var(--soft);border-radius:28px;padding:22px 18px;box-shadow:0 6px 0 var(--line);border:2px solid var(--line)}
+h1{font-size:40px;line-height:1.15;margin:4px 0 6px}
+.sub{color:var(--mute);margin:0}
+.subj{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.sbtn{border-radius:28px;padding:26px 10px;font-size:30px;font-weight:800;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 7px 0 rgba(0,0,0,.08)}
+.sbtn span{font-size:64px;line-height:1}
+.sbtn small{font-size:16px;font-weight:600;color:var(--mute)}
+.sbtn.ma{background:var(--sky)}.sbtn.ar{background:var(--mint)}
+.sess{display:grid;gap:14px;margin-top:16px}
+.srow{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px 16px;text-align:start;font-size:22px;font-weight:700;min-height:84px;width:100%}
+.srow .em{font-size:40px}
+.srow .st{margin-inline-start:auto;font-size:26px}
+.srow[disabled]{opacity:.45}
+.q{font-size:24px;font-weight:700;margin:0 0 12px;line-height:1.5}
+.say{background:var(--sky2);color:#fff;border-radius:50px;padding:8px 22px;font-weight:800;min-height:52px;margin:0 auto 14px;display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.opts.one{grid-template-columns:1fr}
+.opt{background:var(--bg);border:3px solid var(--line);border-radius:22px;min-height:84px;padding:10px;font-size:24px;font-weight:700;position:relative}
+.opt.big{font:700 34px/1.5 "Noto Naskh Arabic",serif}
+.opt:active{transform:scale(.97)}
+.opt .os{position:absolute;top:4px;inset-inline-start:6px;font-size:18px;background:#fff;border-radius:50%;width:34px;height:34px;line-height:34px;padding:0}
+.hl{color:#2b7fc0}
+.nas{font-family:"Noto Naskh Arabic",serif}
+.word{font:700 64px/1.6 "Noto Naskh Arabic",serif;text-align:center;margin:10px 0 18px}
+.word.sent{font-size:40px}
+.word.pass{font-size:30px;text-align:start;line-height:2.1}
+.ctx{background:var(--bg);border-radius:18px;padding:12px 16px;font:500 24px/2 "Noto Naskh Arabic",serif;margin-bottom:12px}
+.parent{background:#fff7d6;border:2px dashed #e9c84a;border-radius:22px;padding:12px;margin-top:10px}
+.parent p{margin:0 0 8px;font-weight:700;font-size:17px}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rate button{border-radius:18px;min-height:70px;font-size:20px;font-weight:800;background:#fff;border:2px solid var(--line)}
+.dk{display:block;margin:20px auto 0;background:transparent;border:2px dashed #c4d6e2;color:var(--mute);border-radius:16px;padding:8px 22px;min-height:50px;font-weight:700}
+.dk[disabled]{opacity:.5}
+.dkmsg{text-align:center;color:var(--mute);font-size:15px;margin-top:18px}
+.disp{direction:ltr;text-align:center;font-size:52px;font-weight:800;background:var(--bg);border-radius:18px;min-height:84px;margin:6px 0 12px;letter-spacing:4px;border:3px solid var(--line)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr;max-width:420px;margin:0 auto}
+.pad button{background:#fff;border:2px solid var(--line);border-radius:18px;min-height:68px;font-size:32px;font-weight:800}
+.pad .ok{background:var(--mint2);color:#fff;border-color:var(--mint2)}
+.kb{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;direction:rtl}
+.kb button{background:#fff;border:2px solid var(--line);border-radius:14px;min-height:58px;font:700 30px/1 "Noto Naskh Arabic",serif;padding:0}
+.kb .w2{grid-column:span 2;font:800 20px "Baloo Bhaijaan 2"}
+.kb .ok{background:var(--mint2);color:#fff;border-color:var(--mint2)}
+.typed{font:700 50px/1.6 "Noto Naskh Arabic",serif;text-align:center;background:var(--bg);border-radius:18px;min-height:96px;margin:6px 0 12px;border:3px solid var(--line);padding:4px 10px}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:70px}
+.tile{background:var(--sky);border-radius:16px;padding:8px 18px;font:700 30px/1.5 "Noto Naskh Arabic",serif;min-height:60px}
+.slot{border:3px dashed var(--line);border-radius:20px;padding:10px;margin-bottom:14px;min-height:84px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.slot .tile{background:var(--mint)}
+.cheer{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:9}
+.cheer div{background:#fff;border-radius:30px;padding:22px 34px;font-size:38px;font-weight:800;box-shadow:0 10px 40px rgba(40,80,120,.2);animation:pop .35s ease-out}
+.cheer.soft div{background:var(--oops);font-size:30px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.big2{display:block;margin:18px auto 0;background:var(--mint2);color:#fff;font-size:28px;font-weight:800;border-radius:22px;padding:14px 40px;min-height:70px;box-shadow:0 6px 0 #2c8a66}
+.stars{font-size:60px;text-align:center;letter-spacing:6px}
+.center{text-align:center}
+.blk{display:flex;gap:6px;justify-content:center;align-items:flex-end;margin:8px 0 14px;flex-wrap:wrap}
+.rod{display:grid;grid-template-rows:repeat(10,14px);gap:2px;background:#2b7fc0;padding:3px;border-radius:5px}
+.rod b{background:#7fc0ee;width:16px;border-radius:2px}
+.ones{display:grid;grid-template-columns:repeat(2,18px);gap:4px;margin-inline-start:14px}
+.ones b{width:18px;height:18px;background:var(--sun);border:2px solid #d9a800;border-radius:4px}
+.vert{font:800 54px/1.25 "Baloo Bhaijaan 2";width:max-content;margin:6px auto 12px;text-align:right}
+.vert div{display:flex;justify-content:flex-end;gap:10px;letter-spacing:10px}
+.vert .op{color:#2b7fc0;min-width:.8em}
+.vert hr{border:0;border-top:4px solid var(--ink);margin:4px 0 0}
+.fact{font-size:44px;font-weight:800;display:inline-block}
+.tb{border-collapse:collapse;margin:6px auto 14px;font-size:22px}
+.tb th,.tb td{border:2px solid var(--line);padding:6px 14px}
+.tb th{background:var(--sky)}
+.tal{font-weight:800;letter-spacing:2px;font-size:26px}
+.t5{position:relative;margin-inline-end:10px;display:inline-block}
+.t5::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;border-top:3px solid var(--ink);transform:rotate(-20deg)}
+.bars{max-width:460px;margin:6px auto 14px}
+.bar1{display:grid;grid-template-columns:4em 1fr 2em;align-items:center;gap:8px;margin:6px 0}
+.bt{height:30px;background:var(--bg);border-radius:6px;overflow:hidden;direction:ltr;display:block}
+.bt i{display:block;height:100%}
+.bax{display:flex;justify-content:space-between;margin-inline-start:4.5em;margin-inline-end:2.5em;font-size:14px;color:var(--mute)}
+.g100{display:flex;flex-direction:column;gap:4px;align-items:center;margin:6px 0 14px}
+.g100 div{display:flex;gap:4px}
+.g100 span{width:64px;height:56px;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--line);border-radius:10px;font-size:26px;font-weight:800}
+.g100 .miss{background:var(--sun)}
+.many{font-size:30px;text-align:center;line-height:1.3;max-width:420px;margin:0 auto 10px}
+.small{font-size:15px;color:var(--mute)}
+.foot{margin-top:28px;text-align:center}
+.foot button{background:transparent;color:var(--mute);font-size:15px;text-decoration:underline;min-height:40px}
+@media (max-width:560px){h1{font-size:32px}.word{font-size:52px}.sbtn{min-height:140px;font-size:24px}.opt.big{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="cheer"></div>
+<script src="data.js"></script>
+<script>
+const {SKILLS,AR,MA,ar,SESS}=LEEN;
+const $=s=>document.querySelector(s), app=$('#app');
+const SB='https://amehpnphlrbcxqxltvul.supabase.co',KEYP='sb_publishable__ogKd1QSOfGyXIqjjYkrsw_kvnm6HR-';
+const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const TOK=(location.hash.match(/s=([a-f0-9]+)/)||location.search.match(/s=([a-f0-9]+)/)||[])[1]||ls.get('leen-tok');
+if(TOK)ls.set('leen-tok',TOK);
+async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEYP,Authorization:'Bearer '+KEYP},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
+
+// ---------- الصوت ----------
+let voices=[],VOICE=null;
+const loadV=()=>{try{voices=speechSynthesis.getVoices();VOICE=voices.find(v=>/^ar[-_]SA/i.test(v.lang))||voices.find(v=>/^ar/i.test(v.lang))||null}catch(e){}};
+loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
+function speak(t,cb){let done=false;const fin=()=>{if(!done){done=true;cb&&cb()}};
+ try{speechSynthesis.cancel();if(!t){fin();return}const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ar-SA';u.rate=.82;if(VOICE)u.voice=VOICE;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,Math.min(15000,1500+t.length*110))}catch(e){fin()}}
+
+// ---------- الحالة ----------
+// P = {done:{sid:true}, cur:{sid,stage,idx,res:[],run,stops:[],t0}, upd}
+let P=ls.get('leen-p')||{done:{},cur:null,upd:0};
+let saveT=null;
+function save(){P.upd=Date.now();ls.set('leen-p',P);clearTimeout(saveT);saveT=setTimeout(()=>{if(TOK)rpc('leen_state_set',{tok:TOK,k:'progress',v:P}).catch(()=>{})},800)}
+const PEND='leen-pend';
+async function flush(){const q=ls.get(PEND)||[];if(!q.length||!TOK)return;const rest=[];for(const x of q){try{await rpc('leen_submit',{tok:TOK,kind:'diag',subject:x.subject,payload:x})}catch(e){rest.push(x)}}ls.set(PEND,rest)}
+async function syncFromServer(){if(!TOK)return;try{const s=await rpc('leen_state_get',{tok:TOK,k:'progress'});if(s&&(s.upd||0)>(P.upd||0)){P=s;ls.set('leen-p',P);route()}}catch(e){}}
+setInterval(flush,20000);window.addEventListener('online',flush);
+
+// ---------- تشجيع ----------
+const GOOD=['شطورة يا لين! 🌸','بطلة! ⭐','ممتازة! 🌟','رائعة يا لين! 💐','أحسنتِ! 👏','يا سلام عليك! 🎉'];
+const SOFT=['ولا يهمك، نكمل 💪','حلو إنك حاولتي 🌸','يلا اللي بعده! 🚀','أنتِ شاطرة، نكمل 🌼'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function cheer(ok,cb){const t=pick(ok?GOOD:SOFT);const c=$('#cheer');c.className='cheer'+(ok?'':' soft');c.innerHTML='<div>'+t+'</div>';
+ speak(t.replace(/[^؀-ۿ ،!]/g,''),()=>{c.innerHTML='';cb()})}
+
+// ---------- التنقل ----------
+let view='home',subj=null;
+function route(){if(!TOK){app.innerHTML='<div class="card center"><h1>الرابط ناقص</h1><p>افتحي الصفحة من الرابط اللي أرسله بابا.</p></div>';return}
+ if(P.cur&&view==='q')return renderQ();
+ if(view==='subj')return renderSubj();
+ renderHome()}
+function goHome(){speechSynthesis.cancel();view='home';save();route()}
+
+function renderHome(){view='home';
+ const cnt=s=>s.filter(x=>P.done[x.id]).length;
+ app.innerHTML=`<div class="card center"><h1>أهلًا لين 🌸</h1><p class="sub">اختاري المادة</p>
+ <div class="subj"><button class="sbtn ma" data-s="ma"><span>📐</span>رياضيات<small>${ar(cnt(MA))} من ${ar(MA.length)} ⭐</small></button>
+ <button class="sbtn ar" data-s="ar"><span>📖</span>لغتي<small>${ar(cnt(AR))} من ${ar(AR.length)} ⭐</small></button></div></div>
+ <div class="foot"><button id="tts">🔊 تجربة الصوت (لبابا)</button></div>`;
+ app.querySelectorAll('.sbtn').forEach(b=>b.onclick=()=>{subj=b.dataset.s;view='subj';speak(subj=='ma'?'رياضيات':'لُغتي');renderSubj()});
+ $('#tts').onclick=ttsTest}
+
+function renderSubj(){const L=subj=='ma'?MA:AR;
+ let firstOpen=L.findIndex(x=>!P.done[x.id]);
+ app.innerHTML=`<div class="top"><button class="home" id="h">🏠 الرئيسية</button></div>
+ <div class="card"><h1>${subj=='ma'?'📐 رياضيات':'📖 لغتي'}</h1><p class="sub">كل جلسة قصيرة. خلّصي وحدة وارتاحي 🌿</p>
+ <div class="sess">${L.map((s,i)=>{const d=P.done[s.id],cur=P.cur&&P.cur.sid==s.id,lock=!d&&i>firstOpen&&firstOpen>=0;
+  return `<button class="srow" data-i="${i}" ${d||lock?'disabled':''}><span class="em">${s.e}</span><span>${s.t}<br><small class="small">${d?'خلصتيها ⭐':cur?'كمّلي من مكانك ▶':lock?'🔒 بعد اللي قبلها':s.intro}</small></span><span class="st">${d?'⭐':cur?'▶':''}</span></button>`}).join('')}</div></div>`;
+ $('#h').onclick=goHome;
+ app.querySelectorAll('.srow').forEach(b=>b.onclick=()=>startSess(L[+b.dataset.i]))}
+
+function startSess(s){
+ if(!(P.cur&&P.cur.sid==s.id)){
+  if(P.cur&&P.cur.sid!=s.id){/* جلسة ثانية مفتوحة: نخليها ونبدأ هذي */P.paused=P.paused||{};P.paused[P.cur.sid]=P.cur}
+  P.cur=(P.paused&&P.paused[s.id])||{sid:s.id,stage:0,idx:0,res:[],run:0,stops:[],start:Date.now()};
+  if(P.paused)delete P.paused[s.id];
+ }
+ save();
+ if(P.cur.res.length===0&&P.cur.stage===0&&P.cur.idx===0){
+  app.innerHTML=`<div class="top"><button class="home" id="h">🏠 الرئيسية</button></div><div class="card center"><div style="font-size:90px">${s.e}</div><h1>${s.t}</h1><p class="sub">${s.intro}</p><button class="big2" id="go">يلا نبدأ 🚀</button></div>`;
+  $('#h').onclick=goHome;
+  speak('يلا يا لين! '+s.intro);
+  $('#go').onclick=()=>{view='q';renderQ()};
+ } else {view='q';renderQ()}
+}
+
+const S=()=>SESS.find(x=>x.id==P.cur.sid);
+function curItem(){const s=S();const st=s.stages[P.cur.stage];return st&&st.items[P.cur.idx]}
+function totalItems(s){return s.stages.reduce((a,b)=>a+b.items.length,0)}
+function posIndex(){const s=S();let n=0;for(let i=0;i<P.cur.stage;i++)n+=s.stages[i].items.length;return n+P.cur.idx}
+
+let T0=0,dkTimer=null,locked=false;
+function renderQ(){
+ const s=S();
+ // تخطي مراحل تعتمد على مرحلة توقفت
+ while(s.stages[P.cur.stage]){const st=s.stages[P.cur.stage];
+  if(st.need!=null&&P.cur.stops.includes(st.need)&&P.cur.idx===0){st.items.forEach(it=>P.cur.res.push({id:it.id,sk:it.sk,st:P.cur.stage,skip:1}));P.cur.stops.push(P.cur.stage);P.cur.stage++;continue}
+  break}
+ const it=curItem();
+ if(!it)return finish();
+ locked=false;
+ const pct=posIndex()/totalItems(s)*100;
+ let body='';
+ const sayBtn=`<button class="say" id="say">🔊 اسمعي</button>`;
+ if(it.ty==='rate'){
+  body=`<div class="word ${it.pass?'pass':it.sk==='read_sent'?'sent':''}">${it.show}</div>
+  <div class="parent"><p>👨 بابا: اسمعها وهي تقرأ، وبعدين اختر</p><div class="rate">
+  <button data-r="ok">✅ صح</button><button data-r="slow">🐢 صح بتهجي</button><button data-r="no">❌ خطأ</button></div></div>`;
+ } else {
+  const ctxIt=it.ctx&&s.stages.flatMap(x=>x.items).find(x=>x.id==it.ctx);
+  if(ctxIt)body+=`<div class="ctx">${ctxIt.show}</div>`;
+  if(it.ctxHtml)body+=it.ctxHtml;
+  if(it.sk==='comp_listen')body+=`<button class="say" id="story">🔊 أعيدي القصة</button>`;
+  body+=`${it.ty!=='dict'?`<p class="q center">${it.text||''}</p>`:''}${it.big&&typeof it.big==='string'?it.big:''}${it.pic||''}`;
+  if(it.ty==='mc'){
+   body+=sayBtn+`<div class="opts ${it.opts.length==2&&!it.big?'':''}">${it.opts.map((o,i)=>`<button class="opt ${it.big?'big':''}" data-i="${i}">${it.speakOpts?'<span class="os" data-s="'+i+'">🔊</span>':''}${it.ltr?'<bdo dir="ltr">'+o+'</bdo>':'<span>'+o+'</span>'}</button>`).join('')}</div>`;
+  } else if(it.ty==='num'){
+   body+=sayBtn+`<div class="disp" id="disp"></div><div class="pad">${[7,8,9,4,5,6,1,2,3].map(d=>`<button data-d="${d}">${ar(d)}</button>`).join('')}<button data-d="del">⌫</button><button data-d="0">${ar(0)}</button><button class="ok" data-d="ok">✓</button></div>`;
+  } else if(it.ty==='dict'){
+   body+=`<p class="q center">اسمعي ${it.sk==='dict_sent'?'الجملة':'الكلمة'} واكتبيها ✍️</p><button class="say" id="say">🔊 اسمعي مرة ثانية</button>
+   <div class="typed" id="typed"></div><div class="kb">${'ض ص ث ق ف غ ع هـ خ ح ج د ش س ي ب ل ا ت ن م ك ط ئ ء ؤ ر ى ة و ز ظ ذ أ إ آ'.split(' ').map(c=>`<button data-c="${c=='هـ'?'ه':c}">${c}</button>`).join('')}<button class="w2" data-c=" ">مسافة</button><button class="w2" data-c="del">⌫ امسحي</button><button class="w2 ok" data-c="ok">✓ خلصت</button></div>`;
+  } else if(it.ty==='order'){
+   body+=`${it.text?'':'<p class="q center">رتبي الكلمات عشان تصير جملة 🧩</p>'}${sayBtn}<div class="slot" id="slot"></div><div class="tiles" id="tiles"></div><div class="center" style="margin-top:14px"><button class="home" id="undo">↩ رجّعي</button> <button class="big2" style="display:inline-block;margin:0 8px" id="ordok">✓ تم</button></div>`;
+  }
+  body+=`<p class="dkmsg">لين، أنتِ أقوى من هذا الزر 💪 لا تضغطينه إلا إذا متأكدة إنك ما تعرفين</p><button class="dk" id="dk" disabled>ما أعرف (<span id="dkn">٤</span>)</button>`;
+ }
+ app.innerHTML=`<div class="top"><button class="home" id="h">🏠 الرئيسية</button><div class="pbar"><i style="width:${pct}%"></i></div></div><div class="card">${body}</div>`;
+ $('#h').onclick=goHome;
+ T0=Date.now();
+ // الصوت
+ const sayTxt=it.ty==='dict'?it.word:(it.say||'')+(it.word?'. '+it.word:'');
+ const doSay=()=>{if(it.ty==='dict'){speak(it.word,()=>setTimeout(()=>speak(it.word),600))}else speak(sayTxt)};
+ doSay();
+ const sb=$('#say');if(sb)sb.onclick=()=>it.ty==='dict'?speak(it.word):speak(sayTxt);
+ const story=$('#story');if(story){const q1=s.stages.flatMap(x=>x.items).find(x=>x.listen);story.onclick=()=>speak(q1.listen)}
+ // ما أعرف
+ clearInterval(dkTimer);const dk=$('#dk');
+ if(dk){let n=4;dkTimer=setInterval(()=>{n--;const e=$('#dkn');if(e)e.textContent=ar(n);if(n<=0){clearInterval(dkTimer);dk.disabled=false;dk.textContent='ما أعرف'}},1000);dk.onclick=()=>answer(it,{dk:1,ok:false})}
+ // التفاعل
+ if(it.ty==='rate')app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=b.dataset.r;answer(it,{rate:r,ok:r!=='no'})});
+ if(it.ty==='mc'){app.querySelectorAll('.os').forEach(o=>o.onclick=e=>{e.stopPropagation();speak(it.opts[+o.dataset.s].replace(/[🍎🍌🍊🔵🔴]/g,''))});
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;answer(it,{a:it.opts[i],ok:i===it.ans})})}
+ if(it.ty==='num'){let v='';const d=$('#disp');app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;
+  if(k==='del')v=v.slice(0,-1);else if(k==='ok'){if(!v)return;const n=+v;answer(it,{a:n,ok:n===it.ans,err:numErr(it,n)});return}else if(v.length<3)v+=k;d.textContent=ar(v)})}
+ if(it.ty==='dict'){let v='';const d=$('#typed');app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;
+  if(k==='del')v=v.slice(0,-1);else if(k==='ok'){if(!v.trim())return;const r=dictCheck(it,v);answer(it,{a:v,ok:r.ok,err:r.err});return}else if(v.length<30)v+=k;d.textContent=v})}
+ if(it.ty==='order'){const shuf=shuffleFixed(it.tiles,it.id);let chosen=[];const draw=()=>{
+   $('#slot').innerHTML=chosen.map(i=>`<span class="tile">${shuf[i]}</span>`).join('');
+   $('#tiles').innerHTML=shuf.map((t,i)=>chosen.includes(i)?'':`<button class="tile" data-t="${i}">${t}</button>`).join('');
+   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{chosen.push(+b.dataset.t);speak(shuf[+b.dataset.t]);draw()})};draw();
+  $('#undo').onclick=()=>{chosen.pop();draw()};
+  $('#ordok').onclick=()=>{if(chosen.length<shuf.length)return;const a=chosen.map(i=>shuf[i]);answer(it,{a:a.join(' '),ok:a.join('|')===it.tiles.join('|')})}}
+}
+function shuffleFixed(a,seed){const r=a.slice();let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))|0;for(let i=r.length-1;i>0;i--){h=(h*1103515245+12345)|0;const j=Math.abs(h)%(i+1);[r[i],r[j]]=[r[j],r[i]]}
+ if(r.join('|')===a.join('|'))r.reverse();return r}
+
+// تحليل أخطاء الجمع والطرح
+function numErr(it,n){if(n===it.ans||!it.va)return null;const[a,b]=it.va;const t=[];
+ if(it.vop==='+'&&it.va[2]==null){const o=a%10+b%10,tn=Math.floor(a/10)+Math.floor(b/10);if(o>=10){if(n===+(String(tn)+String(o)))t.push('كتبت الآحاد كاملة بدون حمل');if(n===tn*10+o%10)t.push('نسيت الحمل')}}
+ if(it.vop==='-'){const ao=a%10,bo=b%10,at=Math.floor(a/10),bt=Math.floor(b/10);if(ao<bo){if(n===(at-bt)*10+(bo-ao))t.push('طرحت الصغير من الكبير');if(n===(at-bt)*10+(ao+10-bo))t.push('استلفت ونسيت تنقص العشرات')}}
+ if(Math.abs(n-it.ans)<=2)t.push('خطأ عدّ بسيط');return t.length?t:null}
+
+// تصحيح الإملاء
+const norm=s=>s.replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim();
+const SHAMS='تثدذرزسشصضطظلن';
+function dictCheck(it,v){const h=norm(v),t=norm(it.target);const err=[];
+ if(h===t)return{ok:true,err:null};
+ const words=t.split(' '),hw=h.split(' ');
+ for(const tag of it.tags){
+  if(tag==='al_sh'||tag==='al_q'){if(!h.startsWith('ال'))err.push(tag==='al_sh'?'نسيت (ال) الشمسية':'نسيت (ال) القمرية')}
+  if(tag==='taa_m'){const last=(hw[0]||'').slice(-1);if(last!=='ة')err.push(last==='ه'?'كتبت التاء المربوطة هاء':last==='ت'?'كتبت التاء المربوطة مفتوحة':'التاء المربوطة')}
+  if(tag==='taa_f'){const last=h.slice(-1);if(last!=='ت')err.push(last==='ة'?'كتبت التاء المفتوحة مربوطة':last==='ه'?'كتبت التاء المفتوحة هاء':'التاء المفتوحة')}
+  if(tag==='madd'){for(const m of 'اوي'){const c1=(t.replace(/^ال/,'').match(new RegExp(m,'g'))||[]).length,c2=(h.replace(/^ال/,'').match(new RegExp(m,'g'))||[]).length;if(c2<c1)err.push('نسيت حرف المد ('+m+')')}}
+  if(tag==='tanween_f'){if(!h.endsWith('ا'))err.push('نسيت ألف تنوين الفتح')}
+  if(tag==='shadda'){if(/(.)\1/.test(h)&&!/(.)\1/.test(t))err.push('كتبت الحرف المشدد مرتين')}
+  if(tag==='sukun'){}
+ }
+ if(!err.length)err.push('خطأ في الحروف');
+ return{ok:false,err:[...new Set(err)]}}
+
+function answer(it,r){if(locked)return;locked=true;clearInterval(dkTimer);
+ const ms=Date.now()-T0;
+ const rec=Object.assign({id:it.id,sk:it.sk,st:P.cur.stage,ms},r);
+ if(it.ty==='mc')rec.c=it.opts[it.ans];if(it.ty==='num')rec.c=it.ans;if(it.ty==='dict')rec.c=it.target;if(it.ty==='order')rec.c=it.tiles.join(' ');
+ P.cur.res.push(rec);
+ // تكيفي: ٤ أخطاء ورا بعض تنهي المرحلة
+ P.cur.run=r.ok?0:(P.cur.run+1);
+ const st=S().stages[P.cur.stage];
+ let stop=false;
+ if(P.cur.run>=4&&P.cur.idx<st.items.length-1){stop=true;
+  st.items.slice(P.cur.idx+1).forEach(x=>P.cur.res.push({id:x.id,sk:x.sk,st:P.cur.stage,skip:1}));
+  P.cur.stops.push(P.cur.stage)}
+ if(stop||P.cur.idx>=st.items.length-1){P.cur.stage++;P.cur.idx=0;P.cur.run=0}else P.cur.idx++;
+ save();
+ if(it.ty==='rate'){renderQ();return}
+ cheer(r.ok,renderQ)}
+
+function finish(){const s=S();const res=P.cur.res;
+ const ok=res.filter(x=>x.ok).length,tot=res.length;
+ const payload={sid:s.id,subject:s.id.slice(0,2),title:s.t,start:P.cur.start,end:Date.now(),items:res,stops:P.cur.stops,voice:VOICE?VOICE.name+' '+VOICE.lang:'none',ua:navigator.userAgent};
+ const q=ls.get(PEND)||[];q.push(payload);ls.set(PEND,q);flush();
+ P.done[s.id]=true;P.cur=null;save();
+ const st=3;
+ app.innerHTML=`<div class="card center"><div class="stars">⭐⭐⭐</div><h1>خلصتي الجلسة يا بطلة! 🎉</h1><p class="sub">${s.t}</p><button class="big2" id="b">🏠 الرئيسية</button></div>`;
+ speak('بطلة يا لين! خلصتي الجلسة. ارتاحي شوي');
+ $('#b').onclick=()=>{view='subj';subj=s.id.slice(0,2);route()}}
+
+function ttsTest(){const v=VOICE?VOICE.name+' ('+VOICE.lang+')':'ما لقيت صوت عربي!';
+ app.innerHTML=`<div class="top"><button class="home" id="h">🏠 الرئيسية</button></div><div class="card"><h1>تجربة الصوت</h1><p>الصوت المستخدم: <b>${v}</b></p>
+ <p class="small">اضغط كل زر واسمع: هل النطق صحيح؟</p>
+ ${['أهلًا يا لين، أنا أقرأ لك الأسئلة','كُتُب','فِيل','سُكَّر','مُعَلِّم','الشَّمْسُ','مَدْرَسَةٌ','كِتابًا','٤٧ زائد ٢٥','اثنان وسبعون'].map(t=>`<button class="opt big" style="width:100%;margin-bottom:10px" data-t="${t}">🔊 ${t}</button>`).join('')}</div>`;
+ $('#h').onclick=goHome;app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>speak(b.dataset.t))}
+
+route();flush();syncFromServer();
+</script>
+</body>
+</html>
