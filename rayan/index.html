@@ -121,6 +121,9 @@ h4{margin:0 0 10px;font-size:19px}
 .mons .mlist{display:grid;gap:8px}.mon{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--lavL);border-radius:14px;padding:8px 12px;font-weight:700}.mon b{color:#a26a00}
 .why{font-size:16px;margin-top:6px;color:var(--ink);font-weight:600}
 .lang{text-align:center;font-weight:800;color:var(--blue);margin:0 0 8px}
+.kbout{min-height:58px;border:2px solid var(--line);border-radius:16px;font-size:30px;font-weight:800;text-align:center;padding:6px;margin-bottom:10px;background:var(--card)}
+.kb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;direction:rtl}.key{background:var(--blueL);border-radius:12px;min-height:50px;font-size:24px;font-weight:800}.key.wide{grid-column:span 3;font-size:17px;background:var(--lavL)}.key:active{transform:scale(.95)}
+.opts.boxed{border:3px dashed #b8d3ee;border-radius:18px;padding:10px}.boxl{margin:0 0 4px;font-weight:800;color:var(--blue);direction:ltr;text-align:left}
 .tip{background:var(--sunL);border-radius:14px;padding:10px 12px;font-size:16px;margin-bottom:12px}
 /* celebrate */
 .cel{text-align:center;position:relative;overflow:hidden}
@@ -191,8 +194,75 @@ const DAYS=[
   o:[['a','s'],['journalist','s'],['writes','v'],['the','p'],['news','p']],
   tf:[['A journalist writes the news.',true],['A taxi is a kind of food.',false]]}
 ];
+/* ===== week 2: Units 3 & 4 (days 8-14) ===== */
+const W2=[
+ {t:'الموسيقى والآلات',u:'الوحدة 3',
+  w:[['concert','حفلة موسيقية','🎤','We went to a concert last night.'],['drum','طبل','🥁','He plays the drum.'],['violin','كمان','🎻','She has played the violin for two years.'],['oud','عود','🪕','My uncle plays the oud.'],['instrument','آلة موسيقية','🎸','The oud is a traditional instrument.'],['classical','كلاسيكي','🎼','I like classical music.'],['jazz','جاز','🎷','Jazz music is fun.'],['traditional','تقليدي','🏺','This is a traditional Saudi dress.']],
+  ins:[['Underline the correct word','خط تحت الكلمة الصحيحة'],['Complete with words from the box','أكمل بكلمات من الصندوق']],
+  ph:{n:'صوت a الطويل (a_e)',it:[['cake',['cake','cat']],['name',['name','man']],['hate',['hate','hat']],['tape',['tape','tap']],['cape',['cape','cap']],['late',['late','let']]]},
+  g:{tip:'have / has + الفعل الثالث (played, won) = سوّيت الشي من قبل',it:[['I ____ collected stamps.','have',['has','am']],['He ____ won a prize.','has',['have','is']]]},
+  o:[['I','s'],['have','v'],['played','v'],['the','p'],['drum','p']],
+  tf:[['A violin is a musical instrument.',true],['We play chess at a concert.',false]]},
+ {t:'الهوايات والمسابقات',u:'الوحدة 3',
+  w:[['festival','مهرجان','🎪','We went to a festival in Riyadh.'],['prize','جائزة','🏆','She won a prize.'],['invitation','دعوة','💌','I got an invitation to the party.'],['member','عضو','👥','He is a member of the chess club.'],['online','على الإنترنت','💻','I play chess online.'],['bored','طفشان','🥱','I am bored at home.'],['chess','شطرنج','♟️','How long have you played chess?'],['puzzle','لغز','🧩','This puzzle is hard.']],
+  ins:[['Fill in the missing letters','أكمل الحروف الناقصة'],['Correct the verb','صحّح الفعل']],
+  ph:{n:'صوت i الطويل (i_e)',it:[['kite',['kite','kit']],['bite',['bite','bit']],['fine',['fine','fin']],['pine',['pine','pin']],['ride',['ride','rid']],['hide',['hide','hid']]]},
+  g:{tip:'for + مدة (two years) … since + بداية (2020)',it:[["I've taken lessons ____ six years.",'for',['since','at']],['She has been interested ____ she was a baby.','since',['for','from']]]},
+  o:[['she','s'],['is','v'],['a','p'],['member','p'],['of','p'],['the','p'],['club','p']],
+  tf:[['You can win a prize at a festival.',true],['A puzzle is a kind of food.',false]]},
+ {t:'أجمع وأقرأ وأجرب',u:'الوحدة 3',
+  w:[['collect','يجمع','🗂️','I collect stamps.'],['stamp','طابع','📮','This stamp is very old.'],['magazine','مجلة','🗞️','I read a magazine every week.'],['poetry','شعر','📜','He likes Arabic poetry.'],['experiment','تجربة','🧪','We did an experiment at school.'],['pyramid','هرم','🔺','The pyramids are in Egypt.'],['midday','الظهر','🕛','We have lunch at midday.'],['midnight','منتصف الليل','🌙','I sleep before midnight.']],
+  ins:[['Do as shown between brackets','نفّذ المطلوب بين القوسين'],['Answer the following questions','أجب عن الأسئلة التالية']],
+  ph:{n:'صوت o الطويل (o_e)',it:[['hope',['hope','hop']],['note',['note','not']],['code',['code','cod']],['robe',['robe','rob']],['cone',['cone','con']],['pole',['pole','pull']]]},
+  g:{tip:'just = توه (have + just + V3) … yesterday ← الماضي البسيط',it:[['I have ____ returned from the festival.','just',['yesterday','ago']],['We ____ the museum last week.','visited',['have visited','visit']]]},
+  o:[['I','s'],['collect','v'],['old','p'],['stamps','p']],
+  tf:[['The pyramids are in Egypt.',true],['Midnight is in the morning.',false]]},
+ {t:'الفضاء',u:'الوحدة 4',
+  w:[['astronaut','رائد فضاء','🧑‍🚀','The astronaut traveled to space.'],['rocket','صاروخ','🚀','The rocket is very fast.'],['satellite','قمر صناعي','🛰️','A satellite goes around the Earth.'],['planet','كوكب','🪐','Earth is a planet.'],['Earth','الأرض','🌍','We live on the Earth.'],['space','الفضاء','🌌','Astronauts work in space.'],['design','يصمم','📐','She designed a robot.'],['video message','رسالة فيديو','📹','We recorded a video message.']],
+  ins:[['Match the word with the picture','صِل الكلمة بالصورة'],['Write the word under the picture','اكتب الكلمة تحت الصورة']],
+  ph:{n:'صوت ee و i القصيرة',it:[['sheep',['sheep','ship']],['feet',['feet','fit']],['seat',['seat','sit']],['leave',['leave','live']],['heat',['heat','hit']],['eat',['eat','it']]]},
+  g:{tip:'الماضي البسيط: نضيف ed (visited) أو شكل شاذ (went, won, found)',it:[['Last year, he ____ a rocket.','designed',['designs','design']],['She ____ the prize yesterday.','won',['wins','win']]]},
+  o:[['the','s'],['rocket','s'],['went','v'],['to','p'],['space','p']],
+  tf:[['An astronaut works in space.',true],['Earth is a rocket.',false]]},
+ {t:'وظائف المستقبل',u:'الوحدة 4',
+  w:[['AI specialist','متخصص ذكاء اصطناعي','🧑‍💻','An AI specialist works with computers.'],['artificial intelligence','ذكاء اصطناعي','🤖','Robots use artificial intelligence.'],['robotics engineer','مهندس روبوتات','🦾','A robotics engineer builds robots.'],['cybersecurity analyst','محلل أمن سيبراني','🔐','A cybersecurity analyst keeps our data safe.'],['business','تجارة','💼','My father has a business.'],['missing','مفقود','❓','The police found the missing boy.'],['worried','قلقان','😟','Mom was worried about me.'],['join','ينضم','➕','I want to join the chess club.']],
+  ins:[['Read then answer True or False','اقرأ ثم أجب بصح أو خطأ'],['Rearrange the words to make a sentence','رتّب الكلمات لتكوين جملة']],
+  ph:{n:'صوت oo الطويل والقصير',it:[['pool',['pool','pull']],['food',['food','foot']],['moon',['moon','man']],['boot',['boot','but']],['soon',['soon','sun']],['room',['room','rum']]]},
+  g:{tip:'was / were + ing = كان يسوي الشي في وقت معين بالماضي',it:[['They ____ traveling when we recorded the video.','were',['was','are']],['I ____ reading a magazine at midnight.','was',['were','am']]]},
+  o:[['mom','s'],['was','v'],['worried','p'],['about','p'],['me','p']],
+  tf:[['A robotics engineer builds robots.',true],['A cybersecurity analyst cooks food.',false]]},
+ {t:'الطوارئ',u:'الوحدة 4',
+  w:[['ambulance','إسعاف','🚑','The ambulance came quickly.'],['fire','نار','🏠🔥','There was a fire in the house.'],['firefighter','رجل إطفاء','🧑‍🚒','The firefighter saved the cat.'],['fire station','مركز إطفاء','🏢','The fire truck is at the fire station.'],['fire truck','سيارة إطفاء','🚒','The fire truck is red.'],['police officer','شرطي','👮','The police officer helped us.'],['police station','مركز شرطة','🚓','We went to the police station.'],['program','برنامج','📺','This TV program is fun.']],
+  ins:[['Choose the correct answer','اختر الإجابة الصحيحة'],['Circle the correct word','ضع دائرة حول الكلمة الصحيحة']],
+  ph:{n:'صوت ai و ay',it:[['rain',['rain','ran']],['pain',['pain','pan']],['play',['play','plan']],['day',['day','dad']],['wait',['wait','wet']],['paid',['paid','pad']]]},
+  g:{tip:'كان يسوي (was + ing) … when + شي صار فجأة (ماضي)',it:[['I was watching TV ____ the fire started.','when',['while','because']],['He was running when he ____ over.','fell',['falling','was fall']]]},
+  o:[['the','s'],['firefighter','s'],['saved','v'],['the','p'],['cat','p']],
+  tf:[['A fire truck is red.',true],['The police officer works at the fire station.',false]]},
+ {t:'أفعال الماضي + مراجعة',u:'الوحدتين 3 و4',
+  w:[['traveled','سافر','✈️','They traveled to Jeddah.'],['recorded','سجّل','🎥','We recorded a video.'],['returned','رجع','🔙','I have just returned home.'],['visited','زار','👋','We visited our grandmother.'],['parked','وقّف السيارة','🅿️','Dad parked the car.'],['found','لقى','🔍','I found my bag.'],['won','فاز','🥇','Our team won the match.'],['lost','ضيّع','🧭','I lost my pencil.']],
+  ins:[['Complete the sentence','أكمل الجملة'],['Underline the correct word','خط تحت الكلمة الصحيحة']],
+  ph:{n:'مراجعة الأصوات الطويلة',it:[['kite',['kite','kit']],['hope',['hope','hop']],['sheep',['sheep','ship']],['rain',['rain','ran']],['food',['food','foot']],['cake',['cake','cat']]]},
+  g:{tip:'who للأشخاص … which للأشياء … that للاثنين',it:[['The police officer ____ found the boy is kind.','who',['which','where']],['The rocket ____ went to space was big.','which',['who','when']]]},
+  o:[['we','s'],['visited','v'],['our','p'],['grandmother','p']],
+  tf:[['Our team won the match.',true],['When you lose your bag, you find it.',false]]}
+];
+const SENT2={'We went to a concert last night.':'رحنا حفلة موسيقية أمس بالليل.','He plays the drum.':'يعزف على الطبل.','She has played the violin for two years.':'تعزف الكمان من سنتين.','My uncle plays the oud.':'عمي يعزف على العود.','The oud is a traditional instrument.':'العود آلة موسيقية تقليدية.','I like classical music.':'أحب الموسيقى الكلاسيكية.','Jazz music is fun.':'موسيقى الجاز ممتعة.','This is a traditional Saudi dress.':'هذا لبس سعودي تقليدي.',
+ 'We went to a festival in Riyadh.':'رحنا مهرجان في الرياض.','She won a prize.':'فازت بجائزة.','I got an invitation to the party.':'جتني دعوة للحفلة.','He is a member of the chess club.':'هو عضو في نادي الشطرنج.','I play chess online.':'ألعب شطرنج على الإنترنت.','I am bored at home.':'أنا طفشان في البيت.','How long have you played chess?':'من متى تلعب شطرنج؟','This puzzle is hard.':'هذا اللغز صعب.',
+ 'I collect stamps.':'أجمع طوابع.','This stamp is very old.':'هذا الطابع قديم جدًا.','I read a magazine every week.':'أقرأ مجلة كل أسبوع.','He likes Arabic poetry.':'يحب الشعر العربي.','We did an experiment at school.':'سوينا تجربة في المدرسة.','The pyramids are in Egypt.':'الأهرامات في مصر.','We have lunch at midday.':'نتغدى الظهر.','I sleep before midnight.':'أنام قبل منتصف الليل.',
+ 'The astronaut traveled to space.':'رائد الفضاء سافر للفضاء.','The rocket is very fast.':'الصاروخ سريع جدًا.','A satellite goes around the Earth.':'القمر الصناعي يدور حول الأرض.','Earth is a planet.':'الأرض كوكب.','We live on the Earth.':'نعيش على الأرض.','Astronauts work in space.':'رواد الفضاء يشتغلون في الفضاء.','She designed a robot.':'صممت روبوت.','We recorded a video message.':'سجلنا رسالة فيديو.',
+ 'An AI specialist works with computers.':'متخصص الذكاء الاصطناعي يشتغل مع الكمبيوتر.','Robots use artificial intelligence.':'الروبوتات تستخدم الذكاء الاصطناعي.','A robotics engineer builds robots.':'مهندس الروبوتات يبني روبوتات.','A cybersecurity analyst keeps our data safe.':'محلل الأمن السيبراني يحمي بياناتنا.','My father has a business.':'أبوي عنده تجارة.','The police found the missing boy.':'الشرطة لقت الولد المفقود.','Mom was worried about me.':'أمي كانت قلقانة علي.','I want to join the chess club.':'أبي أنضم لنادي الشطرنج.',
+ 'The ambulance came quickly.':'الإسعاف جا بسرعة.','There was a fire in the house.':'صار حريق في البيت.','The firefighter saved the cat.':'رجل الإطفاء أنقذ القطوة.','The fire truck is at the fire station.':'سيارة الإطفاء في مركز الإطفاء.','The fire truck is red.':'سيارة الإطفاء حمرا.','The police officer helped us.':'الشرطي ساعدنا.','We went to the police station.':'رحنا مركز الشرطة.','This TV program is fun.':'هذا البرنامج ممتع.',
+ 'They traveled to Jeddah.':'سافروا جدة.','We recorded a video.':'سجلنا فيديو.','I have just returned home.':'توني راجع البيت.','We visited our grandmother.':'زرنا جدتي.','Dad parked the car.':'أبوي وقّف السيارة.','I found my bag.':'لقيت شنطتي.','Our team won the match.':'فريقنا فاز بالمباراة.','I lost my pencil.':'ضيعت قلمي.'};
+const ACC2={concert:['حفلة','حفل','حفلة موسيقية'],drum:['طبل','طبلة'],violin:['كمان','كمنجة'],oud:['عود'],instrument:['آلة','آلة موسيقية','اداة'],classical:['كلاسيكي','كلاسيك'],jazz:['جاز'],traditional:['تقليدي','شعبي'],festival:['مهرجان'],prize:['جائزة'],invitation:['دعوة','عزيمة'],member:['عضو'],online:['اونلاين','انترنت','على النت'],bored:['طفشان','ملان','زهقان','مليت','طفش'],chess:['شطرنج'],puzzle:['لغز','احجية','بازل'],
+ collect:['يجمع','جمع'],stamp:['طابع','طوابع'],magazine:['مجلة'],poetry:['شعر','قصائد'],experiment:['تجربة'],pyramid:['هرم','اهرام','اهرامات'],midday:['الظهر','ظهر','منتصف النهار'],midnight:['نص الليل','منتصف الليل'],astronaut:['رائد فضاء','رائد'],rocket:['صاروخ'],satellite:['قمر صناعي'],planet:['كوكب'],Earth:['الارض','ارض'],space:['فضاء'],design:['يصمم','تصميم','صمم'],'video message':['رسالة فيديو','فيديو'],
+ 'AI specialist':['متخصص ذكاء اصطناعي','متخصص'],'artificial intelligence':['ذكاء اصطناعي'],'robotics engineer':['مهندس روبوتات','مهندس روبوت'],'cybersecurity analyst':['محلل امن سيبراني','امن سيبراني'],business:['تجارة','بزنس','شغل','عمل'],missing:['مفقود','ضايع'],worried:['قلقان','خايف','قلق'],join:['ينضم','انضم','يشترك'],
+ ambulance:['اسعاف'],fire:['نار','حريق'],firefighter:['رجل اطفاء','اطفائي','اطفاء'],'fire station':['مركز اطفاء','الدفاع المدني'],'fire truck':['سيارة اطفاء'],'police officer':['شرطي','شرطة','عسكري'],'police station':['مركز شرطة'],program:['برنامج'],
+ traveled:['سافر'],recorded:['سجل'],returned:['رجع','عاد'],visited:['زار'],parked:['وقف','ركن','صف'],found:['لقى','وجد','حصل'],won:['فاز','كسب'],lost:['ضيع','فقد','ضاع']};
+DAYS.push(...W2);
+
 const SENT_AR={"The butterfly has beautiful wings.": "الفراشة عندها أجنحة جميلة.", "A beetle is a small insect.": "الخنفساء حشرة صغيرة.", "An ant is an insect.": "النملة حشرة.", "A bird has two wings.": "الطير عنده جناحين.", "Dinosaurs lived a long time ago.": "الديناصورات عاشت من زمان طويل.", "The tortoise is very slow.": "السلحفاة بطيئة جدًا.", "Camels live in the desert.": "الجمال تعيش في الصحراء.", "The eagle can fly high.": "النسر يقدر يطير عالي.", "An octopus has eight arms.": "الأخطبوط عنده ثمان أذرع.", "The swan is white.": "البجعة لونها أبيض.", "A nest is where birds lay their eggs.": "العش هو المكان اللي تبيض فيه الطيور.", "The desert is hot and dry.": "الصحراء حارة وجافة.", "Ducks swim in the pond.": "البط يسبح في البركة.", "Bears have thick fur.": "الدببة عندها فرو كثيف.", "My cat is soft and furry.": "قطوتي ناعمة وفروها كثيف.", "Lions are wild animals.": "الأسود حيوانات برية متوحشة.", "Dinosaurs are extinct.": "الديناصورات منقرضة.", "An elephant is very heavy.": "الفيل ثقيل جدًا.", "Please be quiet in the library.": "لو سمحت خلك هادي في المكتبة.", "Don't touch the insect!": "لا تلمس الحشرة!", "An octopus is a strange creature.": "الأخطبوط مخلوق غريب.", "He looks like his father.": "هو يشبه أبوه.", "Camels can make long journeys.": "الجمال تقدر تسوي رحلات طويلة.", "I look after my cat.": "أنا أعتني بقطوتي.", "I write with my right hand.": "أكتب بيدي اليمين.", "I have ten fingers.": "عندي عشرة أصابع.", "I hurt my toe.": "عوّرت إصبع رجلي.", "He fell and hurt his knee.": "طاح وعوّر ركبته.", "My elbow is sore.": "كوعي يوجعني.", "Put a bandage on the cut.": "حط ضماد على الجرح.", "Take this medicine after lunch.": "خذ هذا الدواء بعد الغدا.", "You buy medicine from a pharmacy.": "تشتري الدواء من الصيدلية.", "Wash your hands with soap.": "اغسل يدينك بالصابون.", "Be careful with the knife.": "انتبه من السكين.", "I have a sore throat.": "حلقي يوجعني.", "He has a broken leg.": "رجله مكسورة.", "Don't burn your hand.": "لا تحرق يدك.", "Be careful! Don't fall over.": "انتبه! لا تطيح.", "I eat a cookie with milk.": "آكل بسكويتة مع حليب.", "Wear a helmet on your bike.": "البس خوذة وأنت على السيكل.", "I eat bread for breakfast.": "آكل خبز على الفطور.", "I have cereal with milk.": "آكل كورن فليكس مع حليب.", "I eat an egg every morning.": "آكل بيضة كل صباح.", "Eat with a fork.": "كل بالشوكة.", "Eat soup with a spoon.": "كل الشوربة بالملعقة.", "I drink milk every day.": "أشرب حليب كل يوم.", "I like green olives.": "أحب الزيتون الأخضر.", "Strawberries are red and sweet.": "الفراولة حمرا وحلوة.", "I like bread with jam.": "أحب الخبز مع المربى.", "Add a little salt and pepper.": "حط شوي ملح وفلفل.", "Add a little salt.": "حط شوي ملح.", "We had pizza for dinner.": "أكلنا بيتزا على العشا.", "We took a taxi to the airport.": "ركبنا تاكسي للمطار.", "My father wears a tie.": "أبوي يلبس ربطة عنق.", "A journalist writes the news.": "الصحفي يكتب الأخبار.", "Close the gate, please.": "سكّر البوابة لو سمحت."};
 const GLOSS={"a": "(أداة: واحد)", "an": "(أداة: واحد)", "the": "الـ (أداة تعريف)", "is": "يكون (مفرد)", "are": "يكونون (جمع)", "am": "أكون", "i": "أنا", "you": "أنت", "he": "هو", "she": "هي", "it": "هو/هي (لغير العاقل)", "we": "نحن", "they": "هم", "my": "حقي / ـي", "your": "حقك / ـك", "his": "حقه / ـه", "their": "حقهم / ـهم", "has": "عنده", "have": "عندي / عندهم", "had": "كان عنده / أكلنا", "can": "يقدر", "in": "في", "on": "على", "with": "مع / بـ", "to": "إلى / لـ", "for": "لـ / على", "from": "من", "by": "بواسطة", "of": "من", "and": "و", "if": "إذا", "very": "جدًا", "too": "كثير / بزيادة", "this": "هذا", "where": "وين / المكان اللي", "be": "كن / يكون", "don't": "لا (نهي)", "please": "لو سمحت", "beautiful": "جميل", "small": "صغير", "long": "طويل", "slow": "بطيء", "high": "عالي", "white": "أبيض", "hot": "حار", "dry": "جاف", "thick": "كثيف", "soft": "ناعم", "strange": "غريب", "right": "يمين / صح", "green": "أخضر", "red": "أحمر", "sweet": "حلو", "careful": "منتبه / حذر", "sick": "مريض", "better": "أحسن", "alive": "حي", "two": "اثنين", "eight": "ثمانية", "ten": "عشرة", "twenty": "عشرين", "every": "كل", "ant": "نملة", "bird": "طير", "birds": "طيور", "eagles": "نسور", "insects": "حشرات", "wings": "أجنحة", "arms": "أذرع", "eggs": "بيض", "ducks": "بط", "bears": "دببة", "lions": "أسود", "animals": "حيوانات", "pets": "حيوانات أليفة", "cat": "قطوة", "elephant": "فيل", "father": "أب", "library": "مكتبة", "mountains": "جبال", "sea": "بحر", "spring": "الربيع", "time": "وقت", "ago": "قبل / من زمان", "today": "اليوم", "day": "يوم", "morning": "صباح", "breakfast": "فطور", "lunch": "غدا", "dinner": "عشا", "food": "أكل", "soup": "شوربة", "fingers": "أصابع", "hands": "يدين", "leg": "رجل", "throat": "حلق", "cut": "جرح", "fire": "نار", "bike": "سيكل (دراجة)", "airport": "مطار", "news": "أخبار", "kind": "نوع", "journeys": "رحلات", "olives": "زيتون", "strawberries": "فراولة", "lived": "عاش", "live": "يعيش", "lives": "يعيش", "fly": "يطير", "swim": "يسبح", "lay": "تبيض / تحط", "looks": "يشبه / يبدو", "make": "يسوي", "write": "أكتب", "writes": "يكتب", "hurt": "عوّر / جرح", "fell": "طاح", "put": "حط", "take": "خذ", "buy": "يشتري", "wash": "اغسل", "eat": "ياكل", "eaten": "مأكول (ينأكل)", "eating": "ياكل الحين", "feel": "يحس", "drink": "يشرب", "like": "يحب / يشبه", "add": "أضف / حط", "took": "أخذنا / ركبنا", "wear": "البس", "wears": "يلبس", "close": "سكّر", "seen": "يُشاف", "found": "موجود / يُلقى", "much": "كثير", "butterfly": "فراشة", "beetle": "خنفساء", "insect": "حشرة", "wing": "جناح", "dinosaur": "ديناصور", "tortoise": "سلحفاة", "camel": "جمل", "eagle": "نسر", "octopus": "أخطبوط", "swan": "بجعة", "nest": "عُش", "desert": "صحراء", "pond": "بركة", "fur": "فرو", "furry": "فروه كثيف", "wild": "بري متوحش", "extinct": "منقرض", "heavy": "ثقيل", "quiet": "هادئ", "touch": "يلمس", "creature": "مخلوق", "look like": "يشبه", "journey": "رحلة", "look after": "يعتني بـ", "hand": "يد", "finger": "إصبع", "toe": "إصبع القدم", "knee": "ركبة", "elbow": "كوع", "bandage": "ضماد", "medicine": "دواء", "pharmacy": "صيدلية", "soap": "صابون", "knife": "سكين", "sore": "يوجع", "broken": "مكسور", "burn": "يحرق", "fall over": "يطيح", "cookie": "بسكويتة", "helmet": "خوذة", "bread": "خبز", "cereal": "كورن فليكس", "egg": "بيضة", "fork": "شوكة", "spoon": "ملعقة", "milk": "حليب", "olive": "زيتون", "strawberry": "فراولة", "jam": "مربى", "pepper": "فلفل", "salt": "ملح", "pizza": "بيتزا", "taxi": "تاكسي", "tie": "ربطة عنق", "journalist": "صحفي", "gate": "بوابة", "quiz": "words1"};
+Object.assign(SENT_AR,SENT2);Object.assign(GLOSS,Object.fromEntries(W2.flatMap(d=>d.w.map(x=>[x[0].toLowerCase(),x[1]]))));
 const ALLW=DAYS.flatMap((d,i)=>d.w.map(x=>({w:x[0],ar:x[1],e:x[2],s:x[3],d:i+1})));
 const WMAP=Object.fromEntries(ALLW.map(x=>[x.w,x]));
 
@@ -307,7 +377,7 @@ function buddy(sz){return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 10
 
 /* ================= building questions ================= */
 /* ===== categories + accepted Arabic meanings ===== */
-const CAT={};DAYS.forEach((d,i)=>d.w.forEach(x=>CAT[x[0]]=i<3?'animal':i===3?'body':i===5?'food':'misc'));
+const CAT={};DAYS.forEach((d,i)=>d.w.forEach(x=>CAT[x[0]]=i<3?'animal':i===3?'body':i===5?'food':i>=7&&i<=9?'hobby':i===10?'space':i===11?'jobs':i===12?'emergency':i===13?'verb':'misc'));
 ['soap','knife','sore','broken','burn','fall over'].forEach(w=>CAT[w]='body');['cookie','jam','pepper','salt','pizza'].forEach(w=>CAT[w]='food');
 const ACC={butterfly:['فراشة'],beetle:['خنفساء','خنفسا','خنفسه'],insect:['حشرة'],wing:['جناح','اجنحه'],dinosaur:['ديناصور'],tortoise:['سلحفاة','سلحفات'],camel:['جمل','بعير','ناقة'],eagle:['نسر','عقاب'],
  octopus:['اخطبوط'],swan:['بجعة','بجع','وزه'],nest:['عش'],desert:['صحراء','صحرا','بر'],pond:['بركة','بحيره','مستنقع'],fur:['فرو','فروه','شعر'],furry:['فروي','له فرو','كثيف الفرو','فروه كثيف','منفوش','فرو كثيف'],wild:['بري','متوحش','وحشي','بري متوحش'],
@@ -316,6 +386,7 @@ const ACC={butterfly:['فراشة'],beetle:['خنفساء','خنفسا','خنف�
  soap:['صابون'],knife:['سكين','سكينه'],sore:['يوجع','يالم','ملتهب','الم','وجع','مؤلم','يعور'],broken:['مكسور','مكسوره','كسر'],burn:['يحرق','حرق','يحترق','حريق'],'fall over':['يطيح','يسقط','طاح','سقط','يقع','يطيح على الارض'],cookie:['بسكويت','بسكويته','كوكيز','كعكه'],helmet:['خوذة','كاسك'],
  bread:['خبز','عيش'],cereal:['كورن فليكس','حبوب','سريال','حبوب الافطار','كورنفلكس'],egg:['بيضة','بيض'],fork:['شوكة'],spoon:['ملعقة','خاشوقه','خاشوقة'],milk:['حليب','لبن'],olive:['زيتون','زيتونه'],strawberry:['فراولة'],
  jam:['مربى','مربي'],pepper:['فلفل'],salt:['ملح'],pizza:['بيتزا'],taxi:['تاكسي','سياره اجره','تكسي'],tie:['ربطة عنق','كرفته','كرافته','ربطه'],journalist:['صحفي','صحافي','مراسل'],gate:['بوابة','باب']};
+Object.assign(ACC,ACC2);
 const normAr=s=>String(s||'').normalize('NFKC').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g,'').replace(/[ی]/g,'ي').replace(/[ک]/g,'ك').replace(/[ہەھۀ]/g,'ه').replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').split(/[\s\/،,.]+/).filter(Boolean).map(t=>t.length>3&&t.startsWith('ال')?t.slice(2):t).join('');
 function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>1)return 9;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 function arOk(input,w){const n=normAr(input);if(!n)return false;const cands=[WMAP[w]?WMAP[w].ar:'',...(ACC[w]||[])].map(normAr).filter(Boolean).flatMap(c=>c.endsWith('ه')?[c,c.slice(0,-1)+'ات']:[c]);
@@ -394,8 +465,8 @@ const GRAM=[
 ];
 
 /* ===== ريان يقول ===== */
-const ACT={choose:['✔️','أختار الإجابة'],circle:['⭕','أرسم دائرة'],match:['🔗','أوصّل'],order:['🔀','أرتب الكلمات'],fill:['✏️','أكمل الناقص'],write:['✍️','أكتب الكلمة'],tf:['✅❌','أقول صح أو خطأ'],answer:['💬','أجاوب على السؤال'],brackets:['🧰','أنفذ اللي بين القوسين'],fixverb:['🔧','أصحح الفعل'],underline:['➖','أخط تحت']};
-const CMDS=[['Choose the correct answer','choose'],['Circle the correct word','circle'],['Match the word with the picture','match'],['Rearrange the words to make a sentence','order'],['Fill in the missing letters','fill'],['Complete the sentence','fill'],['Write the word under the picture','write'],['Read then answer True or False','tf'],['Answer the following questions','answer'],['Do as shown between brackets','brackets'],['Correct the verb','fixverb'],['Underline the correct word','underline'],['Complete with words from the box','fill']];
+const ACT={choose:['✔️','أختار الإجابة'],circle:['⭕','أرسم دائرة'],match:['🔗','أوصّل'],order:['🔀','أرتب الكلمات'],fill:['✏️','أكمل الحروف الناقصة'],complete:['✍️','أكمل الجملة'],box:['📦','أختار كلمة من الصندوق'],write:['✍️','أكتب الكلمة'],tf:['✅❌','أقول صح أو خطأ'],answer:['💬','أجاوب على السؤال'],brackets:['🧰','أنفذ اللي بين القوسين'],fixverb:['🔧','أصحح الفعل'],underline:['➖','أخط تحت']};
+const CMDS=[['Choose the correct answer','choose'],['Circle the correct word','circle'],['Match the word with the picture','match'],['Rearrange the words to make a sentence','order'],['Fill in the missing letters','fill'],['Complete the sentence','complete'],['Write the word under the picture','write'],['Read then answer True or False','tf'],['Answer the following questions','answer'],['Do as shown between brackets','brackets'],['Correct the verb','fixverb'],['Underline the correct word','underline'],['Complete with words from the box','box']];
 
 /* ===== monsters, points ===== */
 function monLabel(k){const [t,v]=[k.slice(0,1),k.slice(2)];if(t==='w')return (WMAP[v]?WMAP[v].e+' ':'')+v;if(t==='b')return '🧱 '+v;if(t==='i')return '🎮 '+v.split(' ').slice(0,2).join(' ');if(t==='g'){const g=GRAM.find(x=>x&&x.id===v);return '🧩 '+(g?g.n:v)}if(t==='t'){return '👯 '+v.replace('-',' / ')}return v}
@@ -417,7 +488,7 @@ function mastered(it){
  if(it.cmd){const c=S.ins&&S.ins[it.cmd];if(c&&c.ok>=3&&!c.miss)return true}
  if(it.gid){const g=S.gram&&S.gram[it.gid];if(g&&g.ok>=6&&(g.days||[]).length>=2&&!(S.mon&&S.mon['g:'+it.gid]&&!S.mon['g:'+it.gid].beaten))return true}
  return false}
-const PTS2={spellc:3,tiles:4,step:2,pic:1,word:1,ph:1,mean:2,sent:2,ins:2,spell:3,gap:5,fix:5,brk:5,notice:2,tf:3,order:4,typeAr:3,typeEn:4,rec:1,cmd:4,act:1,bh:2,bm:2,twin:4};
+const PTS2={box:3,answer:3,spellc:3,tiles:4,step:2,pic:1,word:1,ph:1,mean:2,sent:2,ins:2,spell:3,gap:5,fix:5,brk:5,notice:2,tf:3,order:4,typeAr:3,typeEn:4,rec:1,cmd:4,act:1,bh:2,bm:2,twin:4};
 const ptsOf=it=>mastered(it)?0:(PTS2[it.k]||1);
 /* ===== new item builders ===== */
 function qBaseHear(b){return{k:'bh',t:'mc',prompt:'اسمع، وأي كلمة سمعت؟ (ركّز في الحروف)',say:b.w,opts:shuffle([b.w,...lookAlike(b.w,3)]),a:b.w,en:1,bw:b.w,mk:'b:'+b.w,word:'🧱 '+b.w}}
@@ -438,8 +509,9 @@ const gramOf=n=>{for(let i=Math.min(n,GRAM.length)-1;i>=0;i--)if(GRAM[i])return 
 const twinOf=n=>TWINS[Math.max(0,Math.min(n-3,TWINS.length-1))];
 const baseOf=n=>BASE[Math.max(0,Math.min(n-3,BASE.length-1))].map(x=>BMAP[x[0]]);
 /* ===== spelling choices (one-letter-different) + letter tiles ===== */
-const REALW=new Set([...ALLW.map(x=>x.w),...Object.keys(BMAP),...LOOK,'tortoises','camels','eggs','legs']);
-function misspell(word){const s=word.toLowerCase(),V='aeiou',out=new Set();
+const REALW=new Set([...ALLW.map(x=>x.w.toLowerCase()),...Object.keys(BMAP),...LOOK,...'tortoises camels eggs legs win wine ran run son sun sit bat bet but bit hit hut pin pun cut dig fan fin fun bag bug map mop rest test last list farm firm fine kit tap cap man men ten tan pet pat sat bad hate late let note hop hope rob robe code cod pool pull foot boot soon rain ran pain pan play plan day dad wait wet paid pad sheep ship feet fit seat leave heat lot lots wan won one own'.split(' ')]);
+function misspell(word){const cap=/^[A-Z]/.test(word);return misspell0(word).map(x=>cap?x[0].toUpperCase()+x.slice(1):x)}
+function misspell0(word){const s=word.toLowerCase(),V='aeiou',out=new Set();
  const R=[
   ()=>{const idx=[...s].map((c,i)=>V.includes(c)&&i>0?i:-1).filter(i=>i>0);if(!idx.length)return;const i=rnd(idx);return s.slice(0,i)+rnd([...V].filter(x=>x!==s[i]))+s.slice(i+1)},
   ()=>{const idx=[...s].map((c,i)=>i).filter(i=>i>0&&i<s.length-1&&s[i]!==s[i+1]&&s[i]!==' '&&s[i+1]!==' ');if(!idx.length)return;const i=rnd(idx);return s.slice(0,i)+s[i+1]+s[i]+s.slice(i+2)},
@@ -531,6 +603,100 @@ function gateResult(){
  $('#hm').onclick=()=>{if(pass||d.half){M=null;home()}else{const ws=workshop(wrong);M={id:'gate',day:n,mode:'workshop',rm:0,rp:0,gate:false,np:{},extra:{},items:[{t:'intro',ic:'🔧',h:'ورشة الإصلاح',p:'نشوف كل غلطة ونفهم ليش، وبعدها نتدرب عليها'},...ws,{t:'intro',ic:'🔒',h:'الحين اختبار التثبيت من جديد',p:'أسئلة جديدة على نفس المهارات. ركّز واقرأ كل كلمة 👆'}],i:0,c:0,t:0,run:0,wrong:[],dk:0,start:Date.now(),retry:new Set(),then:'gate'};next()}};
 }
 
+/* ===== week 2 grammar (days 8-14) ===== */
+GRAM.push(
+ {id:'pp',n:'الحاضر التام (have / has + V3)',f:'🔵 I / you / we / they + 🟢 have + 🟣 V3 … he / she / it + 🟢 has + 🟣 V3',ar:'سوّيت الشي من قبل: have/has + الفعل الثالث (played, collected, won)',ex:[['I have played the violin.','أنا عزفت الكمان من قبل.'],['She has won a prize.','هي فازت بجائزة.']],
+  no:['We have visited the pyramids.','have visited',['We','the pyramids']],
+  gap:[['I ____ collected stamps.','have',['has','am']],['He ____ won a prize.','has',['have','is']],['They have ____ chess.','played',['play','playing']]],
+  fix:[['She has (visit) the festival.','visited',['visit','visits']]],
+  brk:[['He has won a prize. (make it negative)',"He hasn't won a prize.",["He doesn't won a prize.","He hasn't win a prize."]]],
+  o:[['I','s'],['have','v'],['played','v'],['chess','p']]},
+ {id:'for',n:'How long + for / since',f:'🟢 for + مدة (two years) … 🟣 since + بداية (2020, Monday)',ar:'for مع المدة، since مع وقت البداية. والسؤال: How long have you …?',ex:[['I have played the drums for two years.','أعزف الطبل من سنتين.'],['She has collected stamps since 2020.','تجمع طوابع من 2020.']],
+  no:['How long have you played chess?','How long',['played','chess']],
+  gap:[["I've taken lessons ____ six years.",'for',['since','at']],['She has been interested ____ she was a baby.','since',['for','from']],['How long ____ you played the oud?','have',['has','did']]],
+  fix:[['How long has he (be) a member?','been',['be','was']]],
+  brk:[['You have played the violin for a year. (ask a question)','Have you played the violin for a year?',['Did you played the violin for a year?','You have played the violin for a year?']]],
+  o:[['how','p'],['long','p'],['have','v'],['you','s'],['played','v'],['chess','p']]},
+ {id:'just',n:'just ولا الماضي البسيط؟',f:'🟢 have / has + just + V3 (توه) … 🟣 yesterday / last week ← الماضي البسيط',ar:'just = توه صار. ولو فيه وقت ماضي محدد (yesterday, last week) نستخدم الماضي البسيط',ex:[['I have just returned from a trip.','توني راجع من رحلة.'],['I returned yesterday.','رجعت أمس.']],
+  no:['She has just finished her homework.','has just finished',['She','her homework']],
+  gap:[['I have ____ returned from the festival.','just',['yesterday','ago']],['We ____ the museum last week.','visited',['have visited','visit']],['He has just ____ a puzzle.','finished',['finish','finishing']]],
+  fix:[['Yesterday I (go) to a concert.','went',['have gone','go']]],
+  brk:[['They have just arrived. (ask a question)','Have they just arrived?',['Did they just arrived?','They have just arrived?']]],
+  o:[['I','s'],['have','v'],['just','p'],['finished','v'],['my','p'],['homework','p']]},
+ {id:'past',n:'الماضي البسيط',f:'🟢 V2: visited, played (ed) … أفعال شاذة: went, saw, won, found',ar:'شي صار وخلص: نضيف ed أو الشكل الشاذ. والنفي: didn\'t + الفعل الأصلي',ex:[['The astronaut traveled to space.','رائد الفضاء سافر للفضاء.'],['The firefighter found the cat.','رجل الإطفاء لقى القطوة.']],
+  no:['They visited the fire station last week.','visited',['They','last week']],
+  gap:[['Last year, he ____ a rocket.','designed',['designs','design']],['She ____ the prize yesterday.','won',['wins','win']],['We ____ a video message.','recorded',['record','records']]],
+  fix:[['The police officer (find) the missing boy.','found',['finded','finds']]],
+  brk:[['The astronaut went to space. (make it negative)',"The astronaut didn't go to space.",["The astronaut didn't went to space.",'The astronaut not go to space.']]],
+  o:[['the','s'],['astronaut','s'],['traveled','v'],['to','p'],['space','p']]},
+ {id:'pastprog',n:'الماضي المستمر (was / were + ing)',f:'🔵 I / he / she / it + 🟢 was + 🟣 ing … 🔵 we / you / they + 🟢 were + 🟣 ing',ar:'كان يسوي الشي في وقت معين بالماضي: was/were + فعل ing',ex:[['They were traveling when we called.','كانوا مسافرين لما اتصلنا.'],['She was reading at midnight.','كانت تقرأ نص الليل.']],
+  no:['He was playing the drum.','was playing',['He','the drum']],
+  gap:[['They ____ traveling when we recorded the video.','were',['was','are']],['I ____ reading a magazine at midnight.','was',['were','am']],['The firefighters were ____ the fire.','fighting',['fight','fought']]],
+  fix:[['We (watch) TV when the phone rang.','were watching',['was watching','watched']]],
+  brk:[['She was sleeping. (make it negative)',"She wasn't sleeping.",["She didn't sleeping.","She weren't sleeping."]]],
+  o:[['they','s'],['were','v'],['playing','v'],['chess','p']]},
+ {id:'when',n:'when / while',f:'🟢 الشي الطويل: was / were + ing … 🟣 when + شي صار فجأة (ماضي بسيط)',ar:'الشي الطويل بـ was/were + ing، والشي اللي قطعه فجأة بعد when بالماضي البسيط. while + الشي الطويل',ex:[['I was sleeping when the phone rang.','كنت نايم لما رن الجوال.'],['While he was cooking, the fire started.','وهو يطبخ بدأت النار.']],
+  no:['She was reading when the fire truck came.','when',['reading','truck']],
+  gap:[['I was watching TV ____ the fire started.','when',['while','because']],['____ we were playing, it started to rain.','While',['When','So']],['He was running when he ____ over.','fell',['falling','was fall']]],
+  fix:[['They were playing when the ambulance (arrive).','arrived',['arriving','arrive']]],
+  brk:[['You were sleeping when he called. (ask a question)','Were you sleeping when he called?',['Was you sleeping when he called?','Did you sleeping when he called?']]],
+  o:[['I','s'],['was','v'],['sleeping','v'],['when','p'],['he','p'],['called','p']]},
+ {id:'who',n:'who / which / that',f:'🟢 who للأشخاص … 🟣 which للأشياء والحيوانات … that للاثنين',ar:'who = اللي (للإنسان)، which = اللي (للأشياء)، that تصلح للاثنين',ex:[['The firefighter who was in the tree found the rabbit.','رجل الإطفاء اللي كان في الشجرة لقى الأرنب.'],["The fire truck which was outside didn't move.",'سيارة الإطفاء اللي كانت برا ما تحركت.']],
+  no:['The astronaut who went to space is famous.','who',['astronaut','space']],
+  gap:[['The police officer ____ found the boy is kind.','who',['which','where']],['The rocket ____ went to space was big.','which',['who','when']],['This is the prize ____ I won.','that',['who','where']]],
+  fix:[['The man who (drive) the ambulance is my uncle.','drives',['drive','driving']]],
+  brk:[['The girl won the prize. She is my sister. (join with who)','The girl who won the prize is my sister.',['The girl which won the prize is my sister.','The girl who she won the prize is my sister.']]],
+  o:[['the','s'],['firefighter','s'],['who','p'],['helped','p'],['us','p'],['is','v'],['brave','p']]}
+);
+Object.assign(GSTEPS,{
+ pp:[['He : نستخدم have ولا has؟','has',['have']],['I / you / we / they : have ولا has؟','have',['has']],['الفعل الثالث (V3) من play ؟','played',['plays','playing']],['الفعل الثالث من win ؟','won',['winned','win']]],
+ for:[['two years : مدة ولا بداية؟','مدة',['بداية']],['مدة ← for ولا since؟  ____ two years','for',['since']],['2020 : مدة ولا بداية؟','بداية',['مدة']],['بداية ← for ولا since؟  ____ 2020','since',['for']]],
+ just:[['just = ؟','توه / قبل شوي',['بكرة']],['yesterday : وقت ماضي محدد؟','نعم',['لا']],['وقت ماضي محدد ← الماضي البسيط:  I ____ yesterday.','returned',['have returned']],['just ← have + just + V3:  I have just ____ .','returned',['return']]],
+ past:[['last year / yesterday : ماضي ولا حاضر؟','ماضي',['حاضر']],['الماضي من visit ؟','visited',['visits']],['الماضي من go ؟','went',['goed']],["النفي في الماضي:  He ____ go to space.","didn't",["doesn't"]]],
+ pastprog:[['They : was ولا were؟','were',['was']],['He : was ولا were؟','was',['were']],['بعد was / were الفعل ياخذ:','ing',['ed']],['الصح:  I was ____ a book.','reading',['read']]],
+ when:[['الشي الطويل (كان نايم) ← ؟','was sleeping',['slept']],['الشي اللي صار فجأة (رن الجوال) ← ؟','rang',['was ringing']],['قبل الشي المفاجئ نكتب:','when',['while']]],
+ who:[['firefighter : شخص ولا شي؟','شخص',['شي']],['شخص ← ؟','who',['which']],['rocket : شخص ولا شي؟','شي',['شخص']],['شي ← ؟','which',['who']]]
+});
+
+/* ===== command focus: one command a day, each with its own hand action ===== */
+const CMDAR=Object.fromEntries([...DAYS.flatMap(d=>d.ins),['Underline the correct word','خط تحت الكلمة الصحيحة'],['Match the word with the picture','صِل الكلمة بالصورة'],['Complete with words from the box','أكمل بكلمات من الصندوق']]);
+const DEMO={underline:'تخط خط تحت الكلمة الصح ➖',circle:'ترسم دائرة حول الصح ⭕',fill:'تكتب الحرف الناقص في الكلمة ✏️',box:'تاخذ كلمة من الصندوق 📦 وتحطها في الفراغ',complete:'تكمل الجملة بالكلمة المناسبة ✍️',choose:'تختار الإجابة الصح من الخيارات ✔️',order:'ترتب الكلمات وتطلع جملة 🔀',write:'تكتب اسم الصورة 🖼️',tf:'تقرأ الجملة وتقول صح ولا خطأ ✅❌',fixverb:'تصحح الفعل اللي بين القوسين 🔧',brackets:'تسوي المطلوب بين القوسين 🧰 (نفي أو سؤال)',answer:'تجاوب على السؤال 💬',match:'توصل الكلمة بالصورة 🔗'};
+const ANS=[['Where do camels live?','In the desert.',['In the sea.','In a nest.']],['What can an eagle do?','It can fly high.',['It can swim.','It can read.']],['What has eight arms?','An octopus.',['A camel.','A beetle.']],['Where do you buy medicine?','From a pharmacy.',['From a desert.','From a pond.']],['What do you wear on your bike?','A helmet.',['A tie.','A bandage.']],['What do you eat soup with?','A spoon.',['A fork.','A knife.']],['Where do astronauts work?','In space.',['In a pond.','In a pharmacy.']],['Who saves people from fire?','A firefighter.',['A journalist.','A pilot.']]];
+function learnedWords(){return ALLW.filter(w=>w.d<=S.day)}
+function doItem(c){const [en,act]=c;const L=learnedWords();const w=rnd(L);const sw=rnd(L.filter(x=>canSent(x)))||w;let it;
+ const gs=GRAM.filter((g,i)=>g&&i<S.day);
+ if(act==='underline')it=qAct('underline');
+ else if(act==='circle')it=qAct('circle');
+ else if(act==='fill')it=qSpell(w,1);
+ else if(act==='box'){const s=sw.s.replace(new RegExp('\\b'+sw.w+'\\w*','i'),'____');const pool=L.filter(x=>!x.w.includes(' ')&&x.w!==sw.w);it={k:'box',t:'mc',showEn:s,small:1,read:1,boxed:1,opts:shuffle([sw.w,...shuffle(pool).slice(0,2).map(x=>x.w)]),a:sw.w,en:1,word:sw.w}}
+ else if(act==='complete')it=qSent(sw);
+ else if(act==='choose')it=gs.length?qGram(rnd(gs),'gap',rnd(rnd(gs).gap)):qMean(w);
+ else if(act==='order')it=qOrder(rnd(DAYS.slice(0,S.day).map(d=>d.o)));
+ else if(act==='write')it=qTiles(w);
+ else if(act==='tf'){it=qTF(rnd(DAYS.slice(0,S.day).flatMap(d=>d.tf)));it.read=1}
+ else if(act==='fixverb')it=gs.length?qGram(rnd(gs),'fix',rnd(gs).fix[0]):qSpell(w,1);
+ else if(act==='brackets')it=gs.length?qGram(rnd(gs),'brk',rnd(gs).brk[0]):qMean(w);
+ else if(act==='answer'){const a=rnd(ANS);it={k:'answer',t:'mc',showEn:a[0],small:1,read:1,opts:shuffle([a[1],...a[2]]),a:a[1],en:1,word:a[0]}}
+ else it=qWord(w);
+ it=Object.assign({},it,{ins:[en,''],cmd:en,mk:'i:'+en,doIt:1});delete it.tip;return it}
+function focusCmd(){const n=S.day,D=DAYS[Math.min(n,DAYS.length)-1];const st=S.ins||{};
+ const sc=c=>{const x=st[c[0]]||{};return (x.miss||0)*2-(x.ok||0)};
+ const weak=CMDS.filter(c=>(st[c[0]]||{}).miss).sort((a,b)=>sc(b)-sc(a));
+ return weak[0]||CMDS.find(c=>c[0]===D.ins[0][0])||CMDS[0]}
+function showCmdCard(it){const [en,act]=it.c;
+ app.innerHTML=`<div class="card learn">${prog()}<p class="q">🎯 أمر اليوم</p><div class="big s en">${tapEn(en)}</div><div class="ar">${esc(CMDAR[en]||'')}</div>
+  <div class="formula" style="margin-top:12px;font-size:21px">${ACT[act][0]} ${esc(DEMO[act]||ACT[act][1])}</div>
+  <button class="say" id="sp">🔊 اسمعه</button><p style="color:var(--mute)">الحين بيجيك الأمر بالإنجليزي بس، وأنت تنفذه بيدك 💪</p><button class="next" id="nx">فهمت ✓</button></div>`;
+ speak(en,.75);$('#sp').onclick=()=>speak(en,.75);$('#nx').onclick=()=>{M.i++;next()}}
+/* ===== ch / sh ===== */
+const CHSH_TIP='🚂 ch = «تش» مثل القطار تشو تشو … 🤫 sh = «ششش» مثل لما تقول اسكت';
+const CHSH=[['chair','ch'],['ship','sh'],['cheese','ch'],['shoe','sh'],['chess','ch'],['shop','sh'],['lunch','ch'],['fish','sh'],['chicken','ch'],['sheep','sh']];
+const qChSh=x=>({k:'ph',t:'mc',prompt:'اسمع الكلمة: فيها صوت ch ولا sh؟',tip:CHSH_TIP,say:x[0],opts:['ch','sh'],keep:1,a:x[1],en:1,chsh:1,word:'ch/sh: '+x[0]});
+/* ===== Arabic letter keyboard (avoids the device keyboard's auto-complete) ===== */
+const AR_ALL='ابتثجحخدذرزسشصضطظعغفقكلمنهوية'.split('');
+function arKeys(w){const base=String((WMAP[w]||{}).ar||'').split(/[\/،]/)[0].replace(/[ً-ْـ]/g,'');const need=[...new Set(base.replace(/\s/g,'').split(''))];
+ const extra=shuffle(AR_ALL.filter(c=>!need.includes(c))).slice(0,Math.max(4,12-need.length));return{keys:shuffle([...need,...extra]),space:/\s/.test(base)}}
+
 const others=(w,k,n,pool)=>{const base=(pool||ALLW).filter(x=>x.w!==w.w&&x[k]!==w[k]);const same=shuffle(base.filter(x=>CAT[x.w]===CAT[w.w]));const rest=shuffle(base.filter(x=>CAT[x.w]!==CAT[w.w]));return [...same,...rest].slice(0,n).map(x=>x[k])};
 function qPic(w){return{k:'pic',t:'mc',lbl:w.w,say:w.w,prompt:'اسمع الكلمة، واختر صورتها',opts:shuffle([w.e,...others(w,'e',3)]),a:w.e,pic:1,word:w.w}}
 function qWord(w){return{k:'word',t:'mc',prompt:'وش اسم هذي الصورة بالإنجليزي؟',show:w.e,showPic:1,opts:shuffle([w.w,...others(w,'w',3)]),a:w.w,en:1,word:w.w}}
@@ -540,7 +706,7 @@ function qSent(w){const _r=qSent0(w);_r.np=1;return _r}
 function qSent0(w){const blank=w.s.replace(new RegExp('\\b'+w.w+'\\w*','i'),'____');const pool=ALLW.filter(x=>!x.w.includes(' '));return{k:'sent',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],showEn:blank,small:1,opts:shuffle([w.w,...others(w,'w',2,pool)]),a:w.w,en:1,word:w.w}}
 function qInsAr(x){const pool=DAYS.flatMap(d=>d.ins);return{k:'ins',t:'mc',prompt:'هذا أمر في ورقة الاختبار. وش معناه؟',showEn:x[0],small:1,opts:shuffle([x[1],...shuffle(pool.filter(y=>y[1]!==x[1]).map(y=>y[1])).slice(0,3)]),a:x[1],ar:1,word:x[0]}}
 function qInsEn(x){const pool=DAYS.flatMap(d=>d.ins);return{k:'ins',t:'mc',prompt:`اختر الأمر اللي معناه: «${x[1]}»`,opts:shuffle([x[0],...shuffle(pool.filter(y=>y[0]!==x[0]).map(y=>y[0])).slice(0,2)]),a:x[0],en:1,small:1,word:x[0]}}
-function qPh(p,label){const [say,o]=p;const opts=Array.isArray(o)?o:[...o];const a=Array.isArray(o)?o[0]:say;const isSound=opts.every(x=>x==='ch'||x==='sh');return{k:'ph',t:'mc',prompt:isSound?'اسمع الكلمة: فيها صوت ch ولا sh؟':(opts[0].length===1?'اسمع اسم الحرف، واختره':'اسمع، وأي كلمة سمعت؟'),say,opts:shuffle(opts),a,en:1,word:label+': '+say}}
+function qPh(p,label){const [say,o]=p;const opts=Array.isArray(o)?o:[...o];const a=Array.isArray(o)?o[0]:say;const isSound=opts.every(x=>x==='ch'||x==='sh');return{k:'ph',t:'mc',...(isSound?{tip:CHSH_TIP,chsh:1}:{}),prompt:isSound?'اسمع الكلمة: فيها صوت ch ولا sh؟':(opts[0].length===1?'اسمع اسم الحرف، واختره':'اسمع، وأي كلمة سمعت؟'),say,opts:shuffle(opts),a,en:1,word:label+': '+say}}
 function qGap(g,tip){return{k:'gap',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],tip,showEn:g[0],small:1,opts:shuffle([g[1],...g[2]]),a:g[1],en:1,word:'قاعدة: '+g[0]}}
 function qOrder(o){return{k:'order',t:'order',ins:['Rearrange the words to make a sentence','رتّب الكلمات لتكوين جملة'],parts:o,a:o.map(x=>x[0]).join(' '),word:'ترتيب: '+o.map(x=>x[0]).join(' ')}}
 function qTF(t){return{k:'tf',t:'mc',ins:['Read then answer True or False','اقرأ ثم أجب بصح أو خطأ'],showEn:t[0],small:1,opts:['True','False'],keep:1,a:t[1]?'True':'False',en:1,word:'صح/خطأ: '+t[0]}}
@@ -594,10 +760,12 @@ function build0(id){
   const lt=n>1&&n<=7?[{t:'intro',ic:'🔠',h:'تحمية الحروف',p:'G و J … E و I و Y … ركّز في الاسم'},...shuffle(LETTERS).slice(0,2).map(p=>qPh(p,'أسماء الحروف'))]:[];
   const C=['Choose the correct answer','اختر الإجابة الصحيحة'],R=['Circle the correct word','ضع دائرة حول الكلمة الصحيحة'];
   const ct=(n===2||n===7)?[{t:'contrast'},...insPair(C,R)]:[];
-  const today=D.ins.map(x=>CMDS.find(c=>c[0]===x[0])||[x[0],'choose']);
-  const weak=CMDS.filter(c=>!today.includes(c)).sort((a,b)=>{const A=(S.ins||{})[a[0]]||{},B2=(S.ins||{})[b[0]]||{};return ((B2.miss||0)-(A.miss||0))||((A.ok||0)-(B2.ok||0))||Math.random()-.5}).slice(0,3);
+  const F=focusCmd();const todays=D.ins.map(x=>CMDS.find(c=>c[0]===x[0])).filter(c=>c&&c!==F);
+  const oth=shuffle(CMDS.filter(c=>c!==F&&!todays.includes(c))).slice(0,2);
+  const chs=((S.snd||{}).ok||0)<8?shuffle(CHSH).slice(0,2).map(qChSh):[];
   const ph=n<=2?D.ph.it:shuffle(D.ph.it).slice(0,4);
-  return [...lt,...ct,{t:'learnIns',x:D.ins[0]},{t:'learnIns',x:D.ins[1]},{t:'intro',ic:'🎮',h:'ريان يقول!',p:'يطلع لك أمر بالإنجليزي… اختر وش المطلوب منك تسويه'},...shuffle([...today,...weak]).map(qCmd),qAct('circle'),qAct('underline'),
+  return [...lt,...ct,{t:'learnIns',x:D.ins[0]},{t:'learnIns',x:D.ins[1]},{t:'cmdCard',c:F},doItem(F),doItem(F),doItem(F),...todays.map(doItem),...oth.map(qCmd),
+   ...(chs.length?[{t:'intro',ic:'🚂',h:'ch ولا sh؟',p:CHSH_TIP},...chs]:[]),
    {t:'intro',ic:'👂',h:'تحدي السمع',p:'اليوم نتدرب على: '+D.ph.n+' — اضغط 🔊 واسمع زين قبل ما تختار'},...shuffle(ph.map(p=>qPh(p,D.ph.n)))];
  }
  if(id==='exam'){
@@ -636,7 +804,7 @@ function exitMission(){try{speechSynthesis.cancel()}catch(e){}stopMic();
  if(M){if(M.lock){M.i++}snap()}M=null;save(true);home();toast('انحفظ مكانك 👍 كمّل متى ما تبي')}
 window.addEventListener('popstate',()=>{if(M)exitMission()});
 function addNav(){
- if(!M)return;const prev=M.items[M.i-1];const canPrev=prev&&['learn','learnIns','intro','contrast','learnB','twinCard','gramCard'].includes(prev.t)&&!M.lock&&!['rec','type'].includes((M.items[M.i]||{}).t);
+ if(!M)return;const prev=M.items[M.i-1];const canPrev=prev&&['learn','learnIns','intro','contrast','learnB','twinCard','gramCard','cmdCard'].includes(prev.t)&&!M.lock&&!['rec','type'].includes((M.items[M.i]||{}).t);
  const d=document.createElement('div');d.className='nav';
  d.innerHTML=`<button id="ex">✕ للرئيسية</button>${canPrev?'<button id="pv">→ السابق</button>':''}`;
  app.prepend(d);
@@ -662,6 +830,7 @@ function next(){
  else if(it.t==='rec')showRec(it);
  else if(it.t==='learnB')showLearnB(it);
  else if(it.t==='fixCard')showFixCard(it);
+ else if(it.t==='cmdCard')showCmdCard(it);
  else if(it.t==='twinCard')showTwinCard(it);
  else if(it.t==='gramCard')showGramCard(it);
  else if(it.t==='contrast')showContrast();
@@ -779,9 +948,11 @@ function showQ(it){
  if(it.t==='order'){
   h+=`${it.tiles?`<p style="text-align:center;color:var(--mute);margin:-4px 0 10px">(${esc(it.hint||'')})</p>`:'<div class="leg"><span class="r-s">مين؟</span><span class="r-v">يسوي إيش؟</span><span class="r-p">الباقي</span></div>'}<div class="slot"><div class="tiles" id="dst"></div></div><div class="tiles" id="src"></div><button class="next" id="ok">تأكيد</button>`;
  }else if(it.t==='type'){
+  if(it.k==='typeAr'){const K=arKeys(it.word);h+=`<p class="lang">✍️ اكتب المعنى بالعربي 🇸🇦</p><div class="kbout" id="kbo">&nbsp;</div><div class="kb" id="kb">${K.keys.map(c=>`<button class="key" data-c="${c}">${c}</button>`).join('')}${K.space?'<button class="key wide" data-c=" ">مسافة</button>':''}<button class="key wide" data-c="⌫">⌫ امسح</button></div><button class="next" id="ok">تحقق ✓</button>`}else
   h+=`<p class="lang">${it.k==='typeEn'?'✍️ اكتب بالإنجليزي 🇬🇧':'✍️ اكتب المعنى بالعربي 🇸🇦'}</p>${it.hint?`<p style="text-align:center;color:var(--mute);margin:-6px 0 10px">(${esc(it.hint)})</p>`:''}<input class="inp" id="ti" ${it.k==='typeEn'?'dir="ltr" lang="en" autocapitalize="off" placeholder="type here"':'dir="rtl" lang="ar" placeholder="اكتب هنا"'} autocomplete="off" autocorrect="off" spellcheck="false"><button class="next" id="ok">تحقق ✓</button>`;
  }else{
-  h+=`<div class="opts ${it.uline?'uopts':''}" id="opts">${o.map((x,j)=>`<button class="opt ${it.pic?'p':''} ${it.ar?'ar':'en'} ${it.uline?'u':''}" data-j="${j}">${esc(x)}</button>`).join('')}</div>`;
+  if(it.boxed)h+=`<p class="boxl">📦 Box</p>`;
+  h+=`<div class="opts ${it.uline?'uopts':''} ${it.boxed?'boxed':''}" id="opts">${o.map((x,j)=>`<button class="opt ${it.pic?'p':''} ${it.ar?'ar':'en'} ${it.uline?'u':''}" data-j="${j}">${esc(x)}</button>`).join('')}</div>`;
  }
  h+=`<div id="fbx"></div><div class="dkw" id="dkw"><p>ريان، أنت أقوى من هذا الزر 💪 لا تضغطه إلا إذا كنت متأكد إنك ما تعرف</p><button class="dk" id="dk" disabled>ما أعرف (٤)</button></div></div>`;
  app.innerHTML=h;
@@ -800,6 +971,10 @@ function showQ(it){
   $('#src').onclick=e=>{const b=e.target.closest('[data-s]');if(b){picked.push(+b.dataset.s);speak(it.parts[+b.dataset.s][0]);draw()}};
   $('#dst').onclick=e=>{const b=e.target.closest('[data-d]');if(b){picked.splice(+b.dataset.d,1);draw()}};
   $('#ok').onclick=()=>{if(picked.length===it.parts.length){clearInterval(iv);judge(picked.map(k=>it.parts[k][0]).join(' '),it,null,(performance.now()-t0)/1000)}else toast('رتّب كل الكلمات أول 😉')};
+ }else if(it.t==='type'&&it.k==='typeAr'){
+  let val='';const out=$('#kbo');
+  $('#kb').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||M.lock)return;const c=b.dataset.c;val=c==='⌫'?val.slice(0,-1):val+c;out.textContent=val||'\u00a0'};
+  $('#ok').onclick=()=>{if(M.lock)return;if(!val.trim()){toast('اكتب جوابك أول ✍️');return}clearInterval(iv);$('#kb').style.pointerEvents='none';judge(val.trim(),it,null,(performance.now()-t0)/1000)};
  }else if(it.t==='type'){
   const ti=$('#ti');setTimeout(()=>{try{ti.focus()}catch(e){}},150);
   const go=()=>{if(M.lock)return;const v=ti.value.trim();if(!v){toast('اكتب جوابك أول ✍️');return}if(it.k==='typeAr'&&/[A-Za-z]/.test(v)&&!/[\u0600-\u06FF]/.test(v)){toast('🇸🇦 هذا السؤال يبيها بالعربي… جرب مرة ثانية');return}clearInterval(iv);ti.disabled=true;judge(v,it,null,(performance.now()-t0)/1000)};
@@ -835,6 +1010,7 @@ function judge(v,it,btn,sec){
  const recall=['quiz','exam','challenge','round','review','base','gram','skill'].includes(M.id);
  if(wv&&first){if(ok){if(recall&&M.id!=='base'&&wv.last!==S.day){wv.box=Math.min(5,(wv.box||1)+1);wv.last=S.day}}else{wv.box=1;wv.miss=(wv.miss||0)+1}wv.due=S.day+[1,1,2,4,7,7][wv.box]}
  if(it.bw&&first){S.base=S.base||{};const bv=S.base[it.bw]||(S.base[it.bw]={box:1,due:S.day+1,d0:S.day});if(ok){if(bv.last!==S.day&&bv.d0<S.day){bv.box=Math.min(5,bv.box+1);bv.last=S.day}}else{bv.box=1;bv.miss=(bv.miss||0)+1}bv.due=S.day+[1,1,2,4,7,7][bv.box]}
+ if(it.chsh&&first){S.snd=S.snd||{ok:0,miss:0};if(ok)S.snd.ok++;else S.snd.miss++}
  if(it.cmd&&first){S.ins=S.ins||{};const c=S.ins[it.cmd]||(S.ins[it.cmd]={ok:0,miss:0});if(ok)c.ok++;else{c.miss++;c.ok=0}}
  if(it.gid&&first){S.gram=S.gram||{};const g=S.gram[it.gid]||(S.gram[it.gid]={ok:0,miss:0,days:[]});if(ok){g.ok++;if(!g.days.includes(S.day))g.days.push(S.day)}else{g.miss++}}
  if(btn)btn.classList.add(ok?'ok':'no');
