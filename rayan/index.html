@@ -124,6 +124,10 @@ h4{margin:0 0 10px;font-size:19px}
 .kbout{min-height:58px;border:2px solid var(--line);border-radius:16px;font-size:30px;font-weight:800;text-align:center;padding:6px;margin-bottom:10px;background:var(--card)}
 .kb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;direction:rtl}.key{background:var(--blueL);border-radius:12px;min-height:50px;font-size:24px;font-weight:800}.key.wide{grid-column:span 3;font-size:17px;background:var(--lavL)}.key:active{transform:scale(.95)}
 .opts.boxed{border:3px dashed #b8d3ee;border-radius:18px;padding:10px}.boxl{margin:0 0 4px;font-weight:800;color:var(--blue);direction:ltr;text-align:left}
+.psgq{background:var(--sunL);border-radius:14px;padding:8px 12px;margin-bottom:12px;font-size:17px;line-height:1.6}.psgq summary{font-weight:800;cursor:pointer}.psgq .en{direction:ltr;text-align:left}
+.mech{display:flex;flex-wrap:wrap;gap:8px}.mcb{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:17px;font-weight:700}.mcb.on{border-color:var(--teal);background:var(--tealL)}
+.opt.pick{border-color:var(--blue);background:var(--blueL)}
+.secs{text-align:right;margin:10px 0}.secr{display:grid;grid-template-columns:150px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:15px}.secr i{display:block;height:12px;background:var(--line);border-radius:8px;overflow:hidden}.secr b{display:block;height:100%}.secr em{font-style:normal;color:var(--mute)}
 .tip{background:var(--sunL);border-radius:14px;padding:10px 12px;font-size:16px;margin-bottom:12px}
 /* celebrate */
 .cel{text-align:center;position:relative;overflow:hidden}
@@ -288,8 +292,8 @@ const tapEn=(t,nm)=>esc(t).split(/(\s+)/).map(p=>{if(!/\S/.test(p))return p;cons
 Object.assign(GLOSS,{look:'يشوف',after:'بعد',fall:'يطيح',over:'(مع fall: يطيح)',ago:'من زمان'});
 function gloss(w){const k=w.toLowerCase().replace(/'s$/,'');return GLOSS[k]||GLOSS[k.replace(/es$/,'')]||GLOSS[k.replace(/s$/,'')]||GLOSS[k.replace(/ed$/,'')]||''}
 const GL=document.createElement('div');GL.className='gl';document.body.appendChild(GL);
-document.addEventListener('click',e=>{const w=e.target.closest('.w');if(!w||!w.dataset.say){GL.classList.remove('on');return}speak(w.dataset.say);S.taps=(S.taps||0)+1;
- const m=w.dataset.nm?'':gloss(w.dataset.say);const r=w.getBoundingClientRect();
+document.addEventListener('click',e=>{const w=e.target.closest('.w');if(!w||!w.dataset.say){GL.classList.remove('on');return}const hl=+(document.body.dataset.h||2);if(hl===0)return;speak(w.dataset.say);S.taps=(S.taps||0)+1;
+ const m=w.dataset.nm||hl<2?'':gloss(w.dataset.say);const r=w.getBoundingClientRect();
  GL.innerHTML=`<b class="en">${esc(w.dataset.say)}</b>${m?' = '+esc(m):''} 🔊`;GL.style.top=(window.scrollY+r.top-48)+'px';GL.style.left=Math.max(8,Math.min(window.innerWidth-8,r.left+r.width/2))+'px';GL.classList.add('on');clearTimeout(GL.t);GL.t=setTimeout(()=>GL.classList.remove('on'),2600)});
 
 /* speech + sounds */
@@ -314,8 +318,10 @@ const KEY='rayan-app-v1';
 let S=ls.get(KEY)||{day:1,stars:0,days:{},words:{},best:0,start:today(),upd:0};
 function save(sync){S.upd=Date.now();ls.set(KEY,S);if(sync)queue({fn:'state',v:S})}
 const dayDone=n=>!!(S.days[n]&&S.days[n].done);
-const missionsOf=n=>n===1?['words1','words2','skill','exam','challenge']:n===2?['quiz','words1','words2','skill','exam','challenge']:n<=4?['quiz','review','words1','words2','base','gram','skill','exam']:['gate','words1','words2','base','gram','skill','exam'];
-const MINFO={quiz:['اختبار الأمس','🎯','نشوف وش ثبت من كلمات أمس','sunL'],gate:['اختبار التثبيت','🔒','يفتح نقاط اليوم والمهام · النجاح 80%','sunL'],review:['مراجعة اليوم','🔁','كلمات من الأيام اللي فاتت قبل ما تنساها','tealL'],words1:['كلمات اليوم (١)','📚','٤ كلمات جديدة بالصور والصوت','blueL'],words2:['كلمات اليوم (٢)','📗','٤ كلمات جديدة كمان','sunL'],skill:['ريان يقول والأصوات','🎮','أوامر الاختبار + نطق الحروف','lavL'],base:['كلمات الأساس','🧱','الكلمات الصغيرة اللي تبني كل الجمل + توأم مخادع 👯','sunL'],gram:['القواعد','🧩','قاعدة اليوم بأسئلة مثل الاختبار','blueL'],exam:['تحدي الاختبار','🏆','أسئلة بنفس شكل الاختبار المركزي','tealL'],challenge:['التحدي السريع','⚡','٨ أسئلة مخلوطة من كل اليوم','tryL'],round:['صيد الوحوش','👾','','sunL']};
+const missionsOf=n=>n>=8?(n===11||n===14?['gate','words1','words2','gram','read','mock']:n<=14?['gate','words1','words2','base','gram','skill','read','exam']:n<=19?['gate','review','read','mock','fix']:n===20?['gate','review','paper','fix']:n===21?['gate','final']:['review','read',...(S.finalPass?[]:['final'])]):n===1?['words1','words2','skill','exam','challenge']:n===2?['quiz','words1','words2','skill','exam','challenge']:n<=4?['quiz','review','words1','words2','base','gram','skill','exam']:['gate','words1','words2','base','gram','skill','exam'];
+const MINFO={quiz:['اختبار الأمس','🎯','نشوف وش ثبت من كلمات أمس','sunL'],gate:['اختبار التثبيت','🔒','يفتح نقاط اليوم والمهام · النجاح 80%','sunL'],review:['مراجعة اليوم','🔁','كلمات من الأيام اللي فاتت قبل ما تنساها','tealL'],words1:['كلمات اليوم (١)','📚','٤ كلمات جديدة بالصور والصوت','blueL'],words2:['كلمات اليوم (٢)','📗','٤ كلمات جديدة كمان','sunL'],skill:['ريان يقول والأصوات','🎮','أوامر الاختبار + نطق الحروف','lavL'],base:['كلمات الأساس','🧱','الكلمات الصغيرة اللي تبني كل الجمل + توأم مخادع 👯','sunL'],gram:['القواعد','🧩','قاعدة اليوم بأسئلة مثل الاختبار','blueL'],exam:['تحدي الاختبار','🏆','أسئلة بنفس شكل الاختبار المركزي','tealL'],challenge:['التحدي السريع','⚡','٨ أسئلة مخلوطة من كل اليوم','tryL'],round:['صيد الوحوش','👾','','sunL'],read:['القراءة والتعبير','📖','قطعة + أسئلة عامة + فقرة تكتبها في دفترك','tealL'],mock:['نموذج مركزي كامل','📝','٣٢ سؤال مثل الاختبار بالضبط · بدون مساعدة ⏱️','lavL'],fix:['علاج نقاط الضعف','🔧','أخطاء النموذج + وحوشك + أضعف قاعدة','tryL'],paper:['النموذج الورقي','🖨️','مع أبوك على الورق مثل يوم الاختبار','sunL'],final:['النموذج النهائي','🏆','٨٥٪ وفوق تفتح الجائزة الكبرى 🎁','sunL']};
+const W3T={15:'نماذج وعلاج ١',16:'نماذج وعلاج ٢',17:'نماذج وعلاج ٣',18:'نماذج وعلاج ٤',19:'نماذج وعلاج ٥',20:'النموذج الورقي 🖨️',21:'النموذج النهائي 🏆',22:'مراجعة خفيفة قبل الاختبار 🌙'};
+const dayTitle=n=>W3T[n]||(DAYS[Math.min(n,DAYS.length)-1]||{}).t||'';
 const PTS={pic:1,word:1,ph:1,mean:2,sent:2,ins:2,spell:3,gap:3,tf:3,order:4,typeAr:3,typeEn:4,rec:1};
 const PRIZES=[[1000,'🎈','مفاجأة صغيرة'],[2200,'🎉','مفاجأة أكبر'],[3600,'🎊','مفاجأة كبيرة'],[5000,'🎁','الجائزة الكبرى: شي نفسك فيه (+ ٨٥٪ في النموذج النهائي)']];
 function counts(){
@@ -337,21 +343,21 @@ function migrate(){if(!S.monInit){S.mon=S.mon||{};S.miss=S.miss||{};Object.entri
 function home(){
  migrate();setStars();$('#tt').innerHTML='ريان والإنجليزي<small>خطة الاختبار المركزي</small>';
  if(!TOK){app.innerHTML=`<div class="card"><h2>الرابط ناقص</h2><p>افتح التطبيق من الرابط الكامل اللي أرسله أبوك.</p></div>`;return}
- const n=S.day,D=DAYS[n-1],c=counts(),lvl=level();
+ const n=S.day,D=DAYS[Math.min(n,DAYS.length)-1],c=counts(),lvl=level();
  const dd=S.days[n]||{m:{}};
  const allDone=dayDone(n);
  const nextOpen=allDone&&dd.date!==today();
- if(nextOpen&&n<21){S.day=n+1;save(true);return home()}
+ if(nextOpen&&n<22){S.day=n+1;save(true);return home()}
  let body='';
  if(!D){body=`<div class="card cel"><div class="pic">🏆</div><h2>خلصت الأسبوع الأول كامل!</h2><p>أنت بطل يا ريان. الأسبوع الثاني ينضاف قريب جدًا 🚀</p></div>`}
  else{
   const ms=missionsOf(n);
-  body=`<div class="card"><h4>مهام يوم ${n} · ${esc(D.t)}</h4>
+  body=`<div class="card"><h4>مهام يوم ${n} · ${esc(dayTitle(n))}</h4>
    <p style="margin:-6px 0 12px;color:var(--mute);font-size:15px">سوّ مهمة، وارجع متى ما تبي للي بعدها. ما فيه وقت 👌</p>
-   <div class="ms">${ms.map(id=>{const [t,ic,p,bg]=MINFO[id];const r=dd.m&&dd.m[id];const glock=ms.includes('gate')&&id!=='gate'&&!dd.gate;const gdone=id==='gate'&&dd.gate;const lock=glock||gdone||(id==='challenge'&&!r&&!ms.filter(x=>x!=='challenge').every(x=>dd.m&&dd.m[x]));
+   <div class="ms">${ms.map(id=>{const [t,ic,p,bg]=MINFO[id];const r=dd.m&&dd.m[id];const glock=ms.includes('gate')&&id!=='gate'&&!dd.gate;const gdone=id==='gate'&&dd.gate;const lock=glock||gdone||(id==='fix'&&!r&&!(dd.m&&(dd.m.mock||dd.m.paper)))||(id==='challenge'&&!r&&!ms.filter(x=>x!=='challenge').every(x=>dd.m&&dd.m[x]));
     return `<button class="m ${r?'done':''} ${lock?'lock':''}" data-m="${id}" ${lock?'disabled':''}><span class="ic" style="background:var(--${bg})">${r?'✅':lock?'🔒':ic}</span><span><h3>${t}</h3><p>${gdone?(dd.half?'🌙 انفتحت بنص النقاط اليوم':'✅ نجحت · '+(dd.gateLog||[]).slice(-1)[0]+'%'):r?`خلصتها · ${r.c} من ${r.t} صح`:glock?'تنفتح بعد ما تنجح في اختبار التثبيت 🔒':lock?'يفتح بعد ما تخلص باقي المهام':(id==='gate'&&dd.gateTries?`المحاولة ${dd.gateTries+1} من ٣ · `:'')+p}</p></span><span class="go">${S.cur&&S.cur.id===id&&S.cur.day===n?'كمّل '+(S.cur.i)+'/'+S.cur.items.length:r?'تدريب':lock?'🔒':'ابدأ'}</span></button>`}).join('')}</div>
    <p style="margin:10px 0 0;color:var(--mute);font-size:14px">المهمة اللي خلصتها تقدر تعيدها تدريب، بس بدون نقاط.</p>
-   ${allDone?`<p class="cheer">🎉 خلصت كل مهام اليوم! يوم ${n+1} يفتح بكرة 🌙</p>`:''}</div>`;
+   ${allDone?`<p class="cheer">${n>=22?'🎉 جاهز للاختبار يا بطل! نام بدري وبكرة تبيّض الوجه 💙':'🎉 خلصت كل مهام اليوم! يوم '+(n+1)+' يفتح بكرة 🌙'}</p>`:''}</div>`;
  }
  const np=PRIZES.find(p=>S.stars<p[0]);const pn=S.prizeNew&&PRIZES.find(p=>p[0]===S.prizeNew);
  const rm=roundMode();
@@ -366,7 +372,7 @@ function home(){
    return `<div class="card mons"><h4>👾 وحوشك ${B?`<span style="font-size:15px;color:var(--mute)">· هزمت ${B} 🏆</span>`:''}</h4>${A.length?`<div class="mlist">${A.sort((a,b)=>b[1].h-a[1].h).map(([k,m])=>`<div class="mon"><span class="en">${esc(monLabel(k))}</span><span>${'❤️'.repeat(m.h)}${'🤍'.repeat(3-m.h)}</span><b>${m.h*8+30} ⭐</b></div>`).join('')}</div><p style="margin:8px 0 0;font-size:14px;color:var(--mute)">كل قلب تكسره +8 ، وهزيمة الوحش +30 . ولازم الضربات تكون في يومين مختلفين 💪</p>`:'<p>ما فيه وحوش الحين 💪</p>'}</div>`})()}
   ${body}
   ${c.learned>=4&&D&&missionsOf(n).includes('gate')&&!dd.gate?`<div class="card" style="text-align:center;color:var(--mute)">👾 صيد الوحوش ينفتح بعد اختبار التثبيت 🔒</div>`:c.learned>=4&&roundsToday()>=4?`<div class="card" style="text-align:center"><b>كفو اليوم يا بطل 💪</b><br><span style="color:var(--mute)">لعبت ٤ جولات. الوحوش ترجع بكرة 👾</span></div>`:c.learned>=4?`<button class="m round" id="rd"><span class="ic" style="background:var(--sunL)">⭐</span><span><h3>${monActive().length?'👾 اصطد الوحوش':'⭐ جولة النجوم'}</h3><p>${monActive().length?'أسئلة من وحوشك والكلمات الضعيفة':'٨ أسئلة من الكلمات اللي تحتاج تقويها'} · الجولة الجاية: ${RMODE[rm]}</p></span><span class="go">${S.cur&&S.cur.id==='round'&&S.cur.day===n?'كمّل':'العب'}</span></button>`:''}
-  <div class="card"><h4>رحلتك: ٢١ يوم للاختبار${S.streak>1?` · 🔥 ${S.streak} أيام ورا بعض`:''}</h4><div class="path">${Array.from({length:21},(_,i)=>`<i class="${dayDone(i+1)?'ok':i+1===n?'now':''}">${dayDone(i+1)?'✓':i+1}</i>`).join('')}</div></div>
+  <div class="card"><h4>رحلتك: ٢٢ يوم للاختبار${S.streak>1?` · 🔥 ${S.streak} أيام ورا بعض`:''}</h4><div class="path">${Array.from({length:22},(_,i)=>`<i class="${dayDone(i+1)?'ok':i+1===n?'now':''}">${dayDone(i+1)?'✓':i+1}</i>`).join('')}</div></div>
   <div class="card"><h4>أوسمتك</h4><div class="badges">${BADGES.map(b=>`<span class="bd ${b[3](c)?'':'off'}">${b[2]} ${b[1]}</span>`).join('')}</div></div>`;
  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(!b.disabled)startMission(b.dataset.m)});
  const rd=$('#rd');if(rd)rd.onclick=()=>startMission('round');
@@ -488,7 +494,7 @@ function mastered(it){
  if(it.cmd){const c=S.ins&&S.ins[it.cmd];if(c&&c.ok>=3&&!c.miss)return true}
  if(it.gid){const g=S.gram&&S.gram[it.gid];if(g&&g.ok>=6&&(g.days||[]).length>=2&&!(S.mon&&S.mon['g:'+it.gid]&&!S.mon['g:'+it.gid].beaten))return true}
  return false}
-const PTS2={box:3,answer:3,spellc:3,tiles:4,step:2,pic:1,word:1,ph:1,mean:2,sent:2,ins:2,spell:3,gap:5,fix:5,brk:5,notice:2,tf:3,order:4,typeAr:3,typeEn:4,rec:1,cmd:4,act:1,bh:2,bm:2,twin:4};
+const PTS2={gq:3,gqo:4,cloze:4,pmatch:2,rmc:3,box:3,answer:3,spellc:3,tiles:4,step:2,pic:1,word:1,ph:1,mean:2,sent:2,ins:2,spell:3,gap:5,fix:5,brk:5,notice:2,tf:3,order:4,typeAr:3,typeEn:4,rec:1,cmd:4,act:1,bh:2,bm:2,twin:4};
 const ptsOf=it=>mastered(it)?0:(PTS2[it.k]||1);
 /* ===== new item builders ===== */
 function qBaseHear(b){return{k:'bh',t:'mc',prompt:'اسمع، وأي كلمة سمعت؟ (ركّز في الحروف)',say:b.w,opts:shuffle([b.w,...lookAlike(b.w,3)]),a:b.w,en:1,bw:b.w,mk:'b:'+b.w,word:'🧱 '+b.w}}
@@ -560,7 +566,7 @@ function buildGate(){
  items.forEach(it=>{it.gate=1;if(!it.mk&&it.word&&WMAP[it.word])it.mk='w:'+it.word});
  return items;
 }
-const WHY={mean:'معنى الكلمة',pic:'شكل الكلمة وصورتها',word:'اسم الصورة',sent:'الكلمة المناسبة للجملة',spellc:'الكتابة الصحيحة',tiles:'ترتيب حروف الكلمة',spell:'الحرف الناقص',gap:'القاعدة',fix:'تصحيح الفعل',brk:'نفّذ المطلوب بين القوسين',tf:'فهم الجملة',order:'ترتيب الجملة: مين ← يسوي إيش ← الباقي',cmd:'معنى أمر السؤال',ins:'معنى أمر السؤال'};
+const WHY={gq:'جواب السؤال العام',gqo:'جواب السؤال العام',cloze:'إكمال الفقرة',pmatch:'مطابقة الجملة بالصورة',rmc:'فهم القطعة',mean:'معنى الكلمة',pic:'شكل الكلمة وصورتها',word:'اسم الصورة',sent:'الكلمة المناسبة للجملة',spellc:'الكتابة الصحيحة',tiles:'ترتيب حروف الكلمة',spell:'الحرف الناقص',gap:'القاعدة',fix:'تصحيح الفعل',brk:'نفّذ المطلوب بين القوسين',tf:'فهم الجملة',order:'ترتيب الجملة: مين ← يسوي إيش ← الباقي',cmd:'معنى أمر السؤال',ins:'معنى أمر السؤال'};
 function workshop(wrong){const out=[];
  wrong.forEach(it=>{
   out.push({t:'fixCard',it});
@@ -697,6 +703,242 @@ const AR_ALL='ابتثجحخدذرزسشصضطظعغفقكلمنهوية'.split(
 function arKeys(w){const base=String((WMAP[w]||{}).ar||'').split(/[\/،]/)[0].replace(/[ً-ْـ]/g,'');const need=[...new Set(base.replace(/\s/g,'').split(''))];
  const extra=shuffle(AR_ALL.filter(c=>!need.includes(c))).slice(0,Math.max(4,12-need.length));return{keys:shuffle([...need,...extra]),space:/\s/.test(base)}}
 
+/* ================= week 3 + reading/writing + mocks ================= */
+const ME_OPT={
+ food:[['kabsa','🍛','كبسة'],['pizza','🍕','بيتزا'],['chicken','🍗','دجاج'],['fish','🐟','سمك'],['burger','🍔','برقر']],
+ job:[['doctor','🩺','دكتور'],['engineer','👷','مهندس'],['pilot','✈️','طيار'],['police officer','👮','شرطي'],['teacher','👨‍🏫','معلم'],['astronaut','🚀','رائد فضاء'],['programmer','💻','مبرمج'],['AI specialist','🤖','متخصص ذكاء اصطناعي']],
+ hobby:[['playing football','⚽','كرة القدم'],['reading','📚','القراءة'],['drawing','🎨','الرسم'],['swimming','🏊','السباحة'],['playing video games','🎮','ألعاب الفيديو'],['playing chess','♟️','الشطرنج']],
+ place:[['Makkah','🕋','مكة'],['Madinah','🕌','المدينة'],['the park','🌳','الحديقة'],['the mall','🛍️','المول'],['the beach','🏖️','البحر']],
+ city:[['Riyadh','🏙️','الرياض'],['Madinah','🕌','المدينة'],['Jeddah','🌊','جدة'],['Makkah','🕋','مكة']],
+ age:[['eleven','🎂','١١'],['twelve','🎂','١٢']]};
+const ME_Q={food:'وش أكلتك المفضلة؟',job:'وش تبي تصير لما تكبر؟',hobby:'وش هوايتك؟',place:'وين رحت آخر مرة طلعت؟',city:'وين تسكن؟',age:'كم عمرك؟'};
+const ME_DEF={food:'kabsa',job:'doctor',hobby:'playing football',place:'Makkah',city:'Riyadh',age:'twelve'};
+const me=()=>Object.assign({},ME_DEF,S.me||{});
+const meAr=(k,v)=>((ME_OPT[k].find(x=>x[0]===v)||[])[2]||v);
+const AJ={doctor:['a doctor','I want to help sick people','a hospital'],engineer:['an engineer','I like to design buildings','a big company'],pilot:['a pilot','I like to fly planes','an airport'],'police officer':['a police officer','I want to keep people safe','a police station'],teacher:['a teacher','I want to help students learn','a school'],astronaut:['an astronaut','I want to go to space','a space station'],programmer:['a programmer','I like to make games and apps','a big company'],'AI specialist':['an AI specialist','I like computers and robots','a technology company']};
+const FOODI={kabsa:['rice, chicken and spices',1],pizza:['flour, cheese and tomatoes',0],chicken:['chicken, rice and onions',1],fish:['fish, rice and lemon',1],burger:['bread, meat and cheese',0]};
+const HOBV={'playing football':['I play football after school.','I do it with my friends.'],reading:['I read books after school.','I do it in my room.'],drawing:['I draw pictures after school.','I do it in my room.'],swimming:['I swim after school.','I do it with my friends.'],'playing video games':['I play video games after school.','I do it with my brother.'],'playing chess':['I play chess after school.','I do it with my father.']};
+const TRIPV={Makkah:'We visited the Grand Mosque.',Madinah:"We visited the Prophet's Mosque.",'the park':'We played football and had lunch.','the mall':'We bought new clothes.','the beach':'We swam in the sea.'};
+/* general questions (Q1 in the central exam) */
+const GQ=[
+ ['name','What is your name?','وش اسمك؟',m=>'My name is Rayan.','اسمي ريان'],
+ ['food','What is your favorite food?','وش أكلتك المفضلة؟',m=>'My favorite food is '+m.food+'.',m=>'أكلتي المفضلة '+meAr('food',m.food)],
+ ['job','What are you going to be when you grow up?','وش راح تصير لما تكبر؟',m=>'I am going to be '+AJ[m.job][0]+'.',m=>'راح أصير '+meAr('job',m.job)],
+ ['father',"What is your father's job?",'وش شغلة أبوك؟',m=>'He is a teacher.','هو معلم'],
+ ['age','How old are you?','كم عمرك؟',m=>'I am '+m.age+' years old.',m=>'عمري '+meAr('age',m.age)+' سنة'],
+ ['live','Where do you live?','وين تسكن؟',m=>'I live in '+m.city+'.',m=>'أسكن في '+meAr('city',m.city)],
+ ['hobby','What is your favorite interest?','وش هوايتك المفضلة؟',m=>'My favorite interest is '+m.hobby+'.',m=>'هوايتي المفضلة '+meAr('hobby',m.hobby)],
+ ['last','Where did you go last week?','وين رحت الأسبوع اللي فات؟',m=>'I went to '+m.place+'.',m=>'رحت إلى '+meAr('place',m.place)],
+ ['wake','What time do you wake up every morning?','متى تصحى كل صباح؟',m=>'I wake up at six o\'clock.','أصحى الساعة ست'],
+ ['breakfast','Why is breakfast important?','ليش الفطور مهم؟',m=>'Because it gives energy.','لأنه يعطي طاقة'],
+ ['architect','Who designs houses?','مين يصمم البيوت؟',m=>'An architect.','المهندس المعماري'],
+ ['business','Where does a businessman work?','وين يشتغل رجل الأعمال؟',m=>'In an office.','في مكتب'],
+ ['national','When is the Saudi National Day?','متى اليوم الوطني السعودي؟',m=>'In September.','في سبتمبر'],
+ ['fire','Who puts out fires?','مين يطفي الحريق؟',m=>'A firefighter.','رجل الإطفاء'],
+ ['space','Who travels to space?','مين يسافر للفضاء؟',m=>'An astronaut.','رائد الفضاء'],
+ ['origami','What is Origami?','وش هو الأوريغامي؟',m=>'It is the art of making models with paper.','فن صنع أشكال من الورق'],
+ ['sport','What is your favorite sport?','وش رياضتك المفضلة؟',m=>'My favorite sport is football.','رياضتي المفضلة كرة القدم']];
+const gqAns=(g,m)=>g[3](m||me());const gqAr=(g,m)=>typeof g[4]==='function'?g[4](m||me()):g[4];
+const gqUpTo=n=>GQ.slice(0,Math.min(GQ.length,Math.max(0,(n-7)*3)));          // day 8: 3, day 9: 6 … day 13: all
+/* guided composition (Q2) */
+const COMP={
+ food:{t:'My Favorite Food',ar:'أكلتي المفضلة',g:['What is your favorite food?','What do you need to make it?','Can you make it?','Is it healthy?'],
+  s:m=>['My favorite food is '+m.food+'.','I need '+FOODI[m.food][0]+' to make it.','I can make it with my mother.',FOODI[m.food][1]?'It is healthy and delicious.':'It is delicious, but it is not very healthy.','I eat it with my family.'],
+  sa:m=>['أكلتي المفضلة '+meAr('food',m.food)+'.','أحتاج '+(FOODI[m.food][0])+' عشان أسويها.','أقدر أسويها مع أمي.',FOODI[m.food][1]?'هي صحية ولذيذة.':'هي لذيذة بس مو صحية مرة.','آكلها مع عايلتي.']},
+ healthy:{t:'Healthy Life',ar:'الحياة الصحية',g:['sport','food','early','drink water'],
+  s:m=>['I want to live a healthy life.','I do sport every day.','I eat healthy food like fruit and vegetables.','I sleep early.','I drink water a lot.'],
+  sa:m=>['أبي أعيش حياة صحية.','أسوي رياضة كل يوم.','آكل أكل صحي مثل الفواكه والخضار.','أنام بدري.','أشرب موية كثير.']},
+ job:{t:'What I Want to Be',ar:'وش أبي أصير',g:['What is your dream job?','Why do you like this job?','Where do you want to work?','What do you need for this job?'],
+  s:m=>['I want to be '+AJ[m.job][0]+' when I grow up.','I like this job because '+AJ[m.job][1]+'.','I want to work in '+AJ[m.job][2]+'.','I need to study hard.'],
+  sa:m=>['أبي أصير '+meAr('job',m.job)+' لما أكبر.','أحب هالشغلة لأن…','أبي أشتغل في…','لازم أذاكر بجد.']},
+ hobby:{t:'My Hobby',ar:'هوايتي',g:['What is your hobby?','When do you do it?','Who do you do it with?','Why do you like it?'],
+  s:m=>['My favorite hobby is '+m.hobby+'.',HOBV[m.hobby][0],HOBV[m.hobby][1],'It is fun and interesting.'],
+  sa:m=>['هوايتي المفضلة '+meAr('hobby',m.hobby)+'.','أسويها بعد المدرسة.','أسويها مع…','هي ممتعة ومشوقة.']},
+ trip:{t:'My Last Trip',ar:'آخر طلعة لي',g:['Where did you go?','Who did you go with?','What did you do?','Did you have a good time?'],
+  s:m=>['Last week, I went to '+m.place+'.','I went with my family.',TRIPV[m.place],'I had a great time.'],
+  sa:m=>['الأسبوع اللي فات رحت '+meAr('place',m.place)+'.','رحت مع عايلتي.','سوينا…','استانست مرة.']}};
+const COMPDAY=['food','hobby','healthy','job','trip','food','job','healthy','hobby','trip','food','job','healthy','job','food'];
+const compOf=n=>COMP[COMPDAY[Math.max(0,n-8)%COMPDAY.length]];
+/* reading passages (Q3): [text, tf[[s,bool]x3], mc[[q,a,[d,d,d]]x2], pm[sentence,emoji,[d,d]]] */
+const PASS=[
+ ['Ali is a student. He likes animals. He has a small tortoise. It is slow and quiet. Ali gives it water every day.',[['Ali is a teacher.',0],['Ali has a tortoise.',1],['The tortoise is fast.',0]],[['What does Ali like?','animals',['sports','books','cars']],['What does Ali give the tortoise every day?','water',['milk','meat','bread']]],['He gives the tortoise water.','🐢',['🐫','🦅']]],
+ ['Sara has a sore throat. She cannot eat. Her mother takes her to the doctor. The doctor gives her medicine. She feels better now.',[['Sara has a sore throat.',1],['Her father takes her to the doctor.',0],['She feels better now.',1]],[['Who takes Sara to the doctor?','her mother',['her father','her sister','her teacher']],['What does the doctor give her?','medicine',['a book','a toy','a cake']]],['She has a sore throat.','🤒',['🏊','🎨']]],
+ ['Fahad likes music. He plays the oud every evening. His brother plays the drum. They play at a concert at school. Their family is very happy.',[['Fahad plays the oud.',1],['His brother plays the violin.',0],['They play at a concert.',1]],[['When does Fahad play the oud?','every evening',['every morning','at noon','on Friday only']],['Who plays the drum?','his brother',['his father','his teacher','his friend']]],['He plays the drum.','🥁',['🎻','🎸']]],
+ ['Nora likes puzzles. She is never bored. She is a member of the chess club. Last week, she won a prize. She got an invitation to a big festival.',[['Nora likes puzzles.',1],['She is always bored.',0],['She won a prize last week.',1]],[['What club is Nora a member of?','the chess club',['the football club','the music club','the art club']],['What did Nora get?','an invitation',['a bike','a phone','a cat']]],['She won a prize.','🏆',['🍕','🚒']]],
+ ['Majed collects stamps. He has a big collection. He also reads a science magazine. Yesterday, he did an experiment at home. It was fun.',[['Majed collects stamps.',1],['He reads a poetry book.',0],['He did an experiment yesterday.',1]],[['What does Majed collect?','stamps',['coins','toys','shells']],['Where did he do the experiment?','at home',['at school','in the park','at the mall']]],['He collects stamps.','📮',['🚀','🐟']]],
+ ['Khalid wants to be an astronaut. He reads about space every day. He knows about the planets and the Earth. He wants to fly in a rocket. He wants to see a satellite.',[['Khalid wants to be a pilot.',0],['He reads about space.',1],['He wants to fly in a rocket.',1]],[['What does Khalid want to be?','an astronaut',['a doctor','a teacher','a farmer']],['What does he read about every day?','space',['animals','food','sports']]],['He wants to fly in a rocket.','🚀',['🚑','🥁']]],
+ ['There was a fire in a house. A man called the fire station. The firefighters came in a fire truck. They put out the fire. Nobody was hurt.',[['There was a fire in a school.',0],['The firefighters came in a fire truck.',1],['Nobody was hurt.',1]],[['Who called the fire station?','a man',['a woman','a boy','a teacher']],['How did the firefighters come?','in a fire truck',['in a plane','on a bike','in a boat']]],['The firefighters put out the fire.','🚒',['🚀','🐫']]],
+ ['Last summer, Omar traveled to Abha with his family. They visited a big park. Omar recorded a video. He lost his cap, but he found it later. They returned home happy.',[['Omar traveled with his friends.',0],['He recorded a video.',1],['He found his cap.',1]],[['Where did Omar travel?','to Abha',['to Jeddah','to Dammam','to Tabuk']],['What did they visit?','a big park',['a museum','a zoo','a mall']]],['He recorded a video.','📹',['🎨','🥘']]],
+ ['Reem is a student. She goes to school every day at seven o\'clock. She likes English and science. After school, she draws pictures. In the evening, she does her homework.',[['Reem goes to school at seven o\'clock.',1],['She likes math and history.',0],['She draws pictures after school.',1]],[['What subjects does Reem like?','English and science',['math and art','history and music','Arabic and math']],['What does she do in the evening?','her homework',['she swims','she plays football','she visits friends']]],['She draws pictures.','🎨',['⚽','🚒']]],
+ ['Saud has a camel. The camel lives in the desert. It can walk for a long time without water. Saud rides his camel every weekend. He loves it very much.',[['The camel lives in the sea.',0],['It can walk for a long time.',1],['Saud rides his camel every weekend.',1]],[['Where does the camel live?','in the desert',['in the sea','in a nest','in a pond']],['When does Saud ride his camel?','every weekend',['every morning','every night','every Monday']]],['He rides his camel.','🐫',['🐢','🐙']]],
+ ['Hind fell over in the park. She hurt her knee. Her brother put a bandage on it. Then they went to the pharmacy. She is fine now.',[['Hind fell over at school.',0],['Her brother put a bandage on her knee.',1],['They went to the pharmacy.',1]],[['Where did Hind fall over?','in the park',['at school','at home','in the mall']],['What did she hurt?','her knee',['her hand','her head','her back']]],['She fell over.','🤕',['🏆','🚀']]],
+ ['My uncle is a police officer. He works at the police station. He helps people every day. When people are missing, he looks for them. I want to be like him.',[['My uncle is a firefighter.',0],['He works at the police station.',1],['He helps people every day.',1]],[['Where does my uncle work?','at the police station',['at a hospital','at a school','at a farm']],['What does he do when people are missing?','he looks for them',['he sleeps','he cooks','he plays']]],['He is a police officer.','👮',['👨‍🚀','👨‍🍳']]],
+ ['Yesterday, Ahmad was at home. It was midnight and he was worried. His little brother was sick. His father called the ambulance. The ambulance came fast, and his brother is fine now.',[['Ahmad was worried.',1],['His sister was sick.',0],['The ambulance came fast.',1]],[['Who was sick?','his little brother',['his father','his mother','his friend']],['Who called the ambulance?','his father',['Ahmad','his teacher','his uncle']]],['The ambulance came fast.','🚑',['🚀','🥁']]],
+ ['Lama is interested in artificial intelligence. She wants to be an AI specialist. She joined a robotics club. Last month, she designed a small robot. It can move and talk.',[['Lama wants to be a doctor.',0],['She joined a robotics club.',1],['The robot can move and talk.',1]],[['What does Lama want to be?','an AI specialist',['a pilot','a teacher','a nurse']],['What did she design last month?','a small robot',['a big house','a car','a video game']]],['She designed a robot.','🤖',['🐫','🎻']]],
+ ['Badr and Nawaf are friends. They are students. Last week, Badr visited his grandfather in Dammam. Nawaf bought a new video game. They always play chess together.',[['Badr and Nawaf are friends.',1],['Nawaf visited his grandfather.',0],['They always play chess together.',1]],[['Where does Badr\'s grandfather live?','in Dammam',['in Riyadh','in Abha','in Jeddah']],['What did Nawaf buy?','a new video game',['a new bike','a new phone','a new bag']]],['They play chess.','♟️',['⚽','🏊']]],
+ ['Turki eats healthy food. He has breakfast every morning because it gives energy. He eats fruit and vegetables. He drinks a lot of water. He sleeps early.',[['Turki eats healthy food.',1],['He does not have breakfast.',0],['He sleeps early.',1]],[['Why does Turki have breakfast?','because it gives energy',['because he is bored','because it is cold','because it is late']],['What does he drink a lot of?','water',['juice','tea','soda']]],['He eats fruit and vegetables.','🥗',['🍔','🍕']]]];
+const READP=[0,2,3,4,5,6,7];                 // read mission, days 8-14
+const MOCKP={11:9,14:10,15:11,16:12,17:13,18:1,19:8,20:14,21:15,22:15};
+function passItems(pi,full){const P=PASS[pi];const t=P[0];const out=[];
+ P[1].forEach(x=>out.push({k:'tf',t:'mc',ins:['Read then answer True or False','اقرأ القطعة ثم أجب بصح أو خطأ'],passage:t,showEn:x[0],small:1,opts:['True','False'],keep:1,a:x[1]?'True':'False',en:1,word:'📄 '+x[0],sec:'reading'}));
+ P[2].forEach(x=>out.push({k:'rmc',t:'mc',ins:['Read then choose the correct answer','اقرأ القطعة ثم اختر الإجابة الصحيحة'],passage:t,showEn:x[0],small:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,word:'📄 '+x[0],sec:'reading'}));
+ if(full!==false){const pm=P[3];out.push({k:'pmatch',t:'mc',ins:['Read the sentence then match it with the correct picture','اقرأ الجملة وطابقها مع الصورة'],showEn:pm[0],small:1,opts:shuffle([pm[1],...pm[2]]),a:pm[1],pic:1,word:'🖼️ '+pm[0],sec:'reading'})}
+ return out}
+const chunk=s=>{const w=s.split(' ');const k=Math.ceil(w.length/5);const out=[];for(let i=0;i<w.length;i+=k)out.push([w.slice(i,i+k).join(' '),'p']);return out};
+function qGQ(g){const m=me();const a=gqAns(g,m);const pool=GQ.filter(x=>x!==g).map(x=>gqAns(x,m)).filter(x=>x!==a);return{k:'gq',t:'mc',ins:['Answer the following questions','أجب عن الأسئلة التالية'],showEn:g[1],small:1,opts:shuffle([a,...shuffle(pool).slice(0,2)]),a,en:1,gqid:g[0],word:'❓ '+g[1],sec:'general'}}
+function qGQo(g){const m=me();const a=gqAns(g,m);const parts=chunk(a);return{k:'gqo',t:'order',tiles:1,hint:gqAr(g,m),ins:['Answer the question','ركّب الجواب'],showEn:g[1],parts,a:parts.map(x=>x[0]).join(' '),gqid:g[0],word:'❓ '+g[1],learnQ:1,sec:'general'}}
+function qCompOrd(C,i,mock){const m=me();const s=C.s(m)[i];const parts=chunk(s);return{k:'order',t:'order',tiles:1,hint:mock?'':C.sa(m)[i],ins:['Rearrange the words to make a sentence','رتّب الكلمات لتكوين جملة'],parts,a:parts.map(x=>x[0]).join(' '),word:'✍️ '+C.t,learnQ:mock?0:1,sec:'writing'}}
+const CLOZE_D=['healthy','hard','fun','early','family','water','work','delicious','friends','school','great','sport','every','food','with','after'];
+function qCloze(C,mock){const m=me();const S2=C.s(m);const i=Math.floor(Math.random()*S2.length);const ws=S2[i].replace(/[.,]/g,'').split(' ').filter(w=>w.length>3&&!/^[A-Z]/.test(w));const w=ws.length?rnd(ws):S2[i].split(' ')[1].replace(/[.,]/g,'');
+ const para=S2.map((s,j)=>j===i?s.replace(new RegExp('\\b'+w+'\\b'),'____'):s).join(' ');
+ return{k:'cloze',t:'mc',ins:['Complete the paragraph','أكمل الفقرة بالكلمة المناسبة'],passage:para,passT:C.t,showEn:'____ = ?',small:1,opts:shuffle([w,...shuffle(CLOZE_D.filter(x=>x!==w&&!S2.join(' ').includes(x))).slice(0,2)]),a:w,en:1,word:'✍️ '+C.t,learnQ:mock?0:1,sec:'writing'}}
+/* reading + writing mission */
+function buildRead(n){const out=[];
+ if(!S.me)out.push({t:'me'});
+ const pi=READP[(n-8)%READP.length];
+ out.push({t:'passage',pi},...passItems(pi));
+ // general questions: new ones today + review of the weakest
+ const all=gqUpTo(n),nw=GQ.slice(Math.max(0,(n-8)*3),Math.min(GQ.length,(n-7)*3));S.gq=S.gq||{};
+ const seen=all.filter(g=>!nw.includes(g)).sort((a,b)=>((S.gq[b[0]]||{}).miss||0)-((S.gq[a[0]]||{}).miss||0)-(((S.gq[b[0]]||{}).ok||0)-((S.gq[a[0]]||{}).ok||0))*.5);
+ if(nw.length){out.push({t:'intro',ic:'❓',h:'الأسئلة العامة',p:'هذي أسئلة تجي في أول ورقة الاختبار، وجوابها جاهز عندك 💪 احفظه زي ما هو'});nw.forEach(g=>out.push({t:'gqCard',g},qGQo(g)));nw.forEach(g=>{const x=qGQ(g);x.learnQ=1;out.push(x)})}
+ shuffle(seen).slice(0,nw.length?2:4).forEach((g,j)=>{const x=j%2?qGQo(g):qGQ(g);x.learnQ=1;out.push(x)});
+ // composition
+ const C=compOf(n);const L=C.s(me()).length;
+ out.push({t:'compCard',C,memo:n>=13});
+ const idx=shuffle([...Array(L).keys()]).slice(0,n>=15?2:3).sort((a,b)=>a-b);idx.forEach(i=>out.push(qCompOrd(C,i)));
+ out.push(qCloze(C),{t:'notebook',C,memo:n>=13});
+ return out}
+/* full central mock: 32 items in exam order */
+function buildMock(n,paper){const out=[];const L=ALLW.filter(w=>w.d<=Math.min(n,DAYS.length));
+ const weak=shuffle(L.filter(w=>(S.words[w.w]||{}).box<=2));const pool=[...weak,...shuffle(L)];const used=new Set();
+ const take=f=>{const w=pool.find(x=>!used.has(x.w)&&(!f||f(x)));if(w)used.add(w.w);return w||rnd(L)};
+ // Q1 general
+ const gq=shuffle(gqUpTo(Math.max(n,11)));gq.slice(0,5).forEach(g=>out.push(qGQ(g)));
+ // Q2 writing
+ const C=COMP[shuffle(Object.keys(COMP)).find(k=>COMP[k]!==compOf(n))];const cl=C.s(me()).length;
+ shuffle([...Array(cl).keys()]).slice(0,2).forEach(i=>out.push(qCompOrd(C,i,1)));out.push(qCloze(C,1));
+ // Q3 reading
+ const pi=MOCKP[n]!=null?MOCKP[n]:rnd(PASS.map((p,i)=>i));out.push(...passItems(pi));
+ // Q4 grammar
+ const Gs=GRAM.filter((g,i)=>g&&i<Math.min(n,GRAM.length));const gp=shuffle(Gs);
+ for(let i=0;i<4;i++){const G=gp[i%gp.length];out.push(qGram(G,'gap',rnd(G.gap)))}
+ for(let i=0;i<2;i++){const G=gp[(i+4)%gp.length];out.push(qGram(G,'fix',rnd(G.fix)))}
+ {const G=gp[6%gp.length];out.push(qGram(G,'brk',rnd(G.brk)))}
+ {const o=rnd(DAYS.slice(0,Math.min(n,DAYS.length)).map(d=>d.o));out.push(qOrder(o))}
+ // Q5 vocabulary
+ for(let i=0;i<3;i++)out.push(qWord(take()));
+ for(let i=0;i<3;i++){const w=take(canSent);out.push(canSent(w)?qSent(w):qWord(w))}
+ // Q6 spelling
+ for(let i=0;i<2;i++)out.push(qSpellC(take()));
+ for(let i=0;i<2;i++)out.push(qSpell(take(x=>!x.w.includes(' '))));
+ const SEC={gq:'general',order:'writing',cloze:'writing',tf:'reading',rmc:'reading',pmatch:'reading',gap:'grammar',fix:'grammar',brk:'grammar',word:'vocab',sent:'vocab',spellc:'spelling',spell:'spelling'};
+ const INS={word:['Choose the correct word for the picture',''],sent:['Choose the correct answer',''],spellc:['Choose the correct spelling',''],spell:['Fill in the missing letters','']};
+ out.forEach(it=>{it.sec=it.sec||SEC[it.k]||'grammar';if(INS[it.k])it.ins=INS[it.k];delete it.prompt;delete it.tip;delete it.read;it.learnQ=0;it.mock=1;if(it.k==='order'&&!it.tiles)it.hint=''});
+ if(!paper)out.push({t:'notebook',C:COMP[shuffle(Object.keys(COMP))[0]],mock:1});
+ return out}
+const SECN={general:'❓ الأسئلة العامة',writing:'✍️ التعبير والترتيب',reading:'📖 القراءة',grammar:'🧩 القواعد',vocab:'📚 المفردات',spelling:'🔤 الإملاء'};
+/* weakness clinic (week 3) */
+function buildFix(n){const out=[{t:'intro',ic:'🔧',h:'علاج نقاط الضعف',p:'نصلّح أخطاء النموذج، ونضرب وحوشك 👾، ونقوّي أضعف قاعدة. كل سؤال هنا يرفع درجتك يوم الاختبار 💪'}];
+ const mw=((S.days[n]||{}).mockWrong||[]).slice(0,7);out.push(...workshop(mw));
+ out.push(...shuffle(monActive()).slice(0,4).map(x=>monItem(x[0])).filter(Boolean));
+ const g=Object.entries(S.gram||{}).sort((a,b)=>(b[1].miss-b[1].ok/2)-(a[1].miss-a[1].ok/2))[0];const G=g&&GRAM.find(x=>x&&x.id===g[0]);
+ if(G){out.push({t:'gramCard',G},qStep(G,rnd(GSTEPS[G.id]||[[G.no[0],G.no[1],G.no[2]]])),qGram(G,'gap',rnd(G.gap)),qGram(G,'fix',rnd(G.fix)))}
+ const F=focusCmd();out.push(doItem(F),doItem(F));
+ const wq=gqUpTo(n).sort((a,b)=>((S.gq||{})[b[0]]||{miss:0}).miss-((S.gq||{})[a[0]]||{miss:0}).miss).slice(0,2);wq.forEach(x=>out.push(qGQ(x)));
+ return out}
+/* help fading */
+function helpLvl(it){if(!M)return 2;if(it&&it.learnQ)return 2;if(M.mode==='mock'||M.id==='mock'||M.id==='final')return 0;
+ if(['exam','read','gate'].includes(M.id)&&!['workshop','mockfix'].includes(M.mode))return S.day<10?2:S.day<12?1:0;return 2}
+/* ---------- screens ---------- */
+function showMe(){const cur=Object.assign({},me());
+ app.innerHTML=`<div class="card learn"><p class="q">🙋 عرّفني عليك يا ريان</p><p style="color:var(--mute);margin-top:-6px">من أجوبتك نجهز أجوبة الأسئلة العامة والتعبير اللي تجي في الاختبار. اختر اللي يناسبك فعلًا 👇</p>
+ ${Object.keys(ME_Q).map(k=>`<p style="font-weight:800;margin:14px 0 6px">${ME_Q[k]}</p><div class="mech" data-k="${k}">${ME_OPT[k].map(o=>`<button class="mcb ${cur[k]===o[0]?'on':''}" data-v="${esc(o[0])}">${o[1]} ${esc(o[2])}</button>`).join('')}</div>`).join('')}
+ <button class="next" id="nx">تم ✓</button></div>`;
+ app.querySelectorAll('.mech').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;cur[g.dataset.k]=b.dataset.v;g.querySelectorAll(".mcb").forEach(x=>x.classList.toggle('on',x===b))});
+ $('#nx').onclick=()=>{S.me=cur;save(true);M.i++;next()}}
+function showPassage(it){const P=PASS[it.pi];const lv=helpLvl(it);
+ app.innerHTML=`<div class="card">${prog()}<div class="ins"><div class="en">${tapEn('Read the paragraph')}</div>${lv===2?'<small>اقرأ القطعة زين، الأسئلة بعدها عليها</small>':''}</div>
+  <div class="big s en psgbig" style="text-align:left;line-height:1.7">${tapEn(P[0])}</div>${lv>=1?'<button class="mini fr" id="fr">👆 اقرأ معي</button>':''}
+  <p style="color:var(--mute);font-size:15px">💡 القطعة بتكون فوق كل سؤال، ارجع لها وتأكد قبل ما تجاوب</p><button class="next" id="nx">قريتها ✓</button></div>`;
+ const f=$('#fr');if(f)f.onclick=()=>fingerRead(it,()=>{});if(lv===2&&S.day<=9)setTimeout(()=>fingerRead(it,()=>{}),300);
+ $('#nx').onclick=()=>{M.i++;next()}}
+function showGQCard(it){const g=it.g,m=me(),a=gqAns(g,m);
+ app.innerHTML=`<div class="card learn">${prog()}<p class="q">❓ سؤال عام</p><div class="big s en">${tapEn(g[1])}</div><div class="ar">${esc(g[2])}</div>
+  <div class="sent en" style="font-size:24px;text-align:center">${tapEn(a)}</div><div class="ar">${esc(gqAr(g,m))}</div>
+  <button class="say" id="sp">🔊 اسمع السؤال والجواب</button><p style="color:var(--mute)">إذا شفت هالسؤال في الاختبار، تكتب هالجواب بالضبط ✍️</p><button class="next" id="nx">حفظته ✓</button></div>`;
+ const say=()=>{speak(g[1]);setTimeout(()=>speak(a),2200)};say();$('#sp').onclick=say;$('#nx').onclick=()=>{M.i++;next()}}
+function compHtml(C,hideModel){const m=me();
+ return `<div class="ins"><div class="en">Write a paragraph about: <b>${esc(C.t)}</b></div><small>اكتب فقرة عن: ${esc(C.ar)}</small></div>
+  <div class="tip en" style="direction:ltr;text-align:left">${C.g.map(x=>esc(x)).join(' · ')}</div>
+  ${hideModel?'':`<div class="sent en" style="text-align:left;line-height:1.8">${tapEn(C.s(m).join(' '))}</div><div class="ar" style="font-size:16px;line-height:1.8">${esc(C.sa(m).join(' '))}</div>`}`}
+function showCompCard(it){const C=it.C;
+ app.innerHTML=`<div class="card learn">${prog()}<p class="q">✍️ التعبير الموجّه</p>${compHtml(C,false)}
+  <button class="say" id="sp">🔊 اسمع الفقرة</button><p style="color:var(--mute)">${it.memo?'بعد شوي بتكتبها من ذاكرتك في الدفتر، ركّز 🧠':'الفقرة ٤–٥ جمل قصيرة. كل جملة جواب لسؤال من الأسئلة اللي فوق 👆'}</p><button class="next" id="nx">يلا نركّبها ✓</button></div>`;
+ const say=()=>speak(C.s(me()).join(' '),.8);$('#sp').onclick=say;$('#nx').onclick=()=>{M.i++;next()}}
+function showNotebook(it){const C=it.C;const memo=it.memo||it.mock;
+ app.innerHTML=`<div class="card learn">${prog()}<p class="q">📒 ${it.mock?'آخر سؤال: التعبير':'اكتبها في دفترك'}</p>${compHtml(C,memo)}
+  <p style="font-size:18px">${memo?'اكتب الفقرة في دفترك <b>من ذاكرتك</b> ✍️ وبعدها اضغط «كتبتها» وقارن بالفقرة الصحيحة.':'انسخ الفقرة في دفترك بخط واضح ✍️ ووريها أبوك.'}</p>
+  <button class="next" id="nx">كتبتها في دفتري ✓</button></div>`;
+ $('#nx').onclick=()=>{if(memo&&!it._shown){it._shown=1;app.querySelector('.card').insertAdjacentHTML('beforeend',`<div class="sent en" style="text-align:left;line-height:1.8">${tapEn(C.s(me()).join(' '))}</div><p>قارن اللي كتبته بهذي 👆 وصحّح الغلط بالأحمر</p>`);$('#nx').textContent='صحّحتها ✓';app.querySelector('.card').appendChild($('#nx'));return}M.i++;next()}}
+function showPaperCard(){const tot=buildMock(20,1).length;
+ app.innerHTML=`<div class="card learn"><p class="q">🖨️ النموذج الورقي</p><div class="pic">📝</div>
+  <p style="font-size:18px">اليوم تحل النموذج على الورق مثل يوم الاختبار بالضبط: قلم، وبدون جوال، وبدون مساعدة ⏱️</p>
+  <p>اطلب من أبوك يطبع النموذج ويصحّحه، وبعدها يكتب درجتك هنا 👇</p>
+  <input class="inp" id="ps" type="number" min="0" max="${tot}" inputmode="numeric" placeholder="الدرجة من ${tot}" style="text-align:center">
+  <button class="next" id="nx">أبوي صحّحه ✓</button></div>`;
+ $('#nx').onclick=()=>{const v=+$('#ps').value;if(!$('#ps').value||v<0||v>tot){toast('اكتب الدرجة من 0 إلى '+tot);return}M.c=v;M.t=tot;M.i++;next()}}
+/* mock result */
+function mockResult(){const n=S.day,id=M.id;S.days[n]=S.days[n]||{m:{}};const d=S.days[n];
+ const pct=M.t?Math.round(100*M.c/M.t):0;const first=!d.m[id];const lines=[];let earned=0;
+ const sec={};M.items.filter(x=>x._ok!==undefined).forEach(x=>{const s=sec[x.sec]||(sec[x.sec]={c:0,t:0});s.t++;if(x._ok)s.c++});
+ const wrong=M.items.filter(x=>x._ok===false).map(x=>{const c=Object.assign({},x);delete c._ok;delete c._sh;delete c._v;delete c.mock;return c});
+ d.mockWrong=wrong;S.mocks=S.mocks||[];S.mocks.push({day:n,id,pct,sec,at:today(),min:Math.round((Date.now()-M.start)/60000)});
+ if(id==='final'){d.finalTries=(d.finalTries||0)+1;if(pct>=85&&!S.finalPass){S.finalPass=true;lines.push('🏆 نجحت في النموذج النهائي!');if(S.stars>=5000){S.prizes=S.prizes||{};if(!S.prizes[5000]){S.prizes[5000]=today();S.prizeNew=5000}}}}
+ if(first){d.m[id]={c:M.c,t:M.t,dk:0,at:Date.now()};earned=Math.round(pct/2);addStars(earned);lines.push(`+${earned} على درجتك (نص النسبة)`);if(pct>=85){addStars(30);earned+=30;lines.push('+30 فوق ٨٥٪ 🔥')}}
+ else lines.push('هذي محاولة إضافية: بدون نقاط، بس تنحسب في تدريبك 💪');
+ const dl=dayCheck();earned+=dl.earned;lines.push(...dl.lines);
+ save(true);setStars();
+ queue({kind:'mock',p:{day:n,mission:id,title:MINFO[id][0],correct:M.c,total:M.t,pct,sec,wrong:M.wrong,minutes:Math.round((Date.now()-M.start)/60000),first,date:today(),at:new Date().toLocaleString('en-GB'),stars:S.stars,finalPass:!!S.finalPass}});
+ const head=pct>=85?'جاهز للاختبار! 🚀':pct>=70?'قريب جدًا! 💪':pct>=50?'نص الطريق 🌱':'بداية، والعلاج يرفعها 🔧';
+ app.innerHTML=`<div class="card cel"><div class="pic pop">${pct>=85?'🏆':'📝'}</div><h2>${head}</h2><div class="sc">${M.c} من ${M.t}</div><p style="font-size:22px;font-weight:800;margin:0">${pct}%</p>
+  ${earned?`<p class="earn">+${earned} ⭐</p>`:''}<p class="lines">${lines.map(esc).join('<br>')}</p>
+  <div class="secs">${Object.keys(SECN).filter(k=>sec[k]).map(k=>{const s=sec[k],p=Math.round(100*s.c/s.t);return `<div class="secr"><span>${SECN[k]}</span><i><b style="width:${p}%;background:${p>=80?'var(--teal)':p>=50?'var(--sun)':'var(--try)'}"></b></i><em>${s.c}/${s.t}</em></div>`}).join('')}</div>
+  ${wrong.length?`<button class="next" id="wf" style="background:var(--try)">🔧 نصلّح أخطائي (${wrong.length})</button>`:''}
+  <button class="next" id="hm" style="${wrong.length?'background:var(--mute)':''}">ارجع للرئيسية</button></div>`;
+ tone(true);const wf=$('#wf');
+ if(wf)wf.onclick=()=>{M={id,day:n,mode:'mockfix',rm:0,rp:0,np:{},extra:{},items:workshop(wrong),i:0,c:0,t:0,run:0,wrong:[],dk:0,start:Date.now(),retry:new Set()};next()};
+ $('#hm').onclick=()=>{M=null;home()}}
+function dayCheck(){const n=S.day,d=S.days[n];const lines=[];let earned=0;
+ if(missionsOf(n).every(x=>d.m[x])&&!d.done){d.done=true;d.date=today();addStars(20);earned+=20;lines.push('+20 يوم كامل 🏆');
+  S.streak=S.lastDone===yday()?(S.streak||0)+1:(S.lastDone===today()?(S.streak||1):1);S.lastDone=today();
+  if(S.streak%7===0){addStars(80);earned+=80;lines.push('+80 أسبوع كامل ورا بعض 🔥🔥')}else if(S.streak%3===0){addStars(30);earned+=30;lines.push(`+30 ${S.streak} أيام ورا بعض 🔥`)}}
+ return{earned,lines}}
+function paperDone(){const n=S.day;S.days[n]=S.days[n]||{m:{}};const d=S.days[n];const pct=Math.round(100*M.c/M.t);const lines=[];let earned=0;
+ if(!d.m.paper){d.m.paper={c:M.c,t:M.t,dk:0,at:Date.now()};addStars(40);earned=40;lines.push('+40 حليت النموذج الورقي 📝')}
+ S.mocks=S.mocks||[];S.mocks.push({day:n,id:'paper',pct,at:today()});
+ const dl=dayCheck();earned+=dl.earned;lines.push(...dl.lines);save(true);setStars();
+ queue({kind:'mock',p:{day:n,mission:'paper',title:'النموذج الورقي',correct:M.c,total:M.t,pct,paper:1,date:today(),at:new Date().toLocaleString('en-GB'),stars:S.stars}});
+ app.innerHTML=`<div class="card cel"><div class="pic pop">📝</div><h2>${pct>=85?'على الورق بعد! أنت جاهز 🚀':'كفو على الورق 💪'}</h2><div class="sc">${M.c} من ${M.t}</div><p style="font-size:22px;font-weight:800">${pct}%</p>${earned?`<p class="earn">+${earned} ⭐</p>`:''}<p class="lines">${lines.map(esc).join('<br>')}</p><button class="next" id="hm">ارجع للرئيسية</button></div>`;
+ $('#hm').onclick=()=>{M=null;home()}}
+/* printable paper mock: index.html?paper=1 */
+function renderPaper(){const real=S;S={day:20,stars:0,days:{},words:{},ins:{},gram:{},me:(()=>{try{return JSON.parse(decodeURIComponent((location.search.match(/me=([^&]+)/)||[])[1]||'null'))}catch(e){return null}})()||(real&&real.me)||null,mon:{}};
+ const items=buildMock(20,1);const C=COMP.healthy;const L='abcd';let q=0;const key=[];
+ const row=(it,body)=>{q++;key.push(q+'- '+it.a);return `<div class="pq"><b>${q}-</b> ${body}</div>`};
+ const mc=it=>`${it.showEn?esc(it.showEn):''} ${it.show&&!it.pic?`<span class="pe">${it.show}</span>`:''}<div class="po">${it.opts.map((o,j)=>`<span>${L[j]}) ${it.pic?`<span class="pe">${o}</span>`:esc(o)}</span>`).join('')}</div>`;
+ const secs=[['Q1: General Questions','general'],['Q2: Writing','writing'],['Q3: Reading Short Sentences','reading'],['Q4: Grammar','grammar'],['Q5: Vocabulary','vocab'],['Q6: Orthography','spelling']];
+ let h=`<div class="ph"><div>Name: ____________________</div><div>Class: 6 / ____</div><div>Mark: ____ / ${items.length}</div></div><h1>English Language — Mock Exam (6th Grade)</h1>`;
+ secs.forEach(([t,s])=>{const its=items.filter(x=>x.sec===s);if(!its.length)return;h+=`<h2>${t}</h2>`;let lastIns='',lastP='';
+  its.forEach(it=>{if(it.ins&&it.ins[0]!==lastIns){h+=`<h3>${esc(it.ins[0])}:</h3>`;lastIns=it.ins[0]}
+   if(it.passage&&it.passage!==lastP){h+=`<div class="pp">${it.passT?'<b>'+esc(it.passT)+'</b><br>':''}${esc(it.passage)}</div>`;lastP=it.passage}
+   if(it.t==='order')h+=row(it,`${it.showEn?esc(it.showEn)+'<br>':''}${shuffle(it.parts.map(p=>p[0])).map(esc).join(' &nbsp;/&nbsp; ')}<div class="pl"></div>`);
+   else if(it.k==='tf')h+=row(it,`${esc(it.showEn)} &nbsp; ( &nbsp;&nbsp; )`);
+   else if(it.k==='spell')h+=row(it,`<span class="pe">${it.show}</span> ${esc(it.showEn)} &nbsp; ${it.opts.join(' - ')}`);
+   else h+=row(it,mc(it))})});
+ h+=`<h2>Composition</h2><h3>Write a paragraph about: ${esc(C.t)}</h3><p>Use these words: ${C.g.map(esc).join(' – ')}</p>${'<div class="pl"></div>'.repeat(6)}`;
+ h+=`<div class="pk"><h2>Answer key (للأب)</h2><div class="kc">${key.map(esc).join('<br>')}</div><p>Composition model: ${esc(C.s(me()).join(' '))}</p></div>`;
+ document.head.insertAdjacentHTML('beforeend',`<style>body{background:#fff;color:#000;direction:ltr;font-family:Arial,sans-serif}header,#toast,.gl{display:none!important}main{max-width:780px;margin:auto;padding:16px}h1{font-size:22px;text-align:center}h2{font-size:18px;border-bottom:2px solid #000;margin-top:22px}h3{font-size:15px;margin:10px 0 4px}.pq{margin:8px 0;font-size:15px;break-inside:avoid}.po{display:flex;flex-wrap:wrap;gap:6px 22px;margin:4px 0 0 18px}.pe{font-size:26px}.pp{border:1.5px solid #000;padding:10px;margin:6px 0;line-height:1.6}.pl{border-bottom:1px solid #000;height:26px}.ph{display:flex;justify-content:space-between;font-weight:700}.pk{break-before:page;margin-top:30px;direction:ltr}.kc{columns:3;font-size:14px}.prt{position:fixed;top:10px;right:10px;padding:10px 16px;font-size:16px;background:#3b82c4;color:#fff;border:0;border-radius:10px}@media print{.prt{display:none}}</style>`);
+ $('#app').outerHTML=`<div id="app">${h}</div>`;document.body.insertAdjacentHTML('beforeend','<button class="prt" onclick="print()">🖨️ Print</button>');S=real}
+
 const others=(w,k,n,pool)=>{const base=(pool||ALLW).filter(x=>x.w!==w.w&&x[k]!==w[k]);const same=shuffle(base.filter(x=>CAT[x.w]===CAT[w.w]));const rest=shuffle(base.filter(x=>CAT[x.w]!==CAT[w.w]));return [...same,...rest].slice(0,n).map(x=>x[k])};
 function qPic(w){return{k:'pic',t:'mc',lbl:w.w,say:w.w,prompt:'اسمع الكلمة، واختر صورتها',opts:shuffle([w.e,...others(w,'e',3)]),a:w.e,pic:1,word:w.w}}
 function qWord(w){return{k:'word',t:'mc',prompt:'وش اسم هذي الصورة بالإنجليزي؟',show:w.e,showPic:1,opts:shuffle([w.w,...others(w,'w',3)]),a:w.w,en:1,word:w.w}}
@@ -768,6 +1010,8 @@ function build0(id){
    ...(chs.length?[{t:'intro',ic:'🚂',h:'ch ولا sh؟',p:CHSH_TIP},...chs]:[]),
    {t:'intro',ic:'👂',h:'تحدي السمع',p:'اليوم نتدرب على: '+D.ph.n+' — اضغط 🔊 واسمع زين قبل ما تختار'},...shuffle(ph.map(p=>qPh(p,D.ph.n)))];
  }
+ if(id==='read')return buildRead(n);
+ if(id==='fix')return buildFix(n);
  if(id==='exam'){
   const due=Object.entries(S.words).filter(([w,v])=>v.due<=n&&WMAP[w]&&WMAP[w].d<n).map(([w])=>WMAP[w]);
   const rev=shuffle(due).slice(0,2).map(w=>rnd([qPic,qWord,x=>qSpell(x,1)])(w));const sh=shuffle(ws);
@@ -790,6 +1034,12 @@ function build(id){const items=build0(id)||[];items.forEach(it=>{if(it.mk)return
 /* ================= mission runner ================= */
 let M=null;
 function startMission(id){
+ if(id==='paper'){M={id,day:S.day,mode:'paper',items:[{t:'paperCard'}],i:0,c:0,t:0,wrong:[],dk:0,start:Date.now(),retry:new Set()};try{history.pushState({m:1},'')}catch(e){}return next()}
+ if(id==='mock'||id==='final'){const n=S.day,d=S.days[n]||{};
+  if(id==='final'&&(d.finalTries||0)>=3){toast('٣ محاولات اليوم تكفي 💪 جرّب بكرة');return}
+  const cur=S.cur&&S.cur.id===id&&S.cur.day===n&&S.cur.mode==='mock'?S.cur:null;
+  M=cur?Object.assign({},cur,{retry:new Set(),lock:false}):{id,day:n,mode:'mock',rm:0,rp:0,np:{},extra:{},items:[{t:'intro',ic:id==='final'?'🏆':'📝',h:id==='final'?'النموذج النهائي':'نموذج مركزي كامل',p:'مثل يوم الاختبار بالضبط: ما فيه ترجمة، ولا صوت، ولا تصحيح بعد كل سؤال. النتيجة تطلع في الآخر ⏱️ خذ وقتك واقرأ كل كلمة'+(id==='final'?' · ٨٥٪ وفوق تفتح الجائزة الكبرى 🎁':'')},...buildMock(n)],i:0,c:0,t:0,run:0,wrong:[],dk:0,start:Date.now(),retry:new Set()};
+  S.cur=null;try{history.pushState({m:1},'')}catch(e){}return next()}
  if(id==='gate'){M={id:'gate',day:S.day,mode:'gate',rm:0,rp:0,gate:false,np:{},extra:{},items:[{t:'intro',ic:'🔒',h:'اختبار التثبيت',p:'١٢ سؤال بنفس شكل الاختبار المركزي، على اللي تعلمته. تنجح من ١٠ وفوق وتنفتح لك نقاط اليوم 💪 اقرأ كل كلمة!'},...buildGate()],i:0,c:0,t:0,run:0,wrong:[],typed:[],dk:0,start:Date.now(),retry:new Set()};S.cur=null;try{history.pushState({m:1},'')}catch(e){}return next()}
  const n=S.day,done=id!=='round'&&S.days[n]&&S.days[n].m&&S.days[n].m[id];
  const cur=S.cur&&S.cur.id===id&&S.cur.day===n&&(id==='round'||S.cur.mode===(done?'redo':'new'))?S.cur:null;
@@ -804,7 +1054,7 @@ function exitMission(){try{speechSynthesis.cancel()}catch(e){}stopMic();
  if(M){if(M.lock){M.i++}snap()}M=null;save(true);home();toast('انحفظ مكانك 👍 كمّل متى ما تبي')}
 window.addEventListener('popstate',()=>{if(M)exitMission()});
 function addNav(){
- if(!M)return;const prev=M.items[M.i-1];const canPrev=prev&&['learn','learnIns','intro','contrast','learnB','twinCard','gramCard','cmdCard'].includes(prev.t)&&!M.lock&&!['rec','type'].includes((M.items[M.i]||{}).t);
+ if(!M)return;const prev=M.items[M.i-1];const canPrev=prev&&['learn','learnIns','intro','contrast','learnB','twinCard','gramCard','cmdCard','passage','gqCard','compCard'].includes(prev.t)&&M.mode!=='mock'&&!M.lock&&!['rec','type'].includes((M.items[M.i]||{}).t);
  const d=document.createElement('div');d.className='nav';
  d.innerHTML=`<button id="ex">✕ للرئيسية</button>${canPrev?'<button id="pv">→ السابق</button>':''}`;
  app.prepend(d);
@@ -819,11 +1069,15 @@ function gateFill(){
 }
 function next(){
  if(M.i>=M.items.length&&M.mode==='gate')return gateResult();
+ if(M.i>=M.items.length&&M.mode==='mock')return mockResult();
+ if(M.i>=M.items.length&&M.mode==='paper')return paperDone();
+ if(M.i>=M.items.length&&M.mode==='mockfix'){M=null;home();return toast('كفو! صلّحت أخطاء النموذج 🔧')}
  if(M.i>=M.items.length&&M.mode==='workshop'){M=null;return startMission('gate')}
  if(M.i>=M.items.length)gateFill();
  if(M.i>=M.items.length){try{history.replaceState(null,'')}catch(e){}return finishMission()}
  const it=M.items[M.i];
- $('#tt').innerHTML=`${MINFO[M.id][1]} ${M.mode==='workshop'?'ورشة الإصلاح 🔧':MINFO[M.id][0]}<small>${M.mode==='redo'?'تدريب بدون نقاط':M.mode==='round'?RMODE[M.rm]:M.mode==='gate'?'المحاولة '+(((S.days[S.day]||{}).gateTries||0)+1)+' من ٣':'يوم '+S.day}</small>`;
+ document.body.dataset.h=['mc','type','order'].includes(it.t)||['passage','notebook'].includes(it.t)?helpLvl(it):2;
+ $('#tt').innerHTML=`${MINFO[M.id][1]} ${M.mode==='workshop'||M.mode==='mockfix'?'ورشة الإصلاح 🔧':MINFO[M.id][0]}<small>${M.mode==='mock'?'⏱️ <span id="tmr">'+fmtT(Date.now()-M.start)+'</span> · سؤال '+Math.min(M.items.filter((x,k)=>k<=M.i&&x.t==='mc'||k<=M.i&&x.t==='order').length,99)+' من '+M.items.filter(x=>x.t==='mc'||x.t==='order').length:M.mode==='redo'?'تدريب بدون نقاط':M.mode==='round'?RMODE[M.rm]:M.mode==='gate'?'المحاولة '+(((S.days[S.day]||{}).gateTries||0)+1)+' من ٣':'يوم '+S.day}</small>`;
  if(M.brake){M.brake=false;return showBrake()}
  if(it.t==='learn')showLearn(it);
  else if(it.t==='learnIns')showLearnIns(it);
@@ -831,6 +1085,12 @@ function next(){
  else if(it.t==='learnB')showLearnB(it);
  else if(it.t==='fixCard')showFixCard(it);
  else if(it.t==='cmdCard')showCmdCard(it);
+ else if(it.t==='me')showMe();
+ else if(it.t==='passage')showPassage(it);
+ else if(it.t==='gqCard')showGQCard(it);
+ else if(it.t==='compCard')showCompCard(it);
+ else if(it.t==='notebook')showNotebook(it);
+ else if(it.t==='paperCard')showPaperCard();
  else if(it.t==='twinCard')showTwinCard(it);
  else if(it.t==='gramCard')showGramCard(it);
  else if(it.t==='contrast')showContrast();
@@ -937,16 +1197,17 @@ function showLearnIns(it){
 }
 function showQ(it){
  const o=it.keep?it.opts:it.opts;
- let h=`<div class="card">${prog()}`;
- if(it.ins)h+=`<div class="ins"><div class="en">${tapEn(it.ins[0])}</div><small>${esc(it.ins[1])}</small></div>`;
- if(it.tip)h+=`<div class="tip">💡 ${esc(it.tip)}</div>`;
+ const lv=helpLvl(it);let h=`<div class="card">${prog()}`;
+ if(it.passage)h+=`<details class="psgq" open><summary>📄 ${it.passT?esc(it.passT):'القطعة'}</summary><div class="en">${tapEn(it.passage)}</div></details>`;
+ if(it.ins)h+=`<div class="ins"><div class="en">${tapEn(it.ins[0])}</div>${lv===2&&it.ins[1]?`<small>${esc(it.ins[1])}</small>`:''}</div>`;
+ if(it.tip&&lv===2)h+=`<div class="tip">💡 ${esc(it.tip)}</div>`;
  if(it.prompt)h+=`<p class="q">${esc(it.prompt)}</p>`;
  if(it.showPic)h+=`<div class="pic">${it.show}</div>`;
  if(it.showEn)h+=`<div class="big ${it.small?'s':''} en">${tapEn(it.showEn,[it.word||'',it.a||'',it.nm||''])}</div>`;
- if(it.read&&it.showEn)h+=`<button class="mini fr" id="fr">👆 اقرأ معي</button>`;
+ if(it.read&&it.showEn&&lv>=1)h+=`<button class="mini fr" id="fr">👆 اقرأ معي</button>`;
  if(it.say)h+=`<button class="say" id="sp">🔊 اسمع</button>`;
  if(it.t==='order'){
-  h+=`${it.tiles?`<p style="text-align:center;color:var(--mute);margin:-4px 0 10px">(${esc(it.hint||'')})</p>`:'<div class="leg"><span class="r-s">مين؟</span><span class="r-v">يسوي إيش؟</span><span class="r-p">الباقي</span></div>'}<div class="slot"><div class="tiles" id="dst"></div></div><div class="tiles" id="src"></div><button class="next" id="ok">تأكيد</button>`;
+  h+=`${it.tiles?(it.hint&&lv===2?`<p style="text-align:center;color:var(--mute);margin:-4px 0 10px">(${esc(it.hint)})</p>`:''):'<div class="leg"><span class="r-s">مين؟</span><span class="r-v">يسوي إيش؟</span><span class="r-p">الباقي</span></div>'}<div class="slot"><div class="tiles" id="dst"></div></div><div class="tiles" id="src"></div><button class="next" id="ok">تأكيد</button>`;
  }else if(it.t==='type'){
   if(it.k==='typeAr'){const K=arKeys(it.word);h+=`<p class="lang">✍️ اكتب المعنى بالعربي 🇸🇦</p><div class="kbout" id="kbo">&nbsp;</div><div class="kb" id="kb">${K.keys.map(c=>`<button class="key" data-c="${c}">${c}</button>`).join('')}${K.space?'<button class="key wide" data-c=" ">مسافة</button>':''}<button class="key wide" data-c="⌫">⌫ امسح</button></div><button class="next" id="ok">تحقق ✓</button>`}else
   h+=`<p class="lang">${it.k==='typeEn'?'✍️ اكتب بالإنجليزي 🇬🇧':'✍️ اكتب المعنى بالعربي 🇸🇦'}</p>${it.hint?`<p style="text-align:center;color:var(--mute);margin:-6px 0 10px">(${esc(it.hint)})</p>`:''}<input class="inp" id="ti" ${it.k==='typeEn'?'dir="ltr" lang="en" autocapitalize="off" placeholder="type here"':'dir="rtl" lang="ar" placeholder="اكتب هنا"'} autocomplete="off" autocorrect="off" spellcheck="false"><button class="next" id="ok">تحقق ✓</button>`;
@@ -954,10 +1215,10 @@ function showQ(it){
   if(it.boxed)h+=`<p class="boxl">📦 Box</p>`;
   h+=`<div class="opts ${it.uline?'uopts':''} ${it.boxed?'boxed':''}" id="opts">${o.map((x,j)=>`<button class="opt ${it.pic?'p':''} ${it.ar?'ar':'en'} ${it.uline?'u':''}" data-j="${j}">${esc(x)}</button>`).join('')}</div>`;
  }
- h+=`<div id="fbx"></div><div class="dkw" id="dkw"><p>ريان، أنت أقوى من هذا الزر 💪 لا تضغطه إلا إذا كنت متأكد إنك ما تعرف</p><button class="dk" id="dk" disabled>ما أعرف (٤)</button></div></div>`;
+ h+=M.mode==='mock'?`<div id="fbx"></div><div id="dk" hidden></div></div>`:`<div id="fbx"></div><div class="dkw" id="dkw"><p>ريان، أنت أقوى من هذا الزر 💪 لا تضغطه إلا إذا كنت متأكد إنك ما تعرف</p><button class="dk" id="dk" disabled>ما أعرف (٤)</button></div></div>`;
  app.innerHTML=h;
  if(it.say){speak(it.say);$('#sp').onclick=()=>speak(it.say)}
- if(it.read&&it.showEn){const op=$('#opts');const auto=S.day<=7&&!it._readDone;
+ if(it.read&&it.showEn&&$('#fr')){const op=$('#opts');const auto=S.day<=7&&!it._readDone;
   const run=(hide)=>{if(hide&&op)op.style.visibility='hidden';fingerRead(it,()=>{it._readDone=1;if(op)op.style.visibility='visible'})};
   $('#fr').onclick=()=>run(false);if(auto){if(op)op.style.visibility='hidden';setTimeout(()=>run(true),250)}}
  // don't-know countdown
@@ -968,7 +1229,7 @@ function showQ(it){
   const parts=it._sh||(it._sh=shuffle(it.parts.map((p,k)=>k)));const picked=[];
   const draw=()=>{$('#dst').innerHTML=picked.map((k,j)=>`<button class="tile r-${it.parts[k][1]}" data-d="${j}">${esc(it.parts[k][0])}</button>`).join('');$('#src').innerHTML=parts.map(k=>picked.includes(k)?'':`<button class="tile r-${it.parts[k][1]}" data-s="${k}">${esc(it.parts[k][0])}</button>`).join('')};
   draw();
-  $('#src').onclick=e=>{const b=e.target.closest('[data-s]');if(b){picked.push(+b.dataset.s);speak(it.parts[+b.dataset.s][0]);draw()}};
+  $('#src').onclick=e=>{const b=e.target.closest('[data-s]');if(b){picked.push(+b.dataset.s);if(lv>=1)speak(it.parts[+b.dataset.s][0]);draw()}};
   $('#dst').onclick=e=>{const b=e.target.closest('[data-d]');if(b){picked.splice(+b.dataset.d,1);draw()}};
   $('#ok').onclick=()=>{if(picked.length===it.parts.length){clearInterval(iv);judge(picked.map(k=>it.parts[k][0]).join(' '),it,null,(performance.now()-t0)/1000)}else toast('رتّب كل الكلمات أول 😉')};
  }else if(it.t==='type'&&it.k==='typeAr'){
@@ -986,6 +1247,13 @@ function showQ(it){
 function judge(v,it,btn,sec){
  M.lock=true;
  const ok=v!==null&&(it.k==='typeAr'?arOk(v,it.word):it.k==='typeEn'?enOk(v,it.word):v===it.a);
+ if(M.mode==='mock'){const first=it._ok===undefined;if(first){M.t++;if(ok)M.c++;else M.wrong.push(it.word||it.a)}it._ok=ok;it._v=v;
+  const wv=it.word&&S.words[it.word];if(wv&&first&&!ok){wv.box=1;wv.miss=(wv.miss||0)+1;wv.due=S.day+1}
+  if(it.mk&&first&&!ok)noteMiss(it.mk);
+  if(it.gqid&&first){S.gq=S.gq||{};const g=S.gq[it.gqid]||(S.gq[it.gqid]={ok:0,miss:0});if(ok)g.ok++;else g.miss++}
+  if(it.gid&&first){S.gram=S.gram||{};const g=S.gram[it.gid]||(S.gram[it.gid]={ok:0,miss:0,days:[]});if(ok)g.ok++;else g.miss++}
+  if(btn)btn.classList.add('pick');if($('#ok'))$('#ok').disabled=true;
+  save(false);setTimeout(()=>{M.lock=false;M.i++;next()},350);return}
  if(ok&&it.np&&it.word)M.np[it.word]=(M.np[it.word]||0)+1;
  if(!ok&&v!==null&&(sec||9)<2.5){M.fw=(M.fw||0)+1;if(M.fw>=2){M.brake=true;M.fw=0}}else if(ok)M.fw=0;
  if(it.t==='type'&&$('#ok'))$('#ok').remove();
@@ -1010,6 +1278,7 @@ function judge(v,it,btn,sec){
  const recall=['quiz','exam','challenge','round','review','base','gram','skill'].includes(M.id);
  if(wv&&first){if(ok){if(recall&&M.id!=='base'&&wv.last!==S.day){wv.box=Math.min(5,(wv.box||1)+1);wv.last=S.day}}else{wv.box=1;wv.miss=(wv.miss||0)+1}wv.due=S.day+[1,1,2,4,7,7][wv.box]}
  if(it.bw&&first){S.base=S.base||{};const bv=S.base[it.bw]||(S.base[it.bw]={box:1,due:S.day+1,d0:S.day});if(ok){if(bv.last!==S.day&&bv.d0<S.day){bv.box=Math.min(5,bv.box+1);bv.last=S.day}}else{bv.box=1;bv.miss=(bv.miss||0)+1}bv.due=S.day+[1,1,2,4,7,7][bv.box]}
+ if(it.gqid&&first){S.gq=S.gq||{};const g=S.gq[it.gqid]||(S.gq[it.gqid]={ok:0,miss:0});if(ok)g.ok++;else g.miss++}
  if(it.chsh&&first){S.snd=S.snd||{ok:0,miss:0};if(ok)S.snd.ok++;else S.snd.miss++}
  if(it.cmd&&first){S.ins=S.ins||{};const c=S.ins[it.cmd]||(S.ins[it.cmd]={ok:0,miss:0});if(ok)c.ok++;else{c.miss++;c.ok=0}}
  if(it.gid&&first){S.gram=S.gram||{};const g=S.gram[it.gid]||(S.gram[it.gid]={ok:0,miss:0,days:[]});if(ok){g.ok++;if(!g.days.includes(S.day))g.days.push(S.day)}else{g.miss++}}
@@ -1055,7 +1324,7 @@ function finishMission(){
  S.taps=0;
  const left=missionsOf(n).filter(x=>!S.days[n].m[x]).length;
  const head=dayNow?'خلصت يوم كامل! 🏆':pct>=90?'خارق! 🚀':pct>=70?'كفو! 💪':'خلصت! 🌱';
- const line=dayNow?`يوم ${n} من ٢١ ✓ — كل يوم تقرب أكثر من الدرجة الكاملة`:M.mode==='new'&&left?`باقي لك ${left===1?'مهمة وحدة':left===2?'مهمتين':left+' مهام'} وتكسب جائزة اليوم 🏆`:'';
+ const line=dayNow?`يوم ${n} من ٢٢ ✓ — كل يوم تقرب أكثر من الدرجة الكاملة`:M.mode==='new'&&left?`باقي لك ${left===1?'مهمة وحدة':left===2?'مهمتين':left+' مهام'} وتكسب جائزة اليوم 🏆`:'';
  const conf=Array.from({length:dayNow?26:14},()=>`<i style="left:${Math.random()*96}%;animation-delay:${Math.random()*.8}s">${rnd(['⭐','✨','🌟','🎉','💙'])}</i>`).join('');
  app.innerHTML=`<div class="card cel"><div class="conf">${conf}</div><div class="pop">${dayNow?'<div class="pic">🏆</div>':buddy(120)}</div><h2>${head}</h2>
   ${M.t?`<div class="sc">${M.c} من ${M.t}</div>`:''}
@@ -1075,7 +1344,10 @@ async function boot(){
  flush();
 }
 window.addEventListener('online',flush);
-boot();
+const fmtT=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+setInterval(()=>{const e=document.getElementById('tmr');if(e&&M&&M.start)e.textContent=fmtT(Date.now()-M.start)},1000);
+if(/[?&]test=1/.test(location.search))window.__M=()=>M;
+if(/[?&]paper=1/.test(location.search))renderPaper();else boot();
 }
 </script>
 </body>
