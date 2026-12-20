@@ -33,6 +33,8 @@ th{color:var(--mute);font-weight:700}
 .nas{font-family:"Noto Naskh Arabic",serif;font-size:19px}
 .bad{color:#c2611f}.ok{color:#2a8b64}
 details{border-top:1px solid var(--line);padding:8px 0}
+details.card{border-top:2px solid var(--line);padding:18px}
+details.card>summary{list-style:none}
 summary{cursor:pointer;font-weight:700}
 .tag{display:inline-block;background:#ffe9da;color:#a2501c;border-radius:8px;padding:0 8px;font-size:13px;margin:2px}
 .plan li{margin-bottom:6px}
@@ -45,6 +47,7 @@ summary{cursor:pointer;font-weight:700}
 <header><div class="wrap"><h1>لوحة متابعة لين 🌸</h1><p>الصف الثاني · رياضيات ولغتي · أهلًا أبو لين</p></div></header>
 <main><div class="wrap" id="app"><div class="card">جاري التحميل…</div></div></main>
 <script src="data.js"></script>
+<script src="p2data.js"></script>
 <script>
 {
 const {SKILLS,SESS,ar}=LEEN;
@@ -60,20 +63,50 @@ const sec=ms=>ms==null?'':ar((ms/1000).toFixed(1))+' ث';
 const qLabel=id=>{const it=itemById[id]||{};if(it.va)return it.va.filter(v=>v!=null).map(ar).join(it.vop=='+'?' + ':' − ');if(it.ty==='dict')return 'إملاء: '+strip(it.word);if(it.word)return strip(it.text)+' ('+strip(it.word)+')';return strip(it.text||it.show||it.say||id)};
 const strip=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
 
+function p2section(rows,z,prize){const S2=P2D.S;let h='';
+ prize=prize||{text:'',target:600};
+ h+=`<div class="card"><h2>🎁 الجائزة الكبرى</h2><div class="row"><input id="pzT" placeholder="مثال: رحلة للملاهي 🎡" value="${esc(prize.text||'')}" style="flex:1;min-width:200px;font:inherit;padding:8px 12px;border:2px solid var(--line);border-radius:12px"><input id="pzN" type="number" min="100" step="50" value="${prize.target||600}" style="width:110px;font:inherit;padding:8px;border:2px solid var(--line);border-radius:12px"><span class="note">نقطة</span><button class="btn" id="pzS">حفظ</button></div><p class="note">لين تشوف الجائزة وشريط التقدم في صفحتها.</p></div>`;
+ if(!z){return h+'<div class="card"><h2>📅 المرحلة ٢</h2><p>تبدأ أول ما تفتح لين صفحتها بعد التشخيص.</p></div>'}
+ const locks=rows.filter(r=>r.kind==='lock').map(r=>r.payload).reverse();const tasks=rows.filter(r=>r.kind==='task').map(r=>Object.assign({at:r.created_at},r.payload)).reverse();
+ const LV=['🌱 بذرة','🌷 زهرة','🦋 فراشة','⭐ نجمة','👑 أميرة','🦄 أسطورة'];
+ h+=`<div class="card"><h2>📅 المرحلة ٢: اليوم ${ar(z.day)} من ١٠</h2><div class="kpis"><div class="kpi"><b>${ar(z.pts)}</b><span>نقطة · ${LV[Math.min(5,Math.floor(z.pts/150))]}</span></div><div class="kpi"><b>${ar((z.stk||[]).length)}</b><span>استكر</span></div><div class="kpi"><b>${z.lock&&z.lock.passed?'✅':'🔒'}</b><span>تثبيت اليوم ${z.lock&&z.lock.pct!=null?ar(z.lock.pct)+'٪':''}</span></div></div></div>`;
+ // اختبار التثبيت — أهم مؤشر
+ const byDate={};locks.forEach(l=>{(byDate[l.date]=byDate[l.date]||[]).push(l)});
+ h+=`<div class="card"><h2>🔒 اختبار التثبيت اليومي <span class="note">(أهم مؤشر)</span></h2>${Object.keys(byDate).length?`<table><tr><th>التاريخ</th><th>اليوم</th><th>المحاولات</th><th>النتيجة</th></tr>${Object.entries(byDate).map(([d,L])=>{const last=L[L.length-1];return `<tr><td>${d}</td><td>${ar(last.day)}</td><td>${L.map(x=>ar(x.pct)+'٪').join(' ← ')}</td><td>${last.passed?'✅ نجحت':L.length>=3?'🟡 انفتحت بنص النقاط':'⏳'}</td></tr>`}).join('')}</table>`:'<p class="note">يبدأ من اليوم الثاني.</p>'}</div>`;
+ // سرعة القراءة
+ const w=(z.wpm||[]).filter(x=>x.wpm);
+ h+=`<div class="card"><h2>📖 سرعة القراءة</h2>${w.length?`<div class="row" style="align-items:flex-end;gap:6px;height:120px">${w.map(x=>`<div style="text-align:center;font-size:13px"><div style="width:34px;height:${Math.min(100,x.wpm*2)}px;background:${x.wpm>=40?'var(--g)':x.wpm>=25?'var(--y)':'var(--r)'};border-radius:6px 6px 0 0"></div>${ar(x.wpm)}</div>`).join('')}</div><p class="note">كلمة في الدقيقة لكل قصة. البداية كانت ١٩ في التشخيص، والهدف ٣٥ أو أكثر.</p>`:'<p class="note">ما فيه قراءة للحين.</p>'}</div>`;
+ // المهارات
+ const M=z.M||{};const sk=Object.keys(M).filter(k=>S2[k]);
+ if(sk.length)h+=`<div class="card"><h2>🎯 المهارات في المرحلة ٢</h2><table><tr><th></th><th>المهارة</th><th>الإتقان</th><th>أخطاء</th></tr>${sk.sort((a,b)=>M[a]-M[b]).map(k=>{const m=Math.round(M[k]*100);return `<tr><td class="lvl">${m>=80?'🟢':m>=55?'🟡':'🔴'}</td><td>${S2[k].t} <span class="note">${S2[k].s=='ma'?'رياضيات':'لغتي'}</span></td><td>${ar(m)}٪</td><td>${ar((z.W||{})[k]||0)}</td></tr>`}).join('')}</table><p class="note">الإتقان متوسط متحرك: آخر الإجابات لها وزن أكبر.</p></div>`;
+ // الوحوش
+ const mons=Object.entries(z.mon||{}).filter(([k])=>S2[k]);
+ if(mons.length)h+=`<div class="card"><h2>👾 الوحوش</h2><div class="row">${mons.map(([k,m])=>`<span class="tag" style="font-size:15px;background:${m.h?'#efe6ff':'#dff5ea'};color:var(--ink)">${m.h?'👾':'💥'} ${S2[k].t} ${m.h?'❤️'.repeat(m.h):'انهزم'}</span>`).join('')}</div></div>`;
+ // المهام
+ h+=`<div class="card"><h2>✅ المهام</h2>${tasks.length?tasks.slice().reverse().map(t=>{const its=t.items||[];const ok=its.filter(x=>x.ok).length;const wrong=its.filter(x=>!x.ok||x.rate==='slow');
+  return `<details><summary>${t.date} · يوم ${ar(t.day)} · ${esc(t.title)} — ${ar(ok)} من ${ar(its.length)}${t.wpm?' · '+ar(t.wpm)+' كلمة/د':''} · +${ar(t.pts||0)}${t.repeat?' (تدريب)':''}</summary>
+  ${wrong.length?`<table><tr><th></th><th>السؤال</th><th>إجابتها</th><th>الصح</th><th>الوقت</th></tr>${wrong.map(x=>`<tr><td>${x.rate?(x.rate==='slow'?'🐢':'❌'):x.dk?'🤷':'❌'}</td><td class="nas">${esc(x.q||'')}</td><td class="bad nas">${x.dk?'ما أعرف':x.steps?x.steps.filter(s=>!s.ok).map(s=>'خطوة '+ar(s.step)+': '+ar(s.a)).join('، '):esc(typeof x.a==='number'?ar(x.a):x.a)}${(x.err||[]).map(e=>'<br><span class="tag">'+esc(e)+'</span>').join('')}${x.rush?'<br><span class="tag">مستعجلة</span>':''}</td><td class="nas">${esc(typeof x.c==='number'?ar(x.c):x.c||'')}</td><td>${sec(x.ms)}</td></tr>`).join('')}</table>`:'<p class="ok">كلها صح 🎉</p>'}</details>`}).join(''):'<p class="note">ما فيه مهام للحين.</p>'}</div>`;
+ // شفهي
+ const dk=tasks.flatMap(t=>(t.items||[]).filter(x=>x.dk).map(x=>x.q)).slice(-12);
+ if(dk.length)h+=`<div class="card"><h2>🗣️ راجعها معها شفهيًا</h2><p>${dk.map(esc).join(' · ')}</p></div>`;
+ return h}
+function bindP2(prize){const b=$('#pzS');if(!b)return;b.onclick=async()=>{const v={text:$('#pzT').value.trim()||'جائزة يحددها بابا 🎁',target:Math.max(100,+$('#pzN').value||600)};try{await rpc('leen_state_set',{tok:ATOK,k:'prize',v});b.textContent='تم الحفظ ✓'}catch(e){alert('ما زبط: '+e.message)}}}
 async function load(){
  if(!ATOK){app.innerHTML='<div class="card">الرابط ناقص.</div>';return}
  let rows,prog;
- try{rows=await rpc('leen_admin_results',{tok:ATOK,lim:500});prog=await rpc('leen_state_get',{tok:ATOK,k:'progress'})}catch(e){app.innerHTML='<div class="card">ما قدرت أفتح البيانات: '+esc(e.message)+'</div>';return}
+ let z2,prize;try{rows=await rpc('leen_admin_results',{tok:ATOK,lim:500});prog=await rpc('leen_state_get',{tok:ATOK,k:'progress'});z2=await rpc('leen_state_get',{tok:ATOK,k:'p2'});prize=await rpc('leen_state_get',{tok:ATOK,k:'prize'})}catch(e){app.innerHTML='<div class="card">ما قدرت أفتح البيانات: '+esc(e.message)+'</div>';return}
  // آخر نتيجة لكل جلسة
  const last={};rows.filter(r=>r.kind==='diag').forEach(r=>{const p=r.payload;if(!last[p.sid])last[p.sid]=Object.assign({rid:r.id,at:r.created_at},p)});
  const done=prog&&prog.done||{};
  let h='';
  // الروابط
  h+=`<div class="card"><h2>رابط لين</h2><div class="row"><div class="qr" id="qr"></div><div style="flex:1"><p class="note">افتحه على آيبادها من سفاري، وبعدين «مشاركة ← إضافة إلى الشاشة الرئيسية».</p><button class="btn" id="cp">نسخ رابط لين</button></div></div></div>`;
+ h+=p2section(rows,z2,prize);
+ h+='<details class="card"><summary><h2 style="display:inline">🔍 نتائج التشخيص (المرحلة ١)</h2></summary>';
  // الجلسات
  h+=`<div class="card"><h2>الجلسات</h2><div class="sess">${SESS.map(s=>`<div class="${last[s.id]?'d':''}">${s.e} ${s.t}<br>${last[s.id]?'✅ '+new Date(last[s.id].at).toLocaleDateString('ar-SA',{weekday:'short',day:'numeric',month:'short'}):(prog&&prog.cur&&prog.cur.sid==s.id?'▶ شغالة':'—')}</div>`).join('')}</div></div>`;
  const all=Object.values(last).flatMap(p=>p.items.map(x=>Object.assign({sid:p.sid},x)));
- if(!all.length){h+='<div class="card">ما فيه نتائج للحين. أول ما تخلص لين جلسة تطلع هنا.</div>';app.innerHTML=h;after();return}
+ if(!all.length){h+='<div class="card">ما فيه نتائج للحين. أول ما تخلص لين جلسة تطلع هنا.</div></details>';app.innerHTML=h;after();bindP2(prize);return}
  // المهارات
  const by={};all.forEach(x=>{(by[x.sk]=by[x.sk]||[]).push(x)});
  const lev={};
@@ -114,7 +147,7 @@ async function load(){
    const a=x.skip?'<span class="note">ما وصلته</span>':x.dk?'<span class="note">ما أعرف</span>':x.rate?'':esc(typeof x.a==='number'?ar(x.a):x.a);
    return `<tr><td>${mark}</td><td class="${it.ty==='rate'||it.ty==='dict'?'nas':''}">${esc(q.length>90?q.slice(0,90)+'…':q)}</td><td class="${x.ok?'ok':'bad'} nas">${a}${(x.err||[]).map(e=>'<br><span class="tag">'+esc(e)+'</span>').join('')}</td><td class="nas">${x.rate||x.skip?'':esc(typeof x.c==='number'?ar(x.c):x.c)}</td><td>${sec(x.ms)}</td></tr>`}).join('')}</table>
   <p class="note">الصوت على جهازها: ${esc(p.voice)}</p></details>`}).join('')}</div>`;
- app.innerHTML=h;after();
+ h+='</details>';app.innerHTML=h;after();bindP2(prize);
  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=async e=>{e.preventDefault();if(!confirm('تعيد هذي الجلسة؟ نتيجتها القديمة تنحذف.'))return;
   try{await rpc('leen_admin_delete',{tok:ATOK,rid:+b.dataset.del});const pr=prog||{done:{}};delete pr.done[b.dataset.sid];if(pr.cur&&pr.cur.sid==b.dataset.sid)pr.cur=null;pr.upd=Date.now();await rpc('leen_state_set',{tok:ATOK,k:'progress',v:pr});load()}catch(err){alert('ما زبط: '+err.message)}});
 }
