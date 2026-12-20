@@ -127,10 +127,13 @@ async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'P
 
 // ---------- الصوت ----------
 let voices=[],VOICE=null;
-const loadV=()=>{try{voices=speechSynthesis.getVoices();VOICE=voices.find(v=>/^ar[-_]SA/i.test(v.lang))||voices.find(v=>/^ar/i.test(v.lang))||null}catch(e){}};
+const vq=v=>/premium/i.test(v.voiceURI||'')||/استثنائي|premium/i.test(v.name)?3:/enhanced/i.test(v.voiceURI||'')||/محسّن|محسن|enhanced/i.test(v.name)?2:1;
+const isMariam=v=>/مريم|mariam|maryam/i.test(v.name+' '+(v.voiceURI||''));
+const loadV=()=>{try{voices=speechSynthesis.getVoices();const arv=voices.filter(v=>/^ar/i.test(v.lang));const saved=ls.get('leen-voice');
+ VOICE=(saved&&arv.find(v=>v.voiceURI===saved))||arv.filter(isMariam).sort((a,b)=>vq(b)-vq(a))[0]||arv.slice().sort((a,b)=>vq(b)-vq(a))[0]||null}catch(e){}};
 loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
 function speak(t,cb){let done=false;const fin=()=>{if(!done){done=true;cb&&cb()}};
- try{speechSynthesis.cancel();if(!t){fin();return}const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ar-SA';u.rate=.82;if(VOICE)u.voice=VOICE;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,Math.min(15000,1500+t.length*110))}catch(e){fin()}}
+ try{speechSynthesis.cancel();if(!t){fin();return}const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='ar-SA';u.rate=.85;if(VOICE)u.voice=VOICE;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,Math.min(15000,1500+t.length*110))}catch(e){fin()}}
 
 // ---------- الحالة ----------
 // P = {done:{sid:true}, cur:{sid,stage,idx,res:[],run,stops:[],t0}, upd}
@@ -311,11 +314,18 @@ function finish(){const s=S();const res=P.cur.res;
  speak('بطلة يا لين! خلصتي الجلسة. ارتاحي شوي');
  $('#b').onclick=()=>{view='subj';subj=s.id.slice(0,2);route()}}
 
-function ttsTest(){const v=VOICE?VOICE.name+' ('+VOICE.lang+')':'ما لقيت صوت عربي!';
- app.innerHTML=`<div class="top"><button class="home" id="h">🏠 الرئيسية</button></div><div class="card"><h1>تجربة الصوت</h1><p>الصوت المستخدم: <b>${v}</b></p>
- <p class="small">اضغط كل زر واسمع: هل النطق صحيح؟</p>
+function ttsTest(){loadV();const arv=voices.filter(v=>/^ar/i.test(v.lang)).sort((a,b)=>(isMariam(b)-isMariam(a))||(vq(b)-vq(a)));
+ const q=v=>['','','محسّن','استثنائي'][vq(v)];
+ app.innerHTML=`<div class="top"><button class="home" id="h">🏠 الرئيسية</button></div><div class="card"><h1>تجربة الصوت</h1>
+ <p>الصوت المستخدم الحين: <b>${VOICE?VOICE.name+(q(VOICE)?' ('+q(VOICE)+')':''):'ما لقيت صوت عربي!'}</b></p>
+ <p class="small">الأصوات العربية في الجهاز. اضغط ▶️ تسمع، و«اعتمد» تختاره:</p>
+ ${arv.map((v,i)=>`<div class="srow" style="margin-bottom:8px;min-height:64px"><span>${v.name}${q(v)?' <small class="small">('+q(v)+')</small>':''}${VOICE&&v.voiceURI===VOICE.voiceURI?' ✅':''}</span><span class="st" style="display:flex;gap:8px"><button class="home" data-p="${i}">▶️</button><button class="home" data-u="${i}">اعتمد</button></span></div>`).join('')||'<p>ما فيه أصوات عربية. نزّل مريم من الإعدادات.</p>'}
+ <p class="small" style="margin-top:14px">كلمات للتجربة بالصوت المستخدم:</p>
  ${['أهلًا يا لين، أنا أقرأ لك الأسئلة','كُتُب','فِيل','سُكَّر','مُعَلِّم','الشَّمْسُ','مَدْرَسَةٌ','كِتابًا','٤٧ زائد ٢٥','اثنان وسبعون'].map(t=>`<button class="opt big" style="width:100%;margin-bottom:10px" data-t="${t}">🔊 ${t}</button>`).join('')}</div>`;
- $('#h').onclick=goHome;app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>speak(b.dataset.t))}
+ $('#h').onclick=goHome;app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>speak(b.dataset.t));
+ const sample='أهلًا يا لين. كُتُب، سُكَّر، كِتابًا';
+ app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const v=arv[+b.dataset.p];try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sample);u.voice=v;u.lang=v.lang;u.rate=.85;speechSynthesis.speak(u)}catch(e){}});
+ app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ls.set('leen-voice',arv[+b.dataset.u].voiceURI);loadV();ttsTest()})}
 
 route();flush();syncFromServer();
 </script>
