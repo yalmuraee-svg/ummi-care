@@ -79,7 +79,7 @@ function linkCard(){
  const app=base+'?s='+STOK, diag=base+'diag.html?s='+STOK+'&reset';
  return `<div class="card"><h3 style="margin-top:0">الروابط</h3>
   <p class="note">رابط التطبيق اليومي لريان (نفس الرابط القديم):</p><code id="lk">${esc(app)}</code>
-  <div class="row" style="margin-top:8px"><a class="ghost" id="ppr" target="_blank" style="text-decoration:none;display:inline-block">🖨️ اطبع النموذج الورقي (يوم ٢٠)</a><button class="ghost" id="cpl">انسخ رابط التطبيق</button><button class="ghost" id="cpr">انسخ رابط إعادة الاختبار التشخيصي</button></div>
+  <div class="row" style="margin-top:8px"><a class="ghost" id="ppr" target="_blank" style="text-decoration:none;display:inline-block">🖨️ اطبع النموذج الورقي (يوم ١٨)</a><button class="ghost" id="cpl">انسخ رابط التطبيق</button><button class="ghost" id="cpr">انسخ رابط إعادة الاختبار التشخيصي</button></div>
   <p class="note" id="lkn"></p></div>`;
 }
 function bindLink(){
@@ -101,7 +101,7 @@ function daily(){
  const byDay={};L.forEach(p=>{(byDay[p.day]=byDay[p.day]||[]).push(p)});
  const weak=ST?Object.entries(ST.words||{}).filter(([w,v])=>v.box===1&&v.due<=day).map(([w])=>w):[];
  const days=Object.keys(byDay).map(Number).sort((a,b)=>b-a);
- return `<div class="card rep"><h2>الخطة اليومية · يوم ${+day} من ٢٢</h2>
+ return `<div class="card rep"><h2>الخطة اليومية · يوم ${+day} من ٢٠</h2>
   <div class="kpis"><div class="kpi"><b>${+ddone}</b><span>أيام مكتملة</span></div><div class="kpi"><b>${+learned}</b><span>كلمة تعلمها</span></div><div class="kpi"><b>⭐ ${+stars}</b><span>نجوم</span></div></div>
   <h3>الجوائز · ${+stars} من 5000 نجمة</h3>
   ${PRZ.map(p=>{const got=ST&&ST.prizes&&ST.prizes[p[0]];return `<div class="lv"><span class="t">${p[1]}</span><span class="tr"><i style="width:${Math.min(100,Math.round(100*stars/p[0]))}%;background:${got?'#1f9d55':'#f0a020'}"></i></span><span class="p">${p[0]}</span>${got?`<small>✅ وصلها ${esc(got)} — جهّز له المفاجأة</small>`:''}</div>`}).join('')}
@@ -114,8 +114,9 @@ function daily(){
    const E=Object.entries(ST.mon),A=E.filter(([k,m])=>!m.beaten),Bt=E.filter(([k,m])=>m.beaten);
    return `<h3>👾 الوحوش (نقاط ضعفه)</h3><p class="note">${A.length} وحش نشط · ${Bt.length} مهزوم</p>${A.length?`<div class="miss en">${A.map(([k,m])=>`<span>${esc(lab(k))} ${'❤️'.repeat(Math.max(0,+m.h||0))}</span>`).join('')}</div><p class="note">هذي أكثر شي يحتاج تسأله عنه شفهيًا.</p>`:''}${Bt.length?`<p style="margin:10px 0 4px;font-weight:700">🏆 هزمها</p><div class="miss en">${Bt.map(([k])=>`<span>${esc(lab(k))}</span>`).join('')}</div>`:''}`})():''}
   ${(()=>{const K=rows.filter(x=>x.kind==='mock').map(x=>x.payload).filter(Boolean).sort((a,b)=>a.day-b.day);const SN={general:'❓ عامة',writing:'✍️ تعبير',reading:'📖 قراءة',grammar:'🧩 قواعد',vocab:'📚 مفردات',spelling:'🔤 إملاء'};
-   return `<h3>📝 النماذج المركزية (الجاهزية الحقيقية) ${ST&&ST.finalPass?'· 🏆 نجح في النهائي':''}</h3>`+(K.length?K.map(m=>`<div class="lv"><span class="t">يوم ${+m.day} · ${esc(MN[m.mission]||m.mission)}${m.first===false?' (إعادة)':''}</span><span class="tr"><i style="width:${+m.pct}%;background:${color(m.pct)}"></i></span><span class="p">${+m.pct}%</span><small>${+m.correct} من ${+m.total}${m.minutes!=null?' · '+(+m.minutes)+' د':''}${m.sec?' · '+Object.entries(m.sec).map(([k,s])=>esc(SN[k]||k)+' '+(+s.c)+'/'+(+s.t)).join(' · '):''}</small></div>`).join(''):'<p class="note">أول نموذج كامل يوم ١١، والثاني يوم ١٤، وبعدها نموذج كل يوم من ١٥ إلى ١٩، والورقي يوم ٢٠، والنهائي يوم ٢١ (٨٥٪ يفتح الجائزة الكبرى).</p>')
+   return `<h3>📝 النماذج المركزية (الجاهزية الحقيقية) ${ST&&ST.finalPass?'· 🏆 نجح في النهائي':''}</h3>`+(K.length?K.map(m=>`<div class="lv"><span class="t">يوم ${+m.day} · ${esc(MN[m.mission]||m.mission)}${m.first===false?' (إعادة)':''}</span><span class="tr"><i style="width:${+m.pct}%;background:${color(m.pct)}"></i></span><span class="p">${+m.pct}%</span><small>${+m.correct} من ${+m.total}${m.minutes!=null?' · '+(+m.minutes)+' د':''}${m.sec?' · '+Object.entries(m.sec).map(([k,s])=>esc(SN[k]||k)+' '+(+s.c)+'/'+(+s.t)).join(' · '):''}</small></div>`).join(''):'<p class="note">أول نموذج كامل يوم ١١، والثاني يوم ١٤، وبعدها نموذج كل يوم من ١٥ إلى ١٧، والورقي يوم ١٨، والنهائي يوم ١٩ (٨٥٪ يفتح الجائزة الكبرى).</p>')
     +(ST&&ST.me?`<p class="note">أجوبته الشخصية اللي اختارها (للأسئلة العامة والتعبير): ${Object.entries(ST.me).map(([k,v])=>esc(v)).join(' · ')}</p>`:'')})()}
+  ${ST&&(ST.frz||ST.frzLog)?`<h3>🔒 النجوم المجمّدة</h3><p class="note">${ST.frz?`مجمّد الحين: ${+ST.frz.amt} نجمة · يرجع إذا خلّص لين يوم ${+ST.frz.need} قبل ${esc(new Date(ST.frz.dl).toLocaleString('ar-SA',{weekday:'long',hour:'numeric',minute:'2-digit',timeZone:'Asia/Riyadh'}))}`:'ما فيه نجوم مجمّدة الحين ✅'}</p>${(ST.frzLog||[]).map(e=>`<div class="note">${esc(e.at)}: ${e.ev==='freeze'?'🔒 تجمّد '+(+e.amt):e.ev==='back'?'🔓 رجع '+(+e.amt):'❌ انحذف '+(+e.amt)}</div>`).join('')}`:''}
   <h3>🎙️ تسجيلات نطقه</h3><div id="aud"><p class="note">جاري التحميل…</p></div>
   ${(()=>{const G=L.filter(p=>p.mission==='gate');if(!G.length)return '';const by={};G.forEach(p=>{(by[p.day]=by[p.day]||[]).push(p)});
    return `<h3>🔒 اختبار التثبيت (المؤشر الأهم على الجاهزية)</h3>`+Object.keys(by).sort((a,b)=>a-b).map(d=>{const a=by[d].sort((x,y)=>(x.try||0)-(y.try||0));const f=a[0];const last=a[a.length-1];

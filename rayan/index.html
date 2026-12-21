@@ -128,6 +128,7 @@ h4{margin:0 0 10px;font-size:19px}
 .mech{display:flex;flex-wrap:wrap;gap:8px}.mcb{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:17px;font-weight:700}.mcb.on{border-color:var(--teal);background:var(--tealL)}
 .opt.pick{border-color:var(--blue);background:var(--blueL)}
 .secs{text-align:right;margin:10px 0}.secr{display:grid;grid-template-columns:150px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:15px}.secr i{display:block;height:12px;background:var(--line);border-radius:8px;overflow:hidden}.secr b{display:block;height:100%}.secr em{font-style:normal;color:var(--mute)}
+.frz{border:3px solid var(--try)}.fbox{background:var(--tryL);border-radius:16px;padding:12px;text-align:center}.fbig{font-size:26px;font-weight:900}
 .tip{background:var(--sunL);border-radius:14px;padding:10px 12px;font-size:16px;margin-bottom:12px}
 /* celebrate */
 .cel{text-align:center;position:relative;overflow:hidden}
@@ -318,9 +319,9 @@ const KEY='rayan-app-v1';
 let S=ls.get(KEY)||{day:1,stars:0,days:{},words:{},best:0,start:today(),upd:0};
 function save(sync){S.upd=Date.now();ls.set(KEY,S);if(sync)queue({fn:'state',v:S})}
 const dayDone=n=>!!(S.days[n]&&S.days[n].done);
-const missionsOf=n=>n>=8?(n===11||n===14?['gate','words1','words2','gram','read','mock']:n<=14?['gate','words1','words2','base','gram','skill','read','exam']:n<=19?['gate','review','read','mock','fix']:n===20?['gate','review','paper','fix']:n===21?['gate','final']:['review','read',...(S.finalPass?[]:['final'])]):n===1?['words1','words2','skill','exam','challenge']:n===2?['quiz','words1','words2','skill','exam','challenge']:n<=4?['quiz','review','words1','words2','base','gram','skill','exam']:['gate','words1','words2','base','gram','skill','exam'];
+const missionsOf=n=>n>=8?(n===11||n===14?['gate','words1','words2','gram','read','mock']:n<=14?['gate','words1','words2','base','gram','skill','read','exam']:n<=17?['gate','review','read','mock','fix']:n===18?['gate','review','paper','fix']:n===19?['gate','final']:['review','read',...(S.finalPass?[]:['final'])]):n===1?['words1','words2','skill','exam','challenge']:n===2?['quiz','words1','words2','skill','exam','challenge']:n<=4?['quiz','review','words1','words2','base','gram','skill','exam']:['gate','words1','words2','base','gram','skill','exam'];
 const MINFO={quiz:['اختبار الأمس','🎯','نشوف وش ثبت من كلمات أمس','sunL'],gate:['اختبار التثبيت','🔒','يفتح نقاط اليوم والمهام · النجاح 80%','sunL'],review:['مراجعة اليوم','🔁','كلمات من الأيام اللي فاتت قبل ما تنساها','tealL'],words1:['كلمات اليوم (١)','📚','٤ كلمات جديدة بالصور والصوت','blueL'],words2:['كلمات اليوم (٢)','📗','٤ كلمات جديدة كمان','sunL'],skill:['ريان يقول والأصوات','🎮','أوامر الاختبار + نطق الحروف','lavL'],base:['كلمات الأساس','🧱','الكلمات الصغيرة اللي تبني كل الجمل + توأم مخادع 👯','sunL'],gram:['القواعد','🧩','قاعدة اليوم بأسئلة مثل الاختبار','blueL'],exam:['تحدي الاختبار','🏆','أسئلة بنفس شكل الاختبار المركزي','tealL'],challenge:['التحدي السريع','⚡','٨ أسئلة مخلوطة من كل اليوم','tryL'],round:['صيد الوحوش','👾','','sunL'],read:['القراءة والتعبير','📖','قطعة + أسئلة عامة + فقرة تكتبها في دفترك','tealL'],mock:['نموذج مركزي كامل','📝','٣٢ سؤال مثل الاختبار بالضبط · بدون مساعدة ⏱️','lavL'],fix:['علاج نقاط الضعف','🔧','أخطاء النموذج + وحوشك + أضعف قاعدة','tryL'],paper:['النموذج الورقي','🖨️','مع أبوك على الورق مثل يوم الاختبار','sunL'],final:['النموذج النهائي','🏆','٨٥٪ وفوق تفتح الجائزة الكبرى 🎁','sunL']};
-const W3T={15:'نماذج وعلاج ١',16:'نماذج وعلاج ٢',17:'نماذج وعلاج ٣',18:'نماذج وعلاج ٤',19:'نماذج وعلاج ٥',20:'النموذج الورقي 🖨️',21:'النموذج النهائي 🏆',22:'مراجعة خفيفة قبل الاختبار 🌙'};
+const W3T={15:'نماذج وعلاج ١',16:'نماذج وعلاج ٢',17:'نماذج وعلاج ٣',18:'النموذج الورقي 🖨️',19:'النموذج النهائي 🏆',20:'مراجعة خفيفة قبل الاختبار 🌙'};
 const dayTitle=n=>W3T[n]||(DAYS[Math.min(n,DAYS.length)-1]||{}).t||'';
 const PTS={pic:1,word:1,ph:1,mean:2,sent:2,ins:2,spell:3,gap:3,tf:3,order:4,typeAr:3,typeEn:4,rec:1};
 const PRIZES=[[1000,'🎈','مفاجأة صغيرة'],[2200,'🎉','مفاجأة أكبر'],[3600,'🎊','مفاجأة كبيرة'],[5000,'🎁','الجائزة الكبرى: شي نفسك فيه (+ ٨٥٪ في النموذج النهائي)']];
@@ -335,19 +336,42 @@ function setStars(){$('#stars').textContent='⭐ '+S.stars}
 function addStars(n){if(!n)return;if(S.days&&S.days[S.day]&&S.days[S.day].half)n=Math.ceil(n/2);const b=S.stars;S.stars+=n;setStars();const hit=PRIZES.find(p=>b<p[0]&&S.stars>=p[0]&&(p[0]<5000||S.finalPass));if(hit){S.prizes=S.prizes||{};if(!S.prizes[hit[0]]){S.prizes[hit[0]]=today();S.prizeNew=hit[0]}}}
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function roundsToday(){S.rounds=S.rounds||{};return S.rounds[today()]||0}
-function roundMode(){const r=roundsToday();return r<2?1:r<4?.5:0}
+function roundMode(){return roundsToday()<2?1:0}
 const RMODE={1:'نقاط كاملة',0.5:'نص النقاط',0:'تدريب بدون نقاط (رجع بكرة للنقاط الكاملة)'};
 
 /* ================= home ================= */
 function migrate(){if(!S.monInit){S.mon=S.mon||{};S.miss=S.miss||{};Object.entries(S.words||{}).forEach(([w,v])=>{if(v.miss){S.miss['w:'+w]=v.miss;if(v.miss>=2&&!S.mon['w:'+w])S.mon['w:'+w]={h:3,hits:[],since:S.day}}});S.monInit=1}if(S.noMic)delete S.noMic;if(!S.lastDone){const ds=Object.entries(S.days||{}).filter(([k,d])=>d.done&&d.date).sort((a,b)=>a[0]-b[0]);if(ds.length){S.lastDone=ds[ds.length-1][1].date;S.streak=S.streak||1}}}
+const FRZ_POL={id:'f1',amt:400,need:9,dl:'2026-12-22T21:00:00+03:00'};
+function frzTick(){
+ if(S.frzId!==FRZ_POL.id){S.frzId=FRZ_POL.id;const a=Math.min(FRZ_POL.amt,S.stars);S.stars-=a;S.frz={amt:a,need:FRZ_POL.need,dl:Date.parse(FRZ_POL.dl),k:1};S.frzLog=S.frzLog||[];S.frzLog.push({at:today(),ev:'freeze',amt:a,need:FRZ_POL.need});save(true)}
+ const f=S.frz;if(!f)return;
+ const okDay=n=>{const d=S.days[n];return d&&d.done&&(!d.doneAt||d.doneAt<=f.dl)};
+ let ok=true;for(let i=1;i<=f.need;i++)if(!okDay(i)){ok=false;break}
+ if(ok){const b=S.stars;S.stars+=f.amt;const hit=PRIZES.find(p=>b<p[0]&&S.stars>=p[0]&&(p[0]<5000||S.finalPass));if(hit){S.prizes=S.prizes||{};if(!S.prizes[hit[0]]){S.prizes[hit[0]]=today();S.prizeNew=hit[0]}}
+  S.frzLog.push({at:today(),ev:'back',amt:f.amt});S.frz=null;S.frzWin=f.amt;save(true);return}
+ if(Date.now()>f.dl){S.frzLog.push({at:today(),ev:'lost',amt:f.amt});const a=Math.min(400,S.stars);S.stars-=a;
+  const dl=new Date(f.dl);while(dl.getTime()<Date.now())dl.setTime(dl.getTime()+864e5);
+  S.frz={amt:a,need:S.day,dl:dl.getTime(),k:(f.k||1)+1,lost:(f.lost||0)+f.amt};S.frzLog.push({at:today(),ev:'freeze',amt:a,need:S.day});save(true)}}
+function frzCard(){
+ if(S.frzWin){const w=S.frzWin;S.frzWin=0;save(false);return `<div class="card cel"><div class="pic pop">🔓</div><h2>رجعت لك ${w} نجمة!</h2><p>خلّصت مهامك في الوقت 💪 كذا الأبطال. كمّل على نفس الطريقة.</p></div>`}
+ const f=S.frz;if(!f)return '';
+ const left=Math.max(0,f.dl-Date.now()),hrs=Math.floor(left/36e5),mins=Math.floor(left%36e5/6e4);
+ const dlTxt=new Date(f.dl).toLocaleString('ar-SA',{weekday:'long',hour:'numeric',minute:'2-digit',timeZone:'Asia/Riyadh'});
+ const days=[];for(let i=1;i<=f.need;i++)if(!(S.days[i]&&S.days[i].done))days.push(i);
+ return `<div class="card frz"><h4>💌 رسالة من أبوك</h4>
+  <p style="font-size:18px;line-height:1.7">ريان، تأخرت ${f.k>1?'':'يومين '}لأنك تلعب جولات الوحوش وتترك المهام. النقاط هدفها تساعدك في الاختبار، مو بدالها.<br><b>من اليوم: الوحوش ما تنفتح إلا بعد ما تخلص كل مهام يومك، وجولتين بس.</b></p>
+  <div class="fbox"><div class="fbig">🔒 ${f.amt} نجمة مجمّدة</div>
+  <p style="margin:6px 0">ترجع لك كاملة إذا خلّصت ${days.length?'<b>يوم '+days.join(' ويوم ')+'</b>':'مهامك'} كامل قبل <b>${esc(dlTxt)}</b></p>
+  <p style="margin:0;font-weight:800;color:var(--try)">⏰ باقي ${hrs} ساعة و${mins} دقيقة</p>
+  <p style="margin:6px 0 0;font-size:14px;color:var(--mute)">إذا ما لحقت تنحذف، ويتجمّد ٤٠٠ ثانية بنفس الشرط 😬</p></div>${f.lost?`<p style="color:var(--mute);font-size:14px;margin:8px 0 0">راح منك قبل: ${f.lost} نجمة</p>`:''}</div>`}
 function home(){
- migrate();setStars();$('#tt').innerHTML='ريان والإنجليزي<small>خطة الاختبار المركزي</small>';
+ migrate();frzTick();setStars();$('#tt').innerHTML='ريان والإنجليزي<small>خطة الاختبار المركزي</small>';
  if(!TOK){app.innerHTML=`<div class="card"><h2>الرابط ناقص</h2><p>افتح التطبيق من الرابط الكامل اللي أرسله أبوك.</p></div>`;return}
  const n=S.day,D=DAYS[Math.min(n,DAYS.length)-1],c=counts(),lvl=level();
  const dd=S.days[n]||{m:{}};
  const allDone=dayDone(n);
  const nextOpen=allDone&&dd.date!==today();
- if(nextOpen&&n<22){S.day=n+1;save(true);return home()}
+ if(nextOpen&&n<20){S.day=n+1;save(true);return home()}
  let body='';
  if(!D){body=`<div class="card cel"><div class="pic">🏆</div><h2>خلصت الأسبوع الأول كامل!</h2><p>أنت بطل يا ريان. الأسبوع الثاني ينضاف قريب جدًا 🚀</p></div>`}
  else{
@@ -357,11 +381,12 @@ function home(){
    <div class="ms">${ms.map(id=>{const [t,ic,p,bg]=MINFO[id];const r=dd.m&&dd.m[id];const glock=ms.includes('gate')&&id!=='gate'&&!dd.gate;const gdone=id==='gate'&&dd.gate;const lock=glock||gdone||(id==='fix'&&!r&&!(dd.m&&(dd.m.mock||dd.m.paper)))||(id==='challenge'&&!r&&!ms.filter(x=>x!=='challenge').every(x=>dd.m&&dd.m[x]));
     return `<button class="m ${r?'done':''} ${lock?'lock':''}" data-m="${id}" ${lock?'disabled':''}><span class="ic" style="background:var(--${bg})">${r?'✅':lock?'🔒':ic}</span><span><h3>${t}</h3><p>${gdone?(dd.half?'🌙 انفتحت بنص النقاط اليوم':'✅ نجحت · '+(dd.gateLog||[]).slice(-1)[0]+'%'):r?`خلصتها · ${r.c} من ${r.t} صح`:glock?'تنفتح بعد ما تنجح في اختبار التثبيت 🔒':lock?'يفتح بعد ما تخلص باقي المهام':(id==='gate'&&dd.gateTries?`المحاولة ${dd.gateTries+1} من ٣ · `:'')+p}</p></span><span class="go">${S.cur&&S.cur.id===id&&S.cur.day===n?'كمّل '+(S.cur.i)+'/'+S.cur.items.length:r?'تدريب':lock?'🔒':'ابدأ'}</span></button>`}).join('')}</div>
    <p style="margin:10px 0 0;color:var(--mute);font-size:14px">المهمة اللي خلصتها تقدر تعيدها تدريب، بس بدون نقاط.</p>
-   ${allDone?`<p class="cheer">${n>=22?'🎉 جاهز للاختبار يا بطل! نام بدري وبكرة تبيّض الوجه 💙':'🎉 خلصت كل مهام اليوم! يوم '+(n+1)+' يفتح بكرة 🌙'}</p>`:''}</div>`;
+   ${allDone?`<p class="cheer">${n>=20?'🎉 جاهز للاختبار يا بطل! نام بدري وبكرة تبيّض الوجه 💙':'🎉 خلصت كل مهام اليوم! يوم '+(n+1)+' يفتح بكرة 🌙'}</p>`:''}</div>`;
  }
- const np=PRIZES.find(p=>S.stars<p[0]);const pn=S.prizeNew&&PRIZES.find(p=>p[0]===S.prizeNew);
+ const np=PRIZES.find(p=>S.stars<p[0]&&!(S.prizes||{})[p[0]]);const pn=S.prizeNew&&PRIZES.find(p=>p[0]===S.prizeNew);
  const rm=roundMode();
  app.innerHTML=`${pn?`<div class="card cel"><div class="pic pop">${pn[1]}</div><h2>وصلت ${esc(pn[2])}!</h2><p>قل لأبوك إنك وصلت ${S.stars} نجمة 🎉</p><button class="next" id="pz">تمام 👍</button></div>`:''}
+  ${frzCard()}
   <div class="card"><div class="hero">${buddy(92)}<div><h2>أهلًا ريان 👋</h2><p>${esc(rnd(HOME))}</p></div></div>
   <div class="stats"><div class="stat" style="background:var(--sunL)"><b>${S.stars}</b><span>نجمة ⭐</span></div><div class="stat" style="background:var(--blueL)"><b>${c.learned}</b><span>كلمة تعلمتها</span></div><div class="stat" style="background:var(--lavL)"><b>${lvl[2]}</b><span>${lvl[1]}</span></div></div></div>
   <div class="card prize"><h4>🎁 الجائزة الكبرى: شي نفسك فيه</h4>
@@ -371,8 +396,8 @@ function home(){
   ${(()=>{const A=monActive();const B=Object.values(S.mon||{}).filter(m=>m.beaten).length;if(!A.length&&!B)return '';
    return `<div class="card mons"><h4>👾 وحوشك ${B?`<span style="font-size:15px;color:var(--mute)">· هزمت ${B} 🏆</span>`:''}</h4>${A.length?`<div class="mlist">${A.sort((a,b)=>b[1].h-a[1].h).map(([k,m])=>`<div class="mon"><span class="en">${esc(monLabel(k))}</span><span>${'❤️'.repeat(m.h)}${'🤍'.repeat(3-m.h)}</span><b>${m.h*8+30} ⭐</b></div>`).join('')}</div><p style="margin:8px 0 0;font-size:14px;color:var(--mute)">كل قلب تكسره +8 ، وهزيمة الوحش +30 . ولازم الضربات تكون في يومين مختلفين 💪</p>`:'<p>ما فيه وحوش الحين 💪</p>'}</div>`})()}
   ${body}
-  ${c.learned>=4&&D&&missionsOf(n).includes('gate')&&!dd.gate?`<div class="card" style="text-align:center;color:var(--mute)">👾 صيد الوحوش ينفتح بعد اختبار التثبيت 🔒</div>`:c.learned>=4&&roundsToday()>=4?`<div class="card" style="text-align:center"><b>كفو اليوم يا بطل 💪</b><br><span style="color:var(--mute)">لعبت ٤ جولات. الوحوش ترجع بكرة 👾</span></div>`:c.learned>=4?`<button class="m round" id="rd"><span class="ic" style="background:var(--sunL)">⭐</span><span><h3>${monActive().length?'👾 اصطد الوحوش':'⭐ جولة النجوم'}</h3><p>${monActive().length?'أسئلة من وحوشك والكلمات الضعيفة':'٨ أسئلة من الكلمات اللي تحتاج تقويها'} · الجولة الجاية: ${RMODE[rm]}</p></span><span class="go">${S.cur&&S.cur.id==='round'&&S.cur.day===n?'كمّل':'العب'}</span></button>`:''}
-  <div class="card"><h4>رحلتك: ٢٢ يوم للاختبار${S.streak>1?` · 🔥 ${S.streak} أيام ورا بعض`:''}</h4><div class="path">${Array.from({length:22},(_,i)=>`<i class="${dayDone(i+1)?'ok':i+1===n?'now':''}">${dayDone(i+1)?'✓':i+1}</i>`).join('')}</div></div>
+  ${c.learned>=4&&D&&!allDone?`<div class="card" style="text-align:center;color:var(--mute)">👾 صيد الوحوش ينفتح بعد ما تخلص <b>كل</b> مهام اليوم 🔒<br><span style="font-size:14px">المهام أول، والوحوش مكافأة بعدها 💪</span></div>`:c.learned>=4&&roundsToday()>=2?`<div class="card" style="text-align:center"><b>كفو اليوم يا بطل 💪</b><br><span style="color:var(--mute)">لعبت جولتين. الوحوش ترجع بكرة 👾</span></div>`:c.learned>=4?`<button class="m round" id="rd"><span class="ic" style="background:var(--sunL)">⭐</span><span><h3>${monActive().length?'👾 اصطد الوحوش':'⭐ جولة النجوم'}</h3><p>${monActive().length?'أسئلة من وحوشك والكلمات الضعيفة':'٨ أسئلة من الكلمات اللي تحتاج تقويها'} · الجولة الجاية: ${RMODE[rm]}</p></span><span class="go">${S.cur&&S.cur.id==='round'&&S.cur.day===n?'كمّل':'العب'}</span></button>`:''}
+  <div class="card"><h4>رحلتك: ٢٠ يوم للاختبار${S.streak>1?` · 🔥 ${S.streak} أيام ورا بعض`:''}</h4><div class="path">${Array.from({length:20},(_,i)=>`<i class="${dayDone(i+1)?'ok':i+1===n?'now':''}">${dayDone(i+1)?'✓':i+1}</i>`).join('')}</div></div>
   <div class="card"><h4>أوسمتك</h4><div class="badges">${BADGES.map(b=>`<span class="bd ${b[3](c)?'':'off'}">${b[2]} ${b[1]}</span>`).join('')}</div></div>`;
  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(!b.disabled)startMission(b.dataset.m)});
  const rd=$('#rd');if(rd)rd.onclick=()=>startMission('round');
@@ -778,7 +803,7 @@ const PASS=[
  ['Badr and Nawaf are friends. They are students. Last week, Badr visited his grandfather in Dammam. Nawaf bought a new video game. They always play chess together.',[['Badr and Nawaf are friends.',1],['Nawaf visited his grandfather.',0],['They always play chess together.',1]],[['Where does Badr\'s grandfather live?','in Dammam',['in Riyadh','in Abha','in Jeddah']],['What did Nawaf buy?','a new video game',['a new bike','a new phone','a new bag']]],['They play chess.','♟️',['⚽','🏊']]],
  ['Turki eats healthy food. He has breakfast every morning because it gives energy. He eats fruit and vegetables. He drinks a lot of water. He sleeps early.',[['Turki eats healthy food.',1],['He does not have breakfast.',0],['He sleeps early.',1]],[['Why does Turki have breakfast?','because it gives energy',['because he is bored','because it is cold','because it is late']],['What does he drink a lot of?','water',['juice','tea','soda']]],['He eats fruit and vegetables.','🥗',['🍔','🍕']]]];
 const READP=[0,2,3,4,5,6,7];                 // read mission, days 8-14
-const MOCKP={11:9,14:10,15:11,16:12,17:13,18:1,19:8,20:14,21:15,22:15};
+const MOCKP={11:9,14:10,15:11,16:12,17:13,18:14,19:15,20:15};
 function passItems(pi,full){const P=PASS[pi];const t=P[0];const out=[];
  P[1].forEach(x=>out.push({k:'tf',t:'mc',ins:['Read then answer True or False','اقرأ القطعة ثم أجب بصح أو خطأ'],passage:t,showEn:x[0],small:1,opts:['True','False'],keep:1,a:x[1]?'True':'False',en:1,word:'📄 '+x[0],sec:'reading'}));
  P[2].forEach(x=>out.push({k:'rmc',t:'mc',ins:['Read then choose the correct answer','اقرأ القطعة ثم اختر الإجابة الصحيحة'],passage:t,showEn:x[0],small:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,word:'📄 '+x[0],sec:'reading'}));
@@ -880,7 +905,7 @@ function showNotebook(it){const C=it.C;const memo=it.memo||it.mock;
   <p style="font-size:18px">${memo?'اكتب الفقرة في دفترك <b>من ذاكرتك</b> ✍️ وبعدها اضغط «كتبتها» وقارن بالفقرة الصحيحة.':'انسخ الفقرة في دفترك بخط واضح ✍️ ووريها أبوك.'}</p>
   <button class="next" id="nx">كتبتها في دفتري ✓</button></div>`;
  $('#nx').onclick=()=>{if(memo&&!it._shown){it._shown=1;app.querySelector('.card').insertAdjacentHTML('beforeend',`<div class="sent en" style="text-align:left;line-height:1.8">${tapEn(C.s(me()).join(' '))}</div><p>قارن اللي كتبته بهذي 👆 وصحّح الغلط بالأحمر</p>`);$('#nx').textContent='صحّحتها ✓';app.querySelector('.card').appendChild($('#nx'));return}M.i++;next()}}
-function showPaperCard(){const tot=buildMock(20,1).length;
+function showPaperCard(){const tot=buildMock(18,1).length;
  app.innerHTML=`<div class="card learn"><p class="q">🖨️ النموذج الورقي</p><div class="pic">📝</div>
   <p style="font-size:18px">اليوم تحل النموذج على الورق مثل يوم الاختبار بالضبط: قلم، وبدون جوال، وبدون مساعدة ⏱️</p>
   <p>اطلب من أبوك يطبع النموذج ويصحّحه، وبعدها يكتب درجتك هنا 👇</p>
@@ -909,7 +934,7 @@ function mockResult(){const n=S.day,id=M.id;S.days[n]=S.days[n]||{m:{}};const d=
  if(wf)wf.onclick=()=>{M={id,day:n,mode:'mockfix',rm:0,rp:0,np:{},extra:{},items:workshop(wrong),i:0,c:0,t:0,run:0,wrong:[],dk:0,start:Date.now(),retry:new Set()};next()};
  $('#hm').onclick=()=>{M=null;home()}}
 function dayCheck(){const n=S.day,d=S.days[n];const lines=[];let earned=0;
- if(missionsOf(n).every(x=>d.m[x])&&!d.done){d.done=true;d.date=today();addStars(20);earned+=20;lines.push('+20 يوم كامل 🏆');
+ if(missionsOf(n).every(x=>d.m[x])&&!d.done){d.done=true;d.date=today();d.doneAt=Date.now();addStars(20);earned+=20;lines.push('+20 يوم كامل 🏆');
   S.streak=S.lastDone===yday()?(S.streak||0)+1:(S.lastDone===today()?(S.streak||1):1);S.lastDone=today();
   if(S.streak%7===0){addStars(80);earned+=80;lines.push('+80 أسبوع كامل ورا بعض 🔥🔥')}else if(S.streak%3===0){addStars(30);earned+=30;lines.push(`+30 ${S.streak} أيام ورا بعض 🔥`)}}
  return{earned,lines}}
@@ -921,8 +946,8 @@ function paperDone(){const n=S.day;S.days[n]=S.days[n]||{m:{}};const d=S.days[n]
  app.innerHTML=`<div class="card cel"><div class="pic pop">📝</div><h2>${pct>=85?'على الورق بعد! أنت جاهز 🚀':'كفو على الورق 💪'}</h2><div class="sc">${M.c} من ${M.t}</div><p style="font-size:22px;font-weight:800">${pct}%</p>${earned?`<p class="earn">+${earned} ⭐</p>`:''}<p class="lines">${lines.map(esc).join('<br>')}</p><button class="next" id="hm">ارجع للرئيسية</button></div>`;
  $('#hm').onclick=()=>{M=null;home()}}
 /* printable paper mock: index.html?paper=1 */
-function renderPaper(){const real=S;S={day:20,stars:0,days:{},words:{},ins:{},gram:{},me:(()=>{try{return JSON.parse(decodeURIComponent((location.search.match(/me=([^&]+)/)||[])[1]||'null'))}catch(e){return null}})()||(real&&real.me)||null,mon:{}};
- const items=buildMock(20,1);const C=COMP.healthy;const L='abcd';let q=0;const key=[];
+function renderPaper(){const PD=+((location.search.match(/[?&]d=(\d+)/)||[])[1]||18);const real=S;S={day:PD,stars:0,days:{},words:{},ins:{},gram:{},me:(()=>{try{return JSON.parse(decodeURIComponent((location.search.match(/me=([^&]+)/)||[])[1]||'null'))}catch(e){return null}})()||(real&&real.me)||null,mon:{}};
+ const items=buildMock(PD,1);const C=PD<15?compOf(PD):COMP.healthy;const L='abcd';let q=0;const key=[];
  const row=(it,body)=>{q++;key.push(q+'- '+it.a);return `<div class="pq"><b>${q}-</b> ${body}</div>`};
  const mc=it=>`${it.showEn?esc(it.showEn):''} ${it.show&&!it.pic?`<span class="pe">${it.show}</span>`:''}<div class="po">${it.opts.map((o,j)=>`<span>${L[j]}) ${it.pic?`<span class="pe">${o}</span>`:esc(o)}</span>`).join('')}</div>`;
  const secs=[['Q1: General Questions','general'],['Q2: Writing','writing'],['Q3: Reading Short Sentences','reading'],['Q4: Grammar','grammar'],['Q5: Vocabulary','vocab'],['Q6: Orthography','spelling']];
@@ -1314,7 +1339,7 @@ function finishMission(){
   if(pct>=70){addStars(5);earned+=5;lines.push('+5 مكافأة المهمة')}else lines.push('مكافأة المهمة (+5) تنعطى من 70% وفوق… المرة الجاية بتجيبها 💪');
   if(id==='quiz'&&pct>=80){addStars(15);earned+=15;lines.push('+15 الكلمات ثبتت من أمس! 🧠')}
   if(missionsOf(n).every(x=>S.days[n].m[x])&&!S.days[n].done){
-   S.days[n].done=true;S.days[n].date=today();dayNow=true;addStars(20);earned+=20;lines.push('+20 يوم كامل 🏆');
+   S.days[n].done=true;S.days[n].date=today();S.days[n].doneAt=Date.now();dayNow=true;addStars(20);earned+=20;lines.push('+20 يوم كامل 🏆');
    S.streak=S.lastDone===yday()?(S.streak||0)+1:(S.lastDone===today()?(S.streak||1):1);S.lastDone=today();
    if(S.streak%7===0){addStars(80);earned+=80;lines.push(`+80 أسبوع كامل ورا بعض 🔥🔥`)}else if(S.streak%3===0){addStars(30);earned+=30;lines.push(`+30 ${S.streak} أيام ورا بعض 🔥`)}
   }
@@ -1324,7 +1349,7 @@ function finishMission(){
  S.taps=0;
  const left=missionsOf(n).filter(x=>!S.days[n].m[x]).length;
  const head=dayNow?'خلصت يوم كامل! 🏆':pct>=90?'خارق! 🚀':pct>=70?'كفو! 💪':'خلصت! 🌱';
- const line=dayNow?`يوم ${n} من ٢٢ ✓ — كل يوم تقرب أكثر من الدرجة الكاملة`:M.mode==='new'&&left?`باقي لك ${left===1?'مهمة وحدة':left===2?'مهمتين':left+' مهام'} وتكسب جائزة اليوم 🏆`:'';
+ const line=dayNow?`يوم ${n} من ٢٠ ✓ — كل يوم تقرب أكثر من الدرجة الكاملة`:M.mode==='new'&&left?`باقي لك ${left===1?'مهمة وحدة':left===2?'مهمتين':left+' مهام'} وتكسب جائزة اليوم 🏆`:'';
  const conf=Array.from({length:dayNow?26:14},()=>`<i style="left:${Math.random()*96}%;animation-delay:${Math.random()*.8}s">${rnd(['⭐','✨','🌟','🎉','💙'])}</i>`).join('');
  app.innerHTML=`<div class="card cel"><div class="conf">${conf}</div><div class="pop">${dayNow?'<div class="pic">🏆</div>':buddy(120)}</div><h2>${head}</h2>
   ${M.t?`<div class="sc">${M.c} من ${M.t}</div>`:''}
