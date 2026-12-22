@@ -130,6 +130,7 @@ h4{margin:0 0 10px;font-size:19px}
 .secs{text-align:right;margin:10px 0}.secr{display:grid;grid-template-columns:150px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:15px}.secr i{display:block;height:12px;background:var(--line);border-radius:8px;overflow:hidden}.secr b{display:block;height:100%}.secr em{font-style:normal;color:var(--mute)}
 .frz{border:3px solid var(--try)}.fbox{background:var(--tryL);border-radius:16px;padding:12px;text-align:center}.fbig{font-size:26px;font-weight:900}
 .evs{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px}.ev{text-align:left;direction:ltr;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:18px;line-height:1.5;color:var(--ink)}.ev.on{border-color:var(--teal);background:var(--tealL)}.ev.evno{border-color:var(--try);background:var(--tryL)}
+.grule{font-size:19px;font-weight:700;background:var(--sunL);border-radius:14px;padding:10px 12px;line-height:1.7}.vidb{display:block;text-align:center;background:#e8504f;color:#fff;border-radius:14px;padding:12px;font-weight:800;font-size:18px;text-decoration:none;margin:10px 0}
 .tip{background:var(--sunL);border-radius:14px;padding:10px 12px;font-size:16px;margin-bottom:12px}
 /* celebrate */
 .cel{text-align:center;position:relative;overflow:hidden}
@@ -220,7 +221,7 @@ const W2=[
   w:[['collect','يجمع','🗂️','I collect stamps.'],['stamp','طابع','📮','This stamp is very old.'],['magazine','مجلة','🗞️','I read a magazine every week.'],['poetry','شعر','📜','He likes Arabic poetry.'],['experiment','تجربة','🧪','We did an experiment at school.'],['pyramid','هرم','🔺','The pyramids are in Egypt.'],['midday','الظهر','🕛','We have lunch at midday.'],['midnight','منتصف الليل','🌙','I sleep before midnight.']],
   ins:[['Do as shown between brackets','نفّذ المطلوب بين القوسين'],['Answer the following questions','أجب عن الأسئلة التالية']],
   ph:{n:'صوت o الطويل (o_e)',it:[['hope',['hope','hop']],['note',['note','not']],['code',['code','cod']],['robe',['robe','rob']],['cone',['cone','con']],['pole',['pole','pull']]]},
-  g:{tip:'just = توه (have + just + V3) … yesterday ← الماضي البسيط',it:[['I have ____ returned from the festival.','just',['yesterday','ago']],['We ____ the museum last week.','visited',['have visited','visit']]]},
+  g:{tip:'yesterday / last week ← الماضي البسيط … never / before ← have + V3',it:[['I have never ____ a pyramid.','seen',['saw','see']],['We ____ the museum last week.','visited',['have visited','visit']]]},
   o:[['I','s'],['collect','v'],['old','p'],['stamps','p']],
   tf:[['The pyramids are in Egypt.',true],['Midnight is in the morning.',false]]},
  {t:'الفضاء',u:'الوحدة 4',
@@ -465,7 +466,7 @@ const TWINS=[
 /* ===== القواعد ===== */
 const GRAM=[
  null,null,
- {id:'passive',n:'المبني للمجهول',f:'🔵 الشي + 🟢 is / are + 🟣 الفعل الثالث (eaten, seen, found, made)',ar:'مفرد ← is ، جمع ← are . يعني الشي «يُفعل فيه»',ex:[['Insects are eaten by birds.','الحشرات تُؤكل من الطيور.'],['Cheese is made from milk.','الجبن يُصنع من الحليب.']],
+ {id:'passive',n:'المبني للمجهول',f:'🔵 الشي + 🟢 is / are + 🟣 الفعل الثالث (eaten, seen, found, made)',ar:'ابدأ بالشي اللي صار عليه الفعل ← is إذا مفرد، are إذا جمع (آخره s) ← بعدها الفعل الثالث. مثل: Milk is sold … Eggs are sold',ex:[['Insects are eaten by birds.','الحشرات تُؤكل من الطيور.'],['Cheese is made from milk.','الجبن يُصنع من الحليب.']],
   no:['Camels are found in the desert.','are found',['Camels','in the desert']],
   gap:[['Butterflies ____ seen in spring.','are',['is','am']],['Milk ____ used to make cheese.','is',['are','be']],['Eagles ____ found in the mountains.','are',['is','was']]],
   fix:[['Bread (make) from flour.','is made',['makes','is make']]],
@@ -477,9 +478,9 @@ const GRAM=[
   fix:[['The tortoise (walk) very slowly.','walks',['walk','walking']]],
   brk:[['The eagle flies high. (make it negative)',"The eagle doesn't fly high.",["The eagle don't fly high.","The eagle doesn't flies high."]]],
   o:[['the','s'],['desert','s'],['is','v'],['where','p'],['camels','p'],['live','p']]},
- {id:'if',n:'If … will',f:'🔵 If + فعل ، 🟢 will + فعل',ar:'إذا شفت If في الجملة ← النتيجة فيها will',ex:[['If you eat too much, you will feel sick.','إذا أكلت كثير، بتتعب.'],['If you take this medicine, you will feel better.','إذا أخذت الدواء، بتتحسن.']],
+ {id:'if',n:'If (الشرط الصفري والأول)',f:'🔵 حقيقة دايمًا: If + فعل ، فعل (If ice melts, it turns into water) … 🟢 شي بيصير: If + فعل ، will + فعل',ar:'حقيقة أو عادة تصير دايمًا ← الفعل عادي في الجزأين. شي ممكن يصير بعدين ← بعد If فعل عادي، والنتيجة فيها will',ex:[['If you eat too much, you will feel sick.','إذا أكلت كثير، بتتعب.'],['If you take this medicine, you will feel better.','إذا أخذت الدواء، بتتحسن.']],
   no:['If it rains, we will stay home.','will stay',['it rains','home']],
-  gap:[['If it rains, we ____ stay at home.','will',['are','did']],['If you ____ your hands, they will be clean.','wash',['washed','will wash']],['If you fall over, you ____ hurt your knee.','will',['is','was']]],
+  gap:[['If it rains, we ____ stay at home.','will',['are','did']],['If you ____ your hands, they will be clean.','wash',['washed','will wash']],['If you fall over, you ____ hurt your knee.','will',['is','was']],['If you heat ice, it ____.','melts',['melted','melting']],['If water gets very cold, it ____ ice.','becomes',['became','becoming']]],
   fix:[['If you study hard, you (pass) the exam.','will pass',['passed','passing']]],
   brk:[['You will feel better. (ask a question)','Will you feel better?',['You will feel better?','Do you will feel better?']]],
   o:[['if','p'],['you','s'],['run','v'],['you','s'],['will','v'],['win','v']]},
@@ -558,10 +559,12 @@ function qTiles(w){if(w.w.includes(' '))return qSpellC(w);const L=[...w.w];retur
 const qSpellBest=w=>{const v=S.words[w.w];return v&&v.box>=2&&!w.w.includes(' ')?qTiles(w):qSpellC(w)};
 
 /* ===== grammar micro-steps ===== */
+const GVID={passive:'1/1',where:'1/2',if:'2/1',few:'2/2',for:'3/1',pp:'3/2',pppast:'3/2',past:'3/2',pastprog:'4/1',when:'4/1',who:'4/2'};
+const gvid=G=>GVID[G.id]?'https://eng-stud.netlify.app/#6/1/g/'+GVID[G.id]:'';
 const GSTEPS={
- passive:[['Butterflies : مفرد ولا جمع؟','جمع',['مفرد']],['جمع ← وش نستخدم؟  Butterflies ____ seen.','are',['is']],['مفرد ← وش نستخدم؟  Milk ____ used.','is',['are']],['الفعل الثالث (V3) من eat ؟','eaten',['eat','ate']]],
+ passive:[['Eagles : آخرها s؟ مفرد ولا جمع؟','جمع',['مفرد']],['جمع ←  Eagles ____ found in the mountains.','are',['is']],['Butterflies : مفرد ولا جمع؟','جمع',['مفرد']],['جمع ← وش نستخدم؟  Butterflies ____ seen.','are',['is']],['مفرد ← وش نستخدم؟  Milk ____ used.','is',['are']],['الفعل الثالث (V3) من eat ؟','eaten',['eat','ate']]],
  where:[['الجملة تتكلم عن مكان (desert)؟ وش نستخدم؟  The desert is ____ camels live.','where',['who','when']],['A camel : مفرد ولا جمع؟','مفرد',['جمع']],['مفرد ← الفعل ياخذ s :  A camel ____ in the desert.','lives',['live']]],
- if:[['إذا شفت If في أول الجملة، النتيجة فيها:','will',['did','was']],['If it rains, we ____ stay home.','will',['are']]],
+ if:[['If it rains tomorrow : شي بيصير ولا حقيقة دايمًا؟','شي بيصير',['حقيقة دايمًا']],['شي بيصير ← النتيجة فيها:  If it rains, we ____ stay home.','will',['are']],['If you heat ice : حقيقة دايمًا ولا شي بيصير؟','حقيقة دايمًا',['شي بيصير']],['حقيقة ← فعل عادي:  If you heat ice, it ____.','melts',['will melts']],['بعد If نفسها الفعل:','عادي (wash)',['will wash']]],
  few:[['eggs : تنعد ولا ما تنعد؟','تنعد',['ما تنعد']],['salt : ينعد ولا ما ينعد؟','ما ينعد',['ينعد']],['ينعد ←  a ____ eggs','few',['little']],['ما ينعد ←  a ____ salt','little',['few']]],
  tense:[['every day ← كل يوم ولا الحين؟','كل يوم',['الحين']],['now ← كل يوم ولا الحين؟','الحين',['كل يوم']],['الحين ←  She ____ now.','is reading',['reads']],['كل يوم ←  She ____ every day.','reads',['is reading']]]};
 function qStep(G,x){const [q,a,d]=x;const ar=/[؀-ۿ]/.test(a);const m=q.match(/^(.*?)(?:\s{2}|:)\s*(.*)$/);
@@ -650,12 +653,12 @@ GRAM.push(
   fix:[['How long has he (be) a member?','been',['be','was']]],
   brk:[['You have played the violin for a year. (ask a question)','Have you played the violin for a year?',['Did you played the violin for a year?','You have played the violin for a year?']]],
   o:[['how','p'],['long','p'],['have','v'],['you','s'],['played','v'],['chess','p']]},
- {id:'just',n:'just ولا الماضي البسيط؟',f:'🟢 have / has + just + V3 (توه) … 🟣 yesterday / last week ← الماضي البسيط',ar:'just = توه صار. ولو فيه وقت ماضي محدد (yesterday, last week) نستخدم الماضي البسيط',ex:[['I have just returned from a trip.','توني راجع من رحلة.'],['I returned yesterday.','رجعت أمس.']],
-  no:['She has just finished her homework.','has just finished',['She','her homework']],
-  gap:[['I have ____ returned from the festival.','just',['yesterday','ago']],['We ____ the museum last week.','visited',['have visited','visit']],['He has just ____ a puzzle.','finished',['finish','finishing']]],
-  fix:[['Yesterday I (go) to a concert.','went',['have gone','go']]],
-  brk:[['They have just arrived. (ask a question)','Have they just arrived?',['Did they just arrived?','They have just arrived?']]],
-  o:[['I','s'],['have','v'],['just','p'],['finished','v'],['my','p'],['homework','p']]},
+ {id:'pppast',n:'الحاضر التام ولا الماضي البسيط؟',f:'🟣 وقت ماضي محدد (yesterday, last week, in 2020) ← الماضي البسيط: visited, won … 🟢 بدون وقت محدد (ever, never, before, twice) ← have / has + V3',ar:'فيه وقت خلص (yesterday / last …)؟ ← الماضي البسيط. ما فيه وقت، تجربة سوّيتها من قبل؟ ← have / has + V3',ex:[['I visited Abha last summer.','زرت أبها الصيف اللي فات.'],['I have visited Abha twice.','زرت أبها مرتين (من قبل).']],
+  no:['She won a prize yesterday.','won',['She','yesterday']],
+  gap:[['I ____ the museum yesterday.','visited',['have visited','visit']],['I have never ____ a horse.','ridden',['rode','ride']],['She ____ a prize last week.','won',['has won','win']],['We have ____ this game before.','played',['play','playing']]],
+  fix:[['Last year I (start) a new hobby.','started',['have started','starting']]],
+  brk:[['They visited Abha last year. (make it negative)',"They didn't visit Abha last year.",["They didn't visited Abha last year.","They haven't visit Abha last year."]]],
+  o:[['I','s'],['have','v'],['never','p'],['seen','v'],['a','p'],['robot','p']]},
  {id:'past',n:'الماضي البسيط',f:'🟢 V2: visited, played (ed) … أفعال شاذة: went, saw, won, found',ar:'شي صار وخلص: نضيف ed أو الشكل الشاذ. والنفي: didn\'t + الفعل الأصلي',ex:[['The astronaut traveled to space.','رائد الفضاء سافر للفضاء.'],['The firefighter found the cat.','رجل الإطفاء لقى القطوة.']],
   no:['They visited the fire station last week.','visited',['They','last week']],
   gap:[['Last year, he ____ a rocket.','designed',['designs','design']],['She ____ the prize yesterday.','won',['wins','win']],['We ____ a video message.','recorded',['record','records']]],
@@ -674,9 +677,9 @@ GRAM.push(
   fix:[['They were playing when the ambulance (arrive).','arrived',['arriving','arrive']]],
   brk:[['You were sleeping when he called. (ask a question)','Were you sleeping when he called?',['Was you sleeping when he called?','Did you sleeping when he called?']]],
   o:[['I','s'],['was','v'],['sleeping','v'],['when','p'],['he','p'],['called','p']]},
- {id:'who',n:'who / which / that',f:'🟢 who للأشخاص … 🟣 which للأشياء والحيوانات … that للاثنين',ar:'who = اللي (للإنسان)، which = اللي (للأشياء)، that تصلح للاثنين',ex:[['The firefighter who was in the tree found the rabbit.','رجل الإطفاء اللي كان في الشجرة لقى الأرنب.'],["The fire truck which was outside didn't move.",'سيارة الإطفاء اللي كانت برا ما تحركت.']],
+ {id:'who',n:'who / which / whose',f:'🟢 who للأشخاص … 🟣 which للأشياء والحيوانات … 🔵 whose + اسم (حق مين؟ أبوه، كتابه)',ar:'who = اللي (للإنسان)، which = اللي (للأشياء)، whose = اللي … حقه (ملكية) وبعدها اسم. و that تصلح بدل who و which',ex:[['The firefighter who was in the tree found the rabbit.','رجل الإطفاء اللي كان في الشجرة لقى الأرنب.'],["The fire truck which was outside didn't move.",'سيارة الإطفاء اللي كانت برا ما تحركت.']],
   no:['The astronaut who went to space is famous.','who',['astronaut','space']],
-  gap:[['The police officer ____ found the boy is kind.','who',['which','where']],['The rocket ____ went to space was big.','which',['who','when']],['This is the prize ____ I won.','that',['who','where']]],
+  gap:[['The police officer ____ found the boy is kind.','who',['which','where']],['The rocket ____ went to space was big.','which',['who','when']],['This is the prize ____ I won.','that',['who','where']],['I have a friend ____ father is a pilot.','whose',['who','which']],['The boy ____ bike was red is my cousin.','whose',['who','which']]],
   fix:[['The man who (drive) the ambulance is my uncle.','drives',['drive','driving']]],
   brk:[['The girl won the prize. She is my sister. (join with who)','The girl who won the prize is my sister.',['The girl which won the prize is my sister.','The girl who she won the prize is my sister.']]],
   o:[['the','s'],['firefighter','s'],['who','p'],['helped','p'],['us','p'],['is','v'],['brave','p']]}
@@ -684,11 +687,11 @@ GRAM.push(
 Object.assign(GSTEPS,{
  pp:[['He : نستخدم have ولا has؟','has',['have']],['I / you / we / they : have ولا has؟','have',['has']],['الفعل الثالث (V3) من play ؟','played',['plays','playing']],['الفعل الثالث من win ؟','won',['winned','win']]],
  for:[['two years : مدة ولا بداية؟','مدة',['بداية']],['مدة ← for ولا since؟  ____ two years','for',['since']],['2020 : مدة ولا بداية؟','بداية',['مدة']],['بداية ← for ولا since؟  ____ 2020','since',['for']]],
- just:[['just = ؟','توه / قبل شوي',['بكرة']],['yesterday : وقت ماضي محدد؟','نعم',['لا']],['وقت ماضي محدد ← الماضي البسيط:  I ____ yesterday.','returned',['have returned']],['just ← have + just + V3:  I have just ____ .','returned',['return']]],
+ pppast:[['yesterday : فيه وقت ماضي محدد؟','نعم',['لا']],['وقت محدد ← الماضي البسيط:  I ____ it yesterday.','saw',['have seen']],['never / ever / before : فيه وقت محدد؟','لا',['نعم']],['بدون وقت ← have + V3:  I have never ____ a camel.','ridden',['rode']]],
  past:[['last year / yesterday : ماضي ولا حاضر؟','ماضي',['حاضر']],['الماضي من visit ؟','visited',['visits']],['الماضي من go ؟','went',['goed']],["النفي في الماضي:  He ____ go to space.","didn't",["doesn't"]]],
  pastprog:[['They : was ولا were؟','were',['was']],['He : was ولا were؟','was',['were']],['بعد was / were الفعل ياخذ:','ing',['ed']],['الصح:  I was ____ a book.','reading',['read']]],
  when:[['الشي الطويل (كان نايم) ← ؟','was sleeping',['slept']],['الشي اللي صار فجأة (رن الجوال) ← ؟','rang',['was ringing']],['قبل الشي المفاجئ نكتب:','when',['while']]],
- who:[['firefighter : شخص ولا شي؟','شخص',['شي']],['شخص ← ؟','who',['which']],['rocket : شخص ولا شي؟','شي',['شخص']],['شي ← ؟','which',['who']]]
+ who:[['firefighter : شخص ولا شي؟','شخص',['شي']],['شخص ← ؟','who',['which']],['rocket : شخص ولا شي؟','شي',['شخص']],['شي ← ؟','which',['who']],['ملكية (أبوه، سيارته) ← ؟  a boy ____ father is a pilot','whose',['who']]]
 });
 
 /* ===== command focus: one command a day, each with its own hand action ===== */
@@ -1030,6 +1033,8 @@ function buildPfix(n){const day=n-7;const out=[];
  // 2 plural
  out.push({t:'intro',ic:'👥',h:'الجمع: انتبه لحرف s',p:'شوف آخر الاسم:\nفيه s (جمع) ← are · were · don\'t\nبدون s (واحد) ← is · was · doesn\'t\nمثال: Eagles are … · The eagle is …'});
  for(let i=0;i<4;i++)out.push(qAgree());
+ {const g=Object.entries(S.gram||{}).filter(([k])=>GRAM.find(x=>x&&x.id===k)).sort((a,b)=>(b[1].miss-b[1].ok/2)-(a[1].miss-a[1].ok/2))[0];const G=GRAM.find(x=>x&&x.id===(g?g[0]:'passive'));
+  out.push({t:'intro',ic:'🧩',h:'أضعف قاعدة عندك: '+G.n,p:'نشوف شرحها مرة ثانية، وفيه فيديو قصير 🎬'},{t:'gramCard',G},qGram(G,'gap',rnd(G.gap)),qGram(G,'gap',rnd(G.gap)))}
  // 3 after don't / can / will
  out.push({t:'intro',ic:'🏃',h:'بعد Don\'t / can / will ← فعل',p:'الفعل = شي تسويه (touch, swim, eat, play)\nDon\'t touch ✅   Don\'t creature ❌'});
  shuffle(AFTERV).slice(0,3).forEach(x=>{const it=qAfterV();Object.assign(it,{showEn:x[0],opts:shuffle([x[1],...x[2]]),a:x[1],whyTxt:`بعد Don't / can / will / Let's يجي <b>فعل</b> (شي تسويه) مثل ${x[1]} … مو اسم مثل ${x[2][0]}`});out.push(it)});
@@ -1267,7 +1272,7 @@ function showTwinCard(it){
 function showGramCard(it){
  const G=it.G;
  app.innerHTML=`<div class="card learn">${prog()}<p class="q">قاعدة اليوم 🧩</p><h2 style="margin:4px 0 10px">${esc(G.n)}</h2>
-  <div class="formula">${esc(G.f)}</div><p style="font-size:18px">${esc(G.ar)}</p>
+  <div class="formula">${esc(G.f)}</div><p class="grule">📌 ${esc(G.ar)}</p>${gvid(G)?`<a class="vidb" href="${gvid(G)}" target="_blank" rel="noopener">🎬 شوف شرح القاعدة بالفيديو (أقل من دقيقة)</a>`:''}
   ${G.ex.map((x,k)=>`<div class="sent en" style="margin-top:10px">${tapEn(x[0])}</div><div class="row2"><button class="mini" data-s="${k}">🔊 اسمع</button><button class="mini" data-m="${k}">🤔 المعنى</button></div><div class="mean" id="gm${k}" hidden>${esc(x[1])}</div>`).join('')}
   <button class="next" id="nx">فهمت القاعدة ✓</button></div>`;
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>speak(G.ex[+b.dataset.s][0],.75));
@@ -1398,7 +1403,7 @@ function judge(v,it,btn,sec){
  const ans=it.ar?`<b>${esc(it.a)}</b>`:`<span class="en">${esc(it.a)}</span>`;
  const typed=it.t==='type'&&v?`<div style="font-size:16px;margin-top:4px">كتبت: <span ${it.k==='typeEn'?'class="en"':''}>${esc(v)}</span>${ok&&it.k==='typeAr'?' — المعنى: '+esc(it.a):''}</div>`:'';
  if(it.t==='type'&&M.typed)M.typed.push({w:it.word,v,ok});else if(it.t==='type'){M.typed=[{w:it.word,v,ok}]}
- const why=!ok&&it.gid?(()=>{const G=GRAM.find(g=>g&&g.id===it.gid);return G?`<div class="why">💡 ليش؟ ${esc(G.ar)}</div>`:''})():!ok&&it.whyTxt?`<div class="why">💡 ${it.whyTxt}</div>`:'';
+ const why=!ok&&it.gid?(()=>{const G=GRAM.find(g=>g&&g.id===it.gid);return G?`<div class="why">💡 ليش؟ ${esc(G.ar)}${gvid(G)?` <a href="${gvid(G)}" target="_blank" rel="noopener">🎬 الشرح</a>`:''}</div>`:''})():!ok&&it.whyTxt?`<div class="why">💡 ${it.whyTxt}</div>`:'';
  const zero=ok&&first&&M.mode==='new'&&gain===0&&!extra.length?'<div style="font-size:14px;color:var(--mute);margin-top:4px">هذي صارت سهلة عليك، نقاطها صفر 😎 النجوم الكبيرة عند الوحوش 👾</div>':'';
  $('#fbx').innerHTML=`<div class="fb ${ok?'ok':'no'} pop">${ok?'':'الصح: '+ans+' · '}${esc(msg)}${gain?` <span class="gain">+${gain} ⭐</span>`:''}${extra.map(x=>`<div class="monx">${esc(x)}</div>`).join('')}${typed}${why}${zero}</div><button class="next" id="nx">${M.i+1>=M.items.length?'خلّص 🎉':'التالي'}</button>`;
  const dk=$('#dkw');if(dk)dk.remove();
