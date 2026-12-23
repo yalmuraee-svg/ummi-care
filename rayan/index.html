@@ -131,6 +131,8 @@ h4{margin:0 0 10px;font-size:19px}
 .frz{border:3px solid var(--try)}.fbox{background:var(--tryL);border-radius:16px;padding:12px;text-align:center}.fbig{font-size:26px;font-weight:900}
 .evs{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px}.ev{text-align:left;direction:ltr;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:18px;line-height:1.5;color:var(--ink)}.ev.on{border-color:var(--teal);background:var(--tealL)}.ev.evno{border-color:var(--try);background:var(--tryL)}
 .grule{font-size:19px;font-weight:700;background:var(--sunL);border-radius:14px;padding:10px 12px;line-height:1.7}.vidb{display:block;text-align:center;background:#e8504f;color:#fff;border-radius:14px;padding:12px;font-weight:800;font-size:18px;text-decoration:none;margin:10px 0}
+.ctoks{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center;margin:12px 0}.ctok{padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-size:21px;font-weight:700;color:var(--ink)}.ctok.on{border-color:var(--teal);background:var(--tealL)}.ctok.no{border-color:var(--try);background:var(--tryL)}.ctok.hint{box-shadow:0 0 0 3px var(--sun)}
+.cluebar{background:var(--tealL);border-radius:12px;padding:8px 12px;margin:6px 0 10px;font-weight:700}.opts.wait{opacity:.3;pointer-events:none}.opts{transition:opacity .3s}.otip{text-align:center;font-size:15px;color:var(--blue);margin:0 0 10px;font-weight:700}.nudge{margin-top:6px;font-weight:800;color:#b45309}
 .tip{background:var(--sunL);border-radius:14px;padding:10px 12px;font-size:16px;margin-bottom:12px}
 /* celebrate */
 .cel{text-align:center;position:relative;overflow:hidden}
@@ -322,7 +324,7 @@ let S=ls.get(KEY)||{day:1,stars:0,days:{},words:{},best:0,start:today(),upd:0};
 function save(sync){S.upd=Date.now();ls.set(KEY,S);if(sync)queue({fn:'state',v:S})}
 const dayDone=n=>!!(S.days[n]&&S.days[n].done);
 const missionsOf=n=>{const m=missionsOf0(n);if(n>=8&&n<=14&&!m.includes('pfix'))m.splice(m.indexOf('gate')+1,0,'pfix');return m};
-const missionsOf0=n=>n>=8?(n===11||n===14?['gate','words1','words2','gram','read','mock']:n<=14?['gate','words1','words2','base','gram','skill','read','exam']:n<=17?['gate','review','read','mock','fix']:n===18?['gate','review','paper','fix']:n===19?['gate','final']:['review','read',...(S.finalPass?[]:['final'])]):n===1?['words1','words2','skill','exam','challenge']:n===2?['quiz','words1','words2','skill','exam','challenge']:n<=4?['quiz','review','words1','words2','base','gram','skill','exam']:['gate','words1','words2','base','gram','skill','exam'];
+const missionsOf0=n=>n>=8?(n===11||n===14?(n>=10?['gate','words1','gram','read','mock']:['gate','words1','words2','gram','read','mock']):n<=14?(n>=10?['gate','words1','gram','read','exam']:['gate','words1','words2','base','gram','skill','read','exam']):n<=17?['gate','review','read','mock','fix']:n===18?['gate','review','paper','fix']:n===19?['gate','final']:['review','read',...(S.finalPass?[]:['final'])]):n===1?['words1','words2','skill','exam','challenge']:n===2?['quiz','words1','words2','skill','exam','challenge']:n<=4?['quiz','review','words1','words2','base','gram','skill','exam']:['gate','words1','words2','base','gram','skill','exam'];
 const MINFO={quiz:['اختبار الأمس','🎯','نشوف وش ثبت من كلمات أمس','sunL'],gate:['اختبار التثبيت','🔒','يفتح نقاط اليوم والمهام · النجاح 80%','sunL'],review:['مراجعة اليوم','🔁','كلمات من الأيام اللي فاتت قبل ما تنساها','tealL'],words1:['كلمات اليوم (١)','📚','٤ كلمات جديدة بالصور والصوت','blueL'],words2:['كلمات اليوم (٢)','📗','٤ كلمات جديدة كمان','sunL'],skill:['ريان يقول والأصوات','🎮','أوامر الاختبار + نطق الحروف','lavL'],base:['كلمات الأساس','🧱','الكلمات الصغيرة اللي تبني كل الجمل + توأم مخادع 👯','sunL'],gram:['القواعد','🧩','قاعدة اليوم بأسئلة مثل الاختبار','blueL'],exam:['تحدي الاختبار','🏆','أسئلة بنفس شكل الاختبار المركزي','tealL'],challenge:['التحدي السريع','⚡','٨ أسئلة مخلوطة من كل اليوم','tryL'],round:['صيد الوحوش','👾','','sunL'],pfix:['علاج الاختبار الورقي','🩹','الترتيب · الجمع · دليل القراءة · بعد Don\'t فعل','tryL'],read:['القراءة والتعبير','📖','قطعة + أسئلة عامة + فقرة تكتبها في دفترك','tealL'],mock:['نموذج مركزي كامل','📝','٣٢ سؤال مثل الاختبار بالضبط · بدون مساعدة ⏱️','lavL'],fix:['علاج نقاط الضعف','🔧','أخطاء النموذج + وحوشك + أضعف قاعدة','tryL'],paper:['النموذج الورقي','🖨️','مع أبوك على الورق مثل يوم الاختبار','sunL'],final:['النموذج النهائي','🏆','٨٥٪ وفوق تفتح الجائزة الكبرى 🎁','sunL']};
 const W3T={15:'نماذج وعلاج ١',16:'نماذج وعلاج ٢',17:'نماذج وعلاج ٣',18:'النموذج الورقي 🖨️',19:'النموذج النهائي 🏆',20:'مراجعة خفيفة قبل الاختبار 🌙'};
 const dayTitle=n=>W3T[n]||(DAYS[Math.min(n,DAYS.length)-1]||{}).t||'';
@@ -534,8 +536,8 @@ function qAct(kind){if(kind==='circle'){const ws=shuffle(ALLW.filter(w=>WMAP[w.w
  const s=rnd(ALLW.filter(w=>WMAP[w.w].d<=S.day&&!w.w.includes(' ')));const words=s.s.replace(/[.!?]/g,'').split(' ');const target=words.find(x=>x.toLowerCase().startsWith(s.w))||words[words.length-1];
  return{k:'act',t:'mc',ins:['Underline the word: '+s.w,'خط تحت الكلمة: '+s.ar],uline:1,opts:words,keep:1,a:target,en:1,word:'➖ '+s.w}}
 function qGram(G,kind,x){
- if(kind==='gap')return{k:'gap',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],tip:G.ar,showEn:x[0],small:1,read:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,gid:G.id,mk:'g:'+G.id,word:'🧩 '+G.n};
- if(kind==='fix')return{k:'fix',t:'mc',ins:['Correct the verb','صحّح الفعل اللي بين القوسين'],showEn:x[0],small:1,read:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,gid:G.id,mk:'g:'+G.id,word:'🧩 '+G.n};
+ if(kind==='gap')return{k:'gap',t:'mc',clue:findClue(x[0],x[1],[x[1],...x[2]]),ins:['Choose the correct answer','اختر الإجابة الصحيحة'],tip:G.ar,showEn:x[0],small:1,read:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,gid:G.id,mk:'g:'+G.id,word:'🧩 '+G.n};
+ if(kind==='fix')return{k:'fix',t:'mc',clue:findClue(x[0],x[1],[x[1],...x[2]]),ins:['Correct the verb','صحّح الفعل اللي بين القوسين'],showEn:x[0],small:1,read:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,gid:G.id,mk:'g:'+G.id,word:'🧩 '+G.n};
  if(kind==='brk'){const m=x[0].match(/^(.*)\((.*)\)\s*$/);const hint=/negative/.test(m[2])?'حوّلها نفي':/question/.test(m[2])?'حوّلها سؤال':'نفّذ المطلوب';return{k:'brk',t:'mc',ins:['Do as shown between brackets','نفّذ المطلوب بين القوسين: '+hint],showEn:x[0],small:1,read:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,gid:G.id,mk:'g:'+G.id,word:'🧩 '+G.n}}
  if(kind==='no')return{k:'notice',t:'mc',prompt:'لاحظ 👀 وين القاعدة في الجملة؟',showEn:x[0],small:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,gid:G.id,word:'🧩 '+G.n};
  if(kind==='o'){const it=qOrder(x);it.gid=G.id;it.mk='g:'+G.id;return it}}
@@ -984,18 +986,19 @@ function qAgree(){const r=rnd(AGREE);const pl=Math.random()<.6;const S1=pl?r[0]:
  else if(t==='neg')it={showEn:`${S1} ___ ${r[2]} ${r[3]}.`,opts:["don't","doesn't"],a:pl?"don't":"doesn't"};
  else{const pos=`${S1} ${pl?r[2]:v3s(r[2])} ${r[3]}. (make it negative)`;const ok=`${S1} ${pl?"don't":"doesn't"} ${r[2]} ${r[3]}.`;
   it={showEn:pos,small:1,opts:shuffle([ok,`${S1} ${pl?"doesn't":"don't"} ${r[2]} ${r[3]}.`,`${S1} not ${r[2]} ${r[3]}.`]),a:ok,ins:['Do as shown between brackets','سوّ المطلوب بين القوسين']}}
+ if(it.showEn&&/___/.test(it.showEn))it.clue=findClue(it.showEn,it.a,it.opts);
  return Object.assign({k:'agree',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],en:1,mk:'x:agree',word:'🧩 الجمع: are / were / don\'t',
   whyTxt:(pl?`«${S1}» آخرها s يعني جمع ← are / were / don't`:`«${S1}» مفرد (واحد) ← is / was / doesn't`)},it)}
 const AFTERV=[["Don't ___ the insect!",'touch',['creature','insect']],["Don't ___ the knife!",'touch',['knife','sharp']],['I can ___ in the pond.','swim',['pond','duck']],
  ['She will ___ a bandage on it.','put',['bandage','knee']],['Eagles can ___ high.','fly',['wing','nest']],["Don't ___ the hot soup!",'drink',['soup','spoon']],
  ['We will ___ the doctor.','visit',['medicine','pharmacy']],["Let's ___ the drum.",'play',['drum','music']],['Please ___ your hands.','wash',['soap','hands']],["Don't ___ the cookie!",'eat',['cookie','bread']]];
-function qAfterV(){const x=rnd(AFTERV);return{k:'afterv',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],showEn:x[0],small:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,mk:'x:afterv',word:'🧩 بعد Don\'t / can / will ← فعل',
+function qAfterV(){const x=rnd(AFTERV);return{clue:findClue(x[0],x[1]),k:'afterv',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],showEn:x[0],small:1,opts:shuffle([x[1],...x[2]]),a:x[1],en:1,mk:'x:afterv',word:'🧩 بعد Don\'t / can / will ← فعل',
  whyTxt:`بعد Don't / can / will / Let's يجي <b>فعل</b> (شي تسويه) مثل ${x[1]} … مو اسم مثل ${x[2][0]}`}}
 /* order with the who → does → rest method (no colours) */
 const PAPER_ORD=[[['Ducks','s'],['swim','v'],['in the pond','p']],[['I','s'],['hurt','v'],['my knee','p']],[['A journalist','s'],['writes','v'],['the news','p']],[['Dinosaurs','s'],['are','v'],['extinct','p']]];
 function plainOrd(o){const words=[];o.forEach(([t,r])=>t.split(' ').forEach(w=>words.push([w,r])));const who=o.find(x=>x[1]==='s'),doo=o.find(x=>x[1]==='v');
- return{k:'order',t:'order',tiles:1,ins:['Rearrange the words to make a sentence','رتّب الكلمات لتكوين جملة'],parts:words.map(x=>[lw1(x[0]),'p']),a:words.map(x=>lw1(x[0])).join(' '),
-  word:'ترتيب: '+words.map(x=>x[0]).join(' '),mk:'x:order',whyTxt:`مين؟ ← <b>${esc(who?who[0]:'')}</b> · وش سوّى؟ ← <b>${esc(doo?doo[0]:'')}</b> · وبعدها الباقي`}}
+ return{k:'order',t:'order',tiles:1,ins:['Rearrange the words to make a sentence','رتّب الكلمات لتكوين جملة'],parts:examFmt(words.map(x=>[lw1(x[0]),'p'])),a:examFmt(words.map(x=>[lw1(x[0]),'p'])).map(x=>x[0]).join(' '),
+  word:'ترتيب: '+words.map(x=>x[0]).join(' '),mk:'x:order',whyTxt:ORDWHY+`مين؟ ← <b>${esc(who?who[0]:'')}</b> · وش سوّى؟ ← <b>${esc(doo?doo[0]:'')}</b> · وبعدها الباقي`}}
 function qWho(o){const words=[];o.forEach(([t,r])=>t.split(' ').forEach(w=>words.push([w,r])));const who=o.find(x=>x[1]==='s');const ans=lw1(who[0].split(' ').pop());
  const opts=shuffle([...new Set(words.map(x=>lw1(x[0])))]).slice(0,4);if(!opts.includes(ans))opts[0]=ans;
  return{k:'who',t:'mc',prompt:'🕵️ قبل ما ترتّب: مين اللي يسوي الشي في هالجملة؟',showEn:shuffle(words.map(x=>lw1(x[0]))).join(' / '),small:1,opts:shuffle(opts),a:ans,en:1,word:'مين؟ '+ans,
@@ -1027,25 +1030,77 @@ function showEvid(it){const lv=helpLvl(it);let st=it._st||0;
 function buildPfix(n){const day=n-7;const out=[];
  out.push({t:'intro',ic:'🩹',h:'علاج الاختبار الورقي',p:'في اختبارك الورقي: الكلمات ممتازة 9 من 10 👏 بس الجمل تحتاج شغل. اليوم نعالج 4 أشياء: الترتيب، والجمع، والقراءة، وبعد Don\'t يجي فعل 💪'});
  // 1 order
- out.push({t:'intro',ic:'🧱',h:'الترتيب: مين ← وش سوّى ← الباقي',p:'أول شي دوّر «مين» (اللي يسوي الشي)، بعده «وش سوّى» (الفعل)، وبعدها الباقي.\nمثال: ducks swim in the pond\nمين؟ ducks ← وش سوّى؟ swim ← الباقي: in the pond'});
+ out.push({t:'intro',ic:'🧱',h:'الترتيب: حيلة الاختبار',p:'في الاختبار:\n🔠 الكلمة اللي تبدأ بحرف كبير = أول الجملة\n⏺️ الكلمة اللي معها نقطة = آخر الجملة\nوبينهم: مين ← وش سوّى ← الباقي\nمثال: Ducks / in / pond. / swim / the\n← Ducks swim in the pond.'});
  const pool=[...PAPER_ORD,...shuffle(DAYS.slice(0,Math.min(n,DAYS.length)).map(d=>d.o))];const ords=(day===1?pool.slice(0,4):shuffle(pool).slice(0,4));
- ords.forEach((o,i)=>{if(i<2)out.push(qWho(o));out.push(plainOrd(o))});
+ (n>=10?ords.slice(0,3):ords).forEach((o,i)=>{if(i<(n>=10?1:2))out.push(qWho(o));out.push(plainOrd(o))});
  // 2 plural
  out.push({t:'intro',ic:'👥',h:'الجمع: انتبه لحرف s',p:'شوف آخر الاسم:\nفيه s (جمع) ← are · were · don\'t\nبدون s (واحد) ← is · was · doesn\'t\nمثال: Eagles are … · The eagle is …'});
- for(let i=0;i<4;i++)out.push(qAgree());
+ for(let i=0;i<(n>=10?3:4);i++)out.push(qAgree());
  {const g=Object.entries(S.gram||{}).filter(([k])=>GRAM.find(x=>x&&x.id===k)).sort((a,b)=>(b[1].miss-b[1].ok/2)-(a[1].miss-a[1].ok/2))[0];const G=GRAM.find(x=>x&&x.id===(g?g[0]:'passive'));
   out.push({t:'intro',ic:'🧩',h:'أضعف قاعدة عندك: '+G.n,p:'نشوف شرحها مرة ثانية، وفيه فيديو قصير 🎬'},{t:'gramCard',G},qGram(G,'gap',rnd(G.gap)),qGram(G,'gap',rnd(G.gap)))}
  // 3 after don't / can / will
  out.push({t:'intro',ic:'🏃',h:'بعد Don\'t / can / will ← فعل',p:'الفعل = شي تسويه (touch, swim, eat, play)\nDon\'t touch ✅   Don\'t creature ❌'});
- shuffle(AFTERV).slice(0,3).forEach(x=>{const it=qAfterV();Object.assign(it,{showEn:x[0],opts:shuffle([x[1],...x[2]]),a:x[1],whyTxt:`بعد Don't / can / will / Let's يجي <b>فعل</b> (شي تسويه) مثل ${x[1]} … مو اسم مثل ${x[2][0]}`});out.push(it)});
+ shuffle(AFTERV).slice(0,n>=10?2:3).forEach(x=>{const it=qAfterV();Object.assign(it,{clue:findClue(x[0],x[1]),showEn:x[0],opts:shuffle([x[1],...x[2]]),a:x[1],whyTxt:`بعد Don't / can / will / Let's يجي <b>فعل</b> (شي تسويه) مثل ${x[1]} … مو اسم مثل ${x[2][0]}`});out.push(it)});
  // 4 reading with evidence
  const pis=[[10,0],[1,9],[2,10],[0,1],[9,2],[10,9],[1,0]][(day-1)%7];
  out.push({t:'intro',ic:'🔍',h:'القراءة: دوّر الدليل أول',p:'في الورقة اخترت جواب غلط وهو مكتوب في القطعة! من اليوم: قبل ما تجاوب، لازم تلقى الجملة اللي فيها الجواب 🔍'});
- pis.forEach(pi=>out.push(...evItems(pi)));
+ (n>=10?pis.slice(0,1):pis).forEach(pi=>out.push(...evItems(pi)));
  // 5 going to be + has V3
  const gj=GQ.find(g=>g[0]==='job');out.push({t:'gqCard',g:gj},Object.assign(qGQ(gj),{learnQ:1,whyTxt:'going to be = راح أصير'}));
  const pp=GRAM.find(g=>g&&g.id==='pp');if(pp)out.push(qGram(pp,'fix',rnd(pp.fix)));
  return out}
+
+/* ===== exam tricks: order format + clue words ===== */
+const QW=['how','what','where','who','when','why','which','is','are','do','does','did','have','has','will','can','was','were'];
+function examFmt(parts){const P=parts.map(p=>[p[0],p[1]]);if(!P.length)return P;
+ const f=P[0][0];P[0][0]=f[0].toUpperCase()+f.slice(1);
+ const L=P[P.length-1];if(!/[.?!]$/.test(L[0]))L[0]+=QW.includes(f.toLowerCase())?'?':'.';return P}
+const OTIP='🔠 الكلمة اللي تبدأ بحرف كبير = أول الجملة · اللي معها نقطة = آخرها · وبينهم: مين ← وش سوّى';
+const ORDWHY='🔠 الكبير أول، واللي معه نقطة آخر · ';
+const UNC=['salt','milk','water','sugar','rice','cheese','juice','bread','money','time','honey','soup','flour','oil','tea','coffee','food','meat','yogurt'];
+const PERS=['boy','girl','man','woman','officer','firefighter','astronaut','nurse','doctor','teacher','pilot','friend','journalist','chef','engineer','artist','student','brother','sister','father','mother','uncle','specialist','analyst','person','people','children','someone','reporter','dentist','scientist'];
+const NUMW=['one','two','three','four','five','six','seven','eight','nine','ten','a','an','many','several','twenty','thirty','fifty','hundred'];
+const SUBJ_A=["is","are","was","were","don't","doesn't","has","have","am","isn't","aren't","wasn't","weren't","hasn't","haven't"];
+const TIMEC=[[/^(yesterday|ago|last)$/,'⏰ وقت راح وخلص (yesterday / last … / ago) ← الماضي البسيط'],[/^(now|look|listen)$/,'👀 الحين (now / Look!) ← is / are + ing'],
+ [/^(every|always|usually|often|sometimes)$/,'🔁 عادة تتكرر (every / always) ← الفعل البسيط، ومع he / she يزيد s'],[/^(never|ever|before|already|just|twice|yet)$/,'✨ never / ever / before ← have / has + الفعل الثالث'],
+ [/^(if)$/,'❓ If ← النتيجة فيها will (أو فعل عادي إذا حقيقة دايمًا)'],[/^(tomorrow|next)$/,'🔜 بكرة / next ← will'],[/^(don't|can|let's|please|must|should|can't|will|won't)$/,'🏃 بعد Don\'t / can / will / Let\'s يجي فعل (شي تسويه)']];
+const clean=t=>t.toLowerCase().replace(/[^a-z']/g,'');
+function subjClue(T,bi){let j=bi-1;const q=j>=0&&(/^(how|long)$/.test(clean(T[j]))||(j===0&&/^(what|where|when|why|who)$/.test(clean(T[j]))));if(q||bi===0)j=bi+1;
+ else while(j>0&&/^(the|a|an|my|his|her|our|their|this|that|these|those|who|which)$/.test(clean(T[j])))j--;
+ const w=clean(T[j]||'');if(!w)return null;
+ const PR={i:'I ← am / was / have / don\'t',you:'you ← are / were / have / don\'t',we:'we = جمع ← are / were / have / don\'t',they:'they = جمع ← are / were / have / don\'t',he:'he = مفرد ← is / was / has / doesn\'t',she:'she = مفرد ← is / was / has / doesn\'t',it:'it = مفرد ← is / was / has / doesn\'t'};
+ if(PR[w])return{idx:[j],why:'الفاعل: '+PR[w]};
+ const irrPl=['people','children','men','women','teeth','feet','mice','police'];const sgS=['is','was','has','this','his','its','us','bus','glass','class','octopus','cactus','walrus','news','chess','dress','actress'];
+ const pl=irrPl.includes(w)||(/s$/.test(w)&&!sgS.includes(w));
+ return{idx:[j],why:`«${T[j].replace(/[.,!?]/g,'')}» ${pl?'جمع 👥 ← are / were / don\'t / have':'مفرد 👤 ← is / was / doesn\'t / has'}`}}
+function findClue(s,a,opts){if(!s||!a)return null;const T=s.split(' ');const al=a.toLowerCase();
+ const bi=T.findIndex(t=>/_{3,}|\(/.test(t));
+ const PAIRS=[['is','are'],['was','were'],['has','have'],["don't","doesn't"]];
+ if(opts&&bi>=0&&PAIRS.some(p=>p.every(x=>opts.map(o=>o.toLowerCase()).includes(x)))){const c=subjClue(T,bi);if(c)return c}
+ // time / signal words
+ for(const [re,why] of TIMEC){const idx=T.map((t,i)=>re.test(clean(t))?i:-1).filter(i=>i>=0&&i!==bi);if(idx.length)return{idx,why}}
+ // a few / a little → the noun after the blank
+ if(/^(few|little|a few|a little|many|much)$/.test(al)&&bi>=0&&T[bi+1]){const w=clean(T[bi+1]);const u=UNC.includes(w);return{idx:[bi+1],why:`«${T[bi+1].replace(/[.,!?]/g,'')}» ${u?'ما ينعد ← a little':'ينعد (جمع) ← a few'}`}}
+ // since / for → what comes after
+ if(/^(since|for)$/.test(al)&&bi>=0&&T[bi+1]){const w=clean(T[bi+1]);const dur=NUMW.includes(w);return{idx:[bi+1],why:dur?`«${T[bi+1]}…» مدة (كم؟) ← for`:`«${T[bi+1]}…» بداية (من متى؟) ← since`}}
+ // who / which / whose → the noun before (or after for whose)
+ if(/^(who|which|whose|that)$/.test(al)&&bi>0){const w=clean(T[bi-1]);const p=PERS.some(x=>w.startsWith(x));return{idx:[bi-1],why:al==='whose'?`بعد الفراغ اسم يملكه («${T[bi+1]||''}») ← whose`:`«${T[bi-1]}» ${p?'شخص ← who':'شي أو حيوان ← which (أو that)'}`}}
+ // subject → is/are, was/were, don't/doesn't, has/have, or verb+s in (brackets)
+ const verbS=bi>=0&&/\(/.test(T[bi])&&/s$/.test(al)&&!/ss$/.test(al);
+ if((SUBJ_A.includes(al)||verbS||/^(is|are|was|were|has|have) /.test(al))&&bi>=0)return subjClue(T,bi);
+ return null}
+function showClue(it){const T=it.showEn.split(' ');const lv=helpLvl(it);
+ app.innerHTML=`<div class="card">${prog()}${it.ins?`<div class="ins"><div class="en">${tapEn(it.ins[0])}</div>${lv===2&&it.ins[1]?`<small>${esc(it.ins[1])}</small>`:''}</div>`:''}
+  <p class="q">🔍 قبل ما تختار: اضغط على <b>كلمة الدليل</b> اللي تعطيك الجواب</p>
+  <div class="ctoks en">${T.map((t,i)=>`<button class="ctok" data-i="${i}">${esc(t)}</button>`).join(' ')}</div>
+  <p style="color:var(--mute);font-size:15px">الدليل يا: كلمة وقت (yesterday, now, every) · يا الفاعل (Eagles / he) · يا الكلمة اللي جنب الفراغ</p></div>`;
+ app.querySelector('.ctoks').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;
+  if(it.clue.idx.includes(i)){it._cl=1;b.classList.add('on');setTimeout(()=>showQ(it),350)}
+  else{it._clm=(it._clm||0)+1;b.classList.add('no');toast('مو هذي 🔍 دوّر كلمة الوقت، أو الفاعل، أو اللي جنب الفراغ');
+   if(it._clm>=2)it.clue.idx.forEach(k=>{const x=app.querySelector(`[data-i="${k}"]`);if(x)x.classList.add('hint')})}}}
+/* reading-time gate + fast-guess nudge */
+const minRead=it=>{const w=((it.showEn||'')+' '+(it.q||'')).trim().split(/\s+/).length;return Math.min(3500,Math.max(700,w*220))};
+const fastThr=it=>Math.max(1.6,((it.showEn||'').split(/\s+/).length)*0.28);
 
 const others=(w,k,n,pool)=>{const base=(pool||ALLW).filter(x=>x.w!==w.w&&x[k]!==w[k]);const same=shuffle(base.filter(x=>CAT[x.w]===CAT[w.w]));const rest=shuffle(base.filter(x=>CAT[x.w]!==CAT[w.w]));return [...same,...rest].slice(0,n).map(x=>x[k])};
 function qPic(w){return{k:'pic',t:'mc',lbl:w.w,say:w.w,prompt:'اسمع الكلمة، واختر صورتها',opts:shuffle([w.e,...others(w,'e',3)]),a:w.e,pic:1,word:w.w}}
@@ -1054,11 +1109,11 @@ function qMean(w){return{k:'mean',np:1,t:'mc',prompt:'وش معنى الكلمة
 function qSpell(w,np){const s=w.w;const idx=[...s].map((c,i)=>i).filter(i=>i>0&&'aeiou'.includes(s[i]));const i=idx.length?rnd(idx):1;const c=s[i];const pool='aeiou'.includes(c)?'aeiou':'bcdfgklmnprst';return{k:'spell',t:'mc',ins:['Fill in the missing letters','أكمل الحرف الناقص'],show:w.e,showPic:1,showEn:s.slice(0,i)+'_'+s.slice(i+1),opts:shuffle([c,...shuffle([...pool].filter(x=>x!==c)).slice(0,3)]),a:c,en:1,word:w.w,np:np?1:0,...(np?{showPic:0}:{})}}
 function qSent(w){const _r=qSent0(w);_r.np=1;return _r}
 function qSent0(w){const blank=w.s.replace(new RegExp('\\b'+w.w+'\\w*','i'),'____');const pool=ALLW.filter(x=>!x.w.includes(' '));return{k:'sent',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],showEn:blank,small:1,opts:shuffle([w.w,...others(w,'w',2,pool)]),a:w.w,en:1,word:w.w}}
-function qInsAr(x){const pool=DAYS.flatMap(d=>d.ins);return{k:'ins',t:'mc',prompt:'هذا أمر في ورقة الاختبار. وش معناه؟',showEn:x[0],small:1,opts:shuffle([x[1],...shuffle(pool.filter(y=>y[1]!==x[1]).map(y=>y[1])).slice(0,3)]),a:x[1],ar:1,word:x[0]}}
-function qInsEn(x){const pool=DAYS.flatMap(d=>d.ins);return{k:'ins',t:'mc',prompt:`اختر الأمر اللي معناه: «${x[1]}»`,opts:shuffle([x[0],...shuffle(pool.filter(y=>y[0]!==x[0]).map(y=>y[0])).slice(0,2)]),a:x[0],en:1,small:1,word:x[0]}}
+function qInsAr(x){const pool=DAYS.flatMap(d=>d.ins);return{k:'ins',t:'mc',prompt:'هذا أمر في ورقة الاختبار. وش معناه؟',showEn:x[0],small:1,opts:shuffle([x[1],...shuffle([...new Set(pool.filter(y=>y[1]!==x[1]).map(y=>y[1]))]).slice(0,3)]),a:x[1],ar:1,word:x[0]}}
+function qInsEn(x){const pool=DAYS.flatMap(d=>d.ins);return{k:'ins',t:'mc',prompt:`اختر الأمر اللي معناه: «${x[1]}»`,opts:shuffle([x[0],...shuffle([...new Set(pool.filter(y=>y[0]!==x[0]).map(y=>y[0]))]).slice(0,2)]),a:x[0],en:1,small:1,word:x[0]}}
 function qPh(p,label){const [say,o]=p;const opts=Array.isArray(o)?o:[...o];const a=Array.isArray(o)?o[0]:say;const isSound=opts.every(x=>x==='ch'||x==='sh');return{k:'ph',t:'mc',...(isSound?{tip:CHSH_TIP,chsh:1}:{}),prompt:isSound?'اسمع الكلمة: فيها صوت ch ولا sh؟':(opts[0].length===1?'اسمع اسم الحرف، واختره':'اسمع، وأي كلمة سمعت؟'),say,opts:shuffle(opts),a,en:1,word:label+': '+say}}
-function qGap(g,tip){return{k:'gap',t:'mc',ins:['Choose the correct answer','اختر الإجابة الصحيحة'],tip,showEn:g[0],small:1,opts:shuffle([g[1],...g[2]]),a:g[1],en:1,word:'قاعدة: '+g[0]}}
-function qOrder(o){const who=o.find(x=>x[1]==='s'),doo=o.find(x=>x[1]==='v');return{whyTxt:who&&doo?`مين؟ ← <b>${esc(who[0])}</b> · وش سوّى؟ ← <b>${esc(doo[0])}</b> · وبعدها الباقي`:'',k:'order',t:'order',ins:['Rearrange the words to make a sentence','رتّب الكلمات لتكوين جملة'],parts:o,a:o.map(x=>x[0]).join(' '),word:'ترتيب: '+o.map(x=>x[0]).join(' ')}}
+function qGap(g,tip){return{k:'gap',t:'mc',clue:findClue(g[0],g[1],[g[1],...g[2]]),ins:['Choose the correct answer','اختر الإجابة الصحيحة'],tip,showEn:g[0],small:1,opts:shuffle([g[1],...g[2]]),a:g[1],en:1,word:'قاعدة: '+g[0]}}
+function qOrder(o){const who=o.find(x=>x[1]==='s'),doo=o.find(x=>x[1]==='v');const P=examFmt(o);return{whyTxt:ORDWHY+(who&&doo?`مين؟ ← <b>${esc(who[0])}</b> · وش سوّى؟ ← <b>${esc(doo[0])}</b> · وبعدها الباقي`:''),k:'order',t:'order',ins:['Rearrange the words to make a sentence','رتّب الكلمات لتكوين جملة'],parts:P,a:P.map(x=>x[0]).join(' '),word:'ترتيب: '+o.map(x=>x[0]).join(' ')}}
 function qTF(t){return{k:'tf',t:'mc',ins:['Read then answer True or False','اقرأ ثم أجب بصح أو خطأ'],showEn:t[0],small:1,opts:['True','False'],keep:1,a:t[1]?'True':'False',en:1,word:'صح/خطأ: '+t[0]}}
 function qTypeAr(w){return{k:'typeAr',t:'type',np:1,prompt:'اكتب معنى الكلمة بالعربي ✍️',showEn:w.w,a:w.ar,ar:1,word:w.w}}
 function qTypeEn(w){return qSpellBest(w)}
@@ -1081,8 +1136,9 @@ function build0(id){
  const n=S.day,D=DAYS[Math.min(n,DAYS.length)-1],ws=D.w.map(x=>WMAP[x[0]]);
  if(id==='quiz'){const P=DAYS[Math.min(n-1,DAYS.length)-1],pw=shuffle(P.w.map(x=>WMAP[x[0]]));const f=[qPic,qWord,qMean,x=>qSpell(x,1)];return shuffle([...pw.map((w,i)=>f[i%4](w)),qInsAr(P.ins[0]),qInsEn(P.ins[1])])}
  if(id==='words1'||id==='words2'){
-  const g=id==='words1'?ws.slice(0,4):ws.slice(4);const tw=w=>n>=4?qTypeEn(w):qTypeAr(w);
-  const seq=w=>[{t:'learn',w},qRec(w),tw(w)];
+  const g=n>=10?ws:id==='words1'?ws.slice(0,4):ws.slice(4);const tw=w=>n>=4?qTypeEn(w):qTypeAr(w);
+  const seq=w=>n>=10?[{t:'learn',w},tw(w)]:[{t:'learn',w},qRec(w),tw(w)];
+  if(n>=10){const pq=w=>canSent(w)?qSent(w):qMean(w);return [...g.flatMap(w=>[...seq(w)]),...shuffle(g.map(pq)),...shuffle(g).slice(0,2).map(qWord),{t:'intro',ic:'🧠',h:'أسئلة تذكّر',p:'بدون صور… كل كلمة لازم تجيبها صح مرتين بدون صورة 💪'},...shuffle(g).map(w=>npQ(w))]}
   const pq=w=>n>=8?(canSent(w)?qSent(w):qMean(w)):qPic(w);
   return [...seq(g[0]),...seq(g[1]),...shuffle([pq(g[0]),pq(g[1])]),...seq(g[2]),...seq(g[3]),...shuffle([pq(g[2]),pq(g[3])]),...shuffle(g).slice(0,n>=8?1:2).map(qWord),
    {t:'intro',ic:'🧠',h:'أسئلة تذكّر',p:'بدون صور… كل كلمة لازم تجيبها صح مرتين بدون صورة عشان تخلص المهمة 💪'},...shuffle(g).map(w=>npQ(w))];
@@ -1308,11 +1364,13 @@ function showLearnIns(it){
  speak(en,.75);$('#sp').onclick=()=>speak(en,.75);$('#nx').onclick=()=>{M.i++;next()};
 }
 function showQ(it){
+ if(it.clue&&!it._cl&&M.mode!=='mock'&&S.day>=10&&it.t==='mc')return showClue(it);
  const o=it.keep?it.opts:it.opts;
  const lv=helpLvl(it);let h=`<div class="card">${prog()}`;
  if(it.passage)h+=`<details class="psgq" open><summary>📄 ${it.passT?esc(it.passT):'القطعة'}</summary><div class="en">${tapEn(it.passage)}</div></details>`;
  if(it.ins)h+=`<div class="ins"><div class="en">${tapEn(it.ins[0])}</div>${lv===2&&it.ins[1]?`<small>${esc(it.ins[1])}</small>`:''}</div>`;
- if(it.tip&&lv===2)h+=`<div class="tip">💡 ${esc(it.tip)}</div>`;
+ if(it.tip&&lv===2&&!it._cl)h+=`<div class="tip">💡 ${esc(it.tip)}</div>`;
+ if(it._cl&&it.clue)h+=`<div class="cluebar">🔍 ${esc(it.clue.why)}</div>`;
  if(it.prompt)h+=`<p class="q">${esc(it.prompt)}</p>`;
  if(it.showPic)h+=`<div class="pic">${it.show}</div>`;
  if(it.showEn)h+=`<div class="big ${it.small?'s':''} en">${tapEn(it.showEn,[it.word||'',it.a||'',it.nm||''])}</div>`;
@@ -1320,7 +1378,7 @@ function showQ(it){
  if(it.say)h+=`<button class="say" id="sp">🔊 اسمع</button>`;
  if(it.t==='order'){
   const plain=it.tiles||S.day>=8;
-  h+=`${plain?(it.hint&&lv===2&&it.tiles?`<p style="text-align:center;color:var(--mute);margin:-4px 0 10px">(${esc(it.hint)})</p>`:''):'<div class="leg"><span class="r-s">مين؟</span><span class="r-v">يسوي إيش؟</span><span class="r-p">الباقي</span></div>'}<div class="slot"><div class="tiles" id="dst"></div></div><div class="tiles" id="src"></div><button class="next" id="ok">تأكيد</button>`;
+  h+=`${lv>=1&&M.mode!=='mock'?`<p class="otip">${OTIP}</p>`:''}${plain?(it.hint&&lv===2&&it.tiles?`<p style="text-align:center;color:var(--mute);margin:-4px 0 10px">(${esc(it.hint)})</p>`:''):'<div class="leg"><span class="r-s">مين؟</span><span class="r-v">يسوي إيش؟</span><span class="r-p">الباقي</span></div>'}<div class="slot"><div class="tiles" id="dst"></div></div><div class="tiles" id="src"></div><button class="next" id="ok">تأكيد</button>`;
  }else if(it.t==='type'){
   if(it.k==='typeAr'){const K=arKeys(it.word);h+=`<p class="lang">✍️ اكتب المعنى بالعربي 🇸🇦</p><div class="kbout" id="kbo">&nbsp;</div><div class="kb" id="kb">${K.keys.map(c=>`<button class="key" data-c="${c}">${c}</button>`).join('')}${K.space?'<button class="key wide" data-c=" ">مسافة</button>':''}<button class="key wide" data-c="⌫">⌫ امسح</button></div><button class="next" id="ok">تحقق ✓</button>`}else
   h+=`<p class="lang">${it.k==='typeEn'?'✍️ اكتب بالإنجليزي 🇬🇧':'✍️ اكتب المعنى بالعربي 🇸🇦'}</p>${it.hint?`<p style="text-align:center;color:var(--mute);margin:-6px 0 10px">(${esc(it.hint)})</p>`:''}<input class="inp" id="ti" ${it.k==='typeEn'?'dir="ltr" lang="en" autocapitalize="off" placeholder="type here"':'dir="rtl" lang="ar" placeholder="اكتب هنا"'} autocomplete="off" autocorrect="off" spellcheck="false"><button class="next" id="ok">تحقق ✓</button>`;
@@ -1330,6 +1388,7 @@ function showQ(it){
  }
  h+=M.mode==='mock'?`<div id="fbx"></div><div id="dk" hidden></div></div>`:`<div id="fbx"></div><div class="dkw" id="dkw"><p>ريان، أنت أقوى من هذا الزر 💪 لا تضغطه إلا إذا كنت متأكد إنك ما تعرف</p><button class="dk" id="dk" disabled>ما أعرف (٤)</button></div></div>`;
  app.innerHTML=h;
+ {const op=$('#opts');if(op&&S.day>=10&&it.t==='mc'){op.classList.add('wait');setTimeout(()=>op.classList.remove('wait'),minRead(it))}}
  if(it.say){speak(it.say);$('#sp').onclick=()=>speak(it.say)}
  if(it.read&&it.showEn&&$('#fr')){const op=$('#opts');const auto=S.day<=7&&!it._readDone;
   const run=(hide)=>{if(hide&&op)op.style.visibility='hidden';fingerRead(it,()=>{it._readDone=1;if(op)op.style.visibility='visible'})};
@@ -1360,7 +1419,7 @@ function showQ(it){
 function judge(v,it,btn,sec){
  M.lock=true;
  const ok=v!==null&&(it.k==='typeAr'?arOk(v,it.word):it.k==='typeEn'?enOk(v,it.word):v===it.a);
- if(M.mode==='mock'){const first=it._ok===undefined;if(first){M.t++;if(ok)M.c++;else M.wrong.push(it.word||it.a)}it._ok=ok;it._v=v;
+ if(M.mode==='mock'){const first=it._ok===undefined;if(first){M.t++;if(ok)M.c++;else M.wrong.push(it.word||it.a);if((sec||9)<fastThr(it))M.fast=(M.fast||0)+1}it._ok=ok;it._v=v;
   const wv=it.word&&S.words[it.word];if(wv&&first&&!ok){wv.box=1;wv.miss=(wv.miss||0)+1;wv.due=S.day+1}
   if(it.mk&&first&&!ok)noteMiss(it.mk);
   if(it.gqid&&first){S.gq=S.gq||{};const g=S.gq[it.gqid]||(S.gq[it.gqid]={ok:0,miss:0});if(ok)g.ok++;else g.miss++}
@@ -1372,12 +1431,14 @@ function judge(v,it,btn,sec){
  if(it.t==='type'&&$('#ok'))$('#ok').remove();
  const first=it._ok===undefined&&!it._again;
  if(first){M.t++;if(ok)M.c++}
+ const fast=first&&!ok&&v!==null&&(sec||9)<fastThr(it);if(fast)M.fast=(M.fast||0)+1;
+ const lostCombo=!ok&&(M.combo||0)>=3;if(!ok)M.combo=0;
  it._ok=ok;
  let gain=0;const extra=[];
  const wv=it.word&&S.words[it.word];
  if(ok&&first){
   const p=ptsOf(it);
-  if(M.mode==='new'){gain=p;addStars(gain)}
+  if(M.mode==='new'){M.combo=(M.combo||0)+1;M.mul=M.combo>=6?3:M.combo>=3?2:1;gain=p*M.mul;addStars(gain)}
   else if(M.mode==='round'&&M.rm>0&&(sec||9)>=1.2){gain=p;M.rp+=gain}
  }
  // monsters
@@ -1405,7 +1466,7 @@ function judge(v,it,btn,sec){
  if(it.t==='type'&&M.typed)M.typed.push({w:it.word,v,ok});else if(it.t==='type'){M.typed=[{w:it.word,v,ok}]}
  const why=!ok&&it.gid?(()=>{const G=GRAM.find(g=>g&&g.id===it.gid);return G?`<div class="why">💡 ليش؟ ${esc(G.ar)}${gvid(G)?` <a href="${gvid(G)}" target="_blank" rel="noopener">🎬 الشرح</a>`:''}</div>`:''})():!ok&&it.whyTxt?`<div class="why">💡 ${it.whyTxt}</div>`:'';
  const zero=ok&&first&&M.mode==='new'&&gain===0&&!extra.length?'<div style="font-size:14px;color:var(--mute);margin-top:4px">هذي صارت سهلة عليك، نقاطها صفر 😎 النجوم الكبيرة عند الوحوش 👾</div>':'';
- $('#fbx').innerHTML=`<div class="fb ${ok?'ok':'no'} pop">${ok?'':'الصح: '+ans+' · '}${esc(msg)}${gain?` <span class="gain">+${gain} ⭐</span>`:''}${extra.map(x=>`<div class="monx">${esc(x)}</div>`).join('')}${typed}${why}${zero}</div><button class="next" id="nx">${M.i+1>=M.items.length?'خلّص 🎉':'التالي'}</button>`;
+ $('#fbx').innerHTML=`<div class="fb ${ok?'ok':'no'} pop">${ok?'':'الصح: '+ans+' · '}${esc(msg)}${gain?` <span class="gain">+${gain} ⭐${M.mul>1?' 🔥×'+M.mul:''}</span>`:''}${ok&&M.mode==='new'&&M.combo===3?'<div class="monx">🔥 كومبو! من الحين النقاط ×2 لين تغلط</div>':''}${ok&&M.mode==='new'&&M.combo===6?'<div class="monx">🔥🔥 كومبو ×3!</div>':''}${lostCombo?'<div class="monx">💔 انكسر الكومبو… رجعت ×1</div>':''}${fast?'<div class="nudge">⚡ جاوبت بسرعة كبيرة… قريت السؤال كامل؟ بيرجع لك بعد شوي 💪</div>':''}${extra.map(x=>`<div class="monx">${esc(x)}</div>`).join('')}${typed}${why}${zero}</div><button class="next" id="nx">${M.i+1>=M.items.length?'خلّص 🎉':'التالي'}</button>`;
  const dk=$('#dkw');if(dk)dk.remove();
  if(!ok&&/^[A-Za-z]/.test(it.a))speak(it.a);
  $('#nx').onclick=()=>{M.lock=false;M.i++;next()};
@@ -1422,6 +1483,8 @@ function finishMission(){
   if(M.rm===0)lines.push('هذي جولة تدريب: النقاط الكاملة ترجع بكرة 🌙');
   else if(mult===0)lines.push('الدقة أقل من النص، فما انحسبت نقاط. ركّز وجرب مرة ثانية 💪');
   else{lines.push(`+${M.rp} من الأسئلة`);if(mult>1)lines.push('دقتك 80% أو أكثر: النقاط ×1.5 🔥');if(M.rm<1)lines.push('الجولة الثالثة والرابعة بنص النقاط')}
+ }else if(M.mode==='new'&&['words1','gram','read','exam'].includes(id)&&pct<60&&M.t>=5&&n>=10){
+  M.fail=true;lines.push('❗ أقل من 60%: المهمة ما انحسبت','أعدها بأسئلة جديدة، وركّز… السرعة ما تفيدك 💪');
  }else if(M.mode==='new'){
   S.days[n].m[id]={c:M.c,t:M.t,dk:M.dk,at:Date.now()};
   if(pct>=70){addStars(5);earned+=5;lines.push('+5 مكافأة المهمة')}else lines.push('مكافأة المهمة (+5) تنعطى من 70% وفوق… المرة الجاية بتجيبها 💪');
@@ -1433,7 +1496,7 @@ function finishMission(){
   }
  }else{lines.push('هذي إعادة للتدريب، بدون نقاط 👍')}
  save(true);setStars();
- queue({kind:id==='quiz'?'quiz':'lesson',p:{day:n,mission:id,mode:M.mode,title:MINFO[id][0],correct:M.c,total:M.t,pct,dk:M.dk,wrong:M.wrong,earned,minutes:Math.round((Date.now()-M.start)/60000),taps:S.taps||0,date:today(),at:new Date().toLocaleString('en-GB'),stars:S.stars,learned:Object.keys(S.words).length,dayDone:!!S.days[n].done,streak:S.streak||0,typed:M.typed||[],mic:window._micErr||(window._noMic?'nomic':(window.MediaRecorder?'ok':'no-recorder'))}});
+ queue({kind:id==='quiz'?'quiz':'lesson',p:{day:n,mission:id,mode:M.mode,title:MINFO[id][0],correct:M.c,total:M.t,pct,dk:M.dk,wrong:M.wrong,earned,minutes:Math.round((Date.now()-M.start)/60000),taps:S.taps||0,date:today(),at:new Date().toLocaleString('en-GB'),stars:S.stars,learned:Object.keys(S.words).length,dayDone:!!S.days[n].done,streak:S.streak||0,typed:M.typed||[],fast:M.fast||0,counted:!M.fail,mic:window._micErr||(window._noMic?'nomic':(window.MediaRecorder?'ok':'no-recorder'))}});
  S.taps=0;
  const left=missionsOf(n).filter(x=>!S.days[n].m[x]).length;
  const head=dayNow?'خلصت يوم كامل! 🏆':pct>=90?'خارق! 🚀':pct>=70?'كفو! 💪':'خلصت! 🌱';
@@ -1444,9 +1507,10 @@ function finishMission(){
   ${earned?`<p class="earn">+${earned} ⭐</p>`:''}<p class="lines">${lines.map(esc).join('<br>')}</p>
   ${line?`<p style="font-weight:700;color:var(--blue)">${esc(line)}</p>`:''}
   ${pct<70&&M.t?'<p style="color:var(--mute)">الكلمات اللي غلطت فيها بترجع لك، وبتجيبها صح 💪</p>':''}
-  <button class="next" id="hm">ارجع للرئيسية</button></div>`;
+  ${M.fail?'<button class="next" id="rt" style="background:var(--try)">🔁 أعدها الحين</button>':''}<button class="next" id="hm">ارجع للرئيسية</button></div>`;
  tone(true);
  $('#hm').onclick=()=>{M=null;home()};
+ if($('#rt'))$('#rt').onclick=()=>{M=null;startMission(id)};
 }
 
 /* ================= boot ================= */
